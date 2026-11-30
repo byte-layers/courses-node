@@ -2,7 +2,8 @@
 
 Dessin, une règle par sorte :
 - la page = un plateau bleu (b) qui porte le tableau (bloc fichier jaune, y), le formulaire (bloc fichier jaune, y)
-  et la ligne d'état (bloc encre, i) ;
+  et la ligne d'état (bloc encre, i) ; le script vise la ligne d'état, pas la page : la page, jamais visée, devient un
+  socle plat (`flat_hosts`, règle 6) ;
 - le script de la page = un bloc programme pervenche (v) devant le plateau ;
 - l'API = un bloc neutre (n) à droite.
 Couleurs : réponse réussie verte (g), erreur du client jaune (y), échec réseau rouge (r).
@@ -12,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.4
 
@@ -34,7 +35,7 @@ ents = [
     {"id": "api", "kind": "node", "at": G(8, 0), "tone": "n", "title": "API", "sub": "localhost:3052"},
 ]
 R = "réponse"
-LINKS = [L("js", "api"), L("js", "page")]
+LINKS = [L("js", "api"), L("js", "state")]
 steps = []
 
 steps.append({
@@ -143,4 +144,5 @@ lesson = {
                {"tone": "g", "label": "succès"}, {"tone": "r", "label": "échec réseau"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "front.scene.json", "frontend-consumes-api"))

@@ -38,7 +38,7 @@ const sql = `SELECT id, title, author FROM books WHERE title LIKE '%${text}%'`;
 const books = db.prepare(sql).all();
 ```
 
-Regardez ce que reçoit la base quand le visiteur cherche `dune` :
+Le visiteur cherche `dune` : le programme colle ce mot dans le texte de la requête, puis l'envoie.
 
 ```scene
 lesson: assets/injection.scene.json
@@ -49,7 +49,7 @@ La base ne voit pas « le code » d'un côté et « la saisie » de l'autre : el
 
 ## Une apostrophe, et la requête ne se lit plus
 
-Ajoutez un livre ou cherchez un titre comme `L'Étranger`, et la requête échoue :
+Un titre comme `L'Étranger`, cherché ou ajouté, fait échouer la requête.
 
 ```scene
 lesson: assets/injection.scene.json
@@ -67,12 +67,14 @@ L'apostrophe a fermé la chaîne SQL ouverte par le code. On pourrait doubler le
 
 ## L'injection SQL : la saisie devient du code
 
-Un attaquant tape une saisie écrite exprès pour profiter de cette forme qui change :
+Un attaquant tape une saisie écrite exprès pour profiter de cette forme qui change : `' UNION SELECT id, borrower, loaned_at FROM loans --`.
 
 ```scene
 lesson: assets/injection.scene.json
 step: inject
 ```
+
+Cette saisie tient en trois morceaux :
 
 | Morceau de la saisie | Effet dans la requête |
 |---|---|
@@ -93,14 +95,14 @@ const search = db.prepare(
 const books = search.all(text);
 ```
 
-Voici ce que reçoit la base, avec la saisie de l'attaquant :
+La saisie de l'attaquant arrive alors à part, comme une simple valeur.
 
 ```scene
 lesson: assets/injection.scene.json
 step: params
 ```
 
-La base compile la requête **avant** de connaître la valeur : sa forme est fixée, et la valeur reste une valeur, quoi qu'elle contienne. `||` est la concaténation de SQL : les `%` du `LIKE` s'ajoutent dans la base, pas dans votre JavaScript. `node:sqlite` accepte aussi des **paramètres nommés**, plus lisibles quand il y en a plusieurs :
+La base compile la requête **avant** de connaître la valeur : sa forme est fixée, quoi que la valeur contienne. `||` est la concaténation de SQL : les `%` du `LIKE` s'ajoutent dans la base, pas dans votre JavaScript. `node:sqlite` accepte aussi des **paramètres nommés**, plus lisibles quand il y en a plusieurs :
 
 ```javascript
 db.prepare("INSERT INTO books (title, author) VALUES (:title, :author)")
@@ -119,7 +121,7 @@ const column = SORTABLE.includes(sort) ? sort : "title";
 const books = db.prepare(`SELECT * FROM books ORDER BY ${column}`).all();
 ```
 
-Suivez un choix permis, puis un choix piégé :
+Un choix permis arrive jusqu'à la base ; un choix piégé ne l'atteint jamais.
 
 ```scene
 lesson: assets/injection.scene.json

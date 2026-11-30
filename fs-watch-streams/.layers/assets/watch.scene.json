@@ -25,28 +25,26 @@
  "entities": [
   {
    "id": "inbox",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -3.0,
     3.0
    ],
    "size": [
     5,
-    5,
-    0.55
+    5
    ],
-   "tone": "n",
-   "title": "inbox/",
-   "detail": "Le dossier surveillé : d'autres programmes y déposent des fichiers."
+   "label": "inbox/",
+   "tone": "n"
   },
   {
    "id": "fa",
    "kind": "file",
    "in": "inbox",
    "at": [
-    -0.8,
-    0.8,
-    0.55
+    -0.1,
+    1.5,
+    0
    ],
    "size": [
     1.4,
@@ -61,9 +59,9 @@
    "kind": "file",
    "in": "inbox",
    "at": [
-    0.8,
-    -0.8,
-    0.55
+    0.1,
+    -1.5,
+    0
    ],
    "size": [
     1.4,
@@ -103,18 +101,17 @@
   },
   {
    "id": "mem",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     4.0,
     -4.0
    ],
    "size": [
     4.4,
-    4.4,
-    0.4
+    4.4
    ],
-   "tone": "n",
-   "title": "mémoire du programme"
+   "label": "mémoire du programme",
+   "tone": "n"
   },
   {
    "id": "m1",
@@ -123,7 +120,7 @@
    "at": [
     -1.2,
     0.0,
-    0.4
+    0
    ],
    "size": [
     1.6,
@@ -140,7 +137,7 @@
    "at": [
     1.2,
     0.0,
-    0.4
+    0
    ],
    "size": [
     1.6,
@@ -157,7 +154,7 @@
    "at": [
     -1.2,
     0.3,
-    0.4
+    0
    ],
    "size": [
     1.1,
@@ -174,7 +171,7 @@
    "at": [
     0.3,
     -1.2,
-    0.4
+    0
    ],
    "size": [
     1.1,
@@ -193,17 +190,12 @@
    "body": [
     "La fonction donnée à `fs.watch` reçoit le type d'événement et le nom du fichier concerné."
    ],
-   "labels": "above",
+   "labels": "left",
    "show": [
     "inbox",
     "prog"
    ],
-   "links": [
-    {
-     "from": "inbox",
-     "to": "prog"
-    }
-   ],
+   "links": [],
    "widgets": [
     {
      "kind": "terminal",
@@ -222,12 +214,18 @@
      "show": [
       "fa"
      ],
+     "link": [
+      {
+       "from": "fa",
+       "to": "prog"
+      }
+     ],
      "say": "Un autre programme copie `c.csv` dans `inbox/`."
     },
     {
      "do": "send",
      "path": [
-      "inbox",
+      "fa",
       "prog"
      ],
      "label": "rename c.csv",
@@ -264,7 +262,7 @@
     {
      "do": "send",
      "path": [
-      "inbox",
+      "fa",
       "prog"
      ],
      "label": "rename c.csv",
@@ -287,7 +285,7 @@
    "body": [
     "`fs.watch` peut prévenir plusieurs fois pour un seul fichier : on attend que le dossier se calme avant de lire."
    ],
-   "labels": "above",
+   "labels": "left",
    "show": [
     "inbox",
     {
@@ -295,12 +293,7 @@
      "label": null
     }
    ],
-   "links": [
-    {
-     "from": "inbox",
-     "to": "prog"
-    }
-   ],
+   "links": [],
    "widgets": [
     {
      "kind": "terminal",
@@ -330,6 +323,16 @@
       "fa",
       "fb"
      ],
+     "link": [
+      {
+       "from": "fa",
+       "to": "prog"
+      },
+      {
+       "from": "fb",
+       "to": "prog"
+      }
+     ],
      "hud": [
       {
        "label": "fichiers copiés",
@@ -341,7 +344,7 @@
     {
      "do": "send",
      "path": [
-      "inbox",
+      "fa",
       "prog"
      ],
      "label": "c.csv",
@@ -354,7 +357,7 @@
     {
      "do": "send",
      "path": [
-      "inbox",
+      "fb",
       "prog"
      ],
      "label": "d.csv",
@@ -367,7 +370,7 @@
     {
      "do": "send",
      "path": [
-      "inbox",
+      "fb",
       "prog"
      ],
      "label": "d.csv",
@@ -439,10 +442,6 @@
     {
      "from": "big",
      "to": "prog"
-    },
-    {
-     "from": "prog",
-     "to": "mem"
     }
    ],
    "hud": [
@@ -470,6 +469,12 @@
      "show": [
       "m1"
      ],
+     "link": [
+      {
+       "from": "prog",
+       "to": "m1"
+      }
+     ],
      "set": [
       {
        "id": "prog",
@@ -493,6 +498,12 @@
      "do": "scene",
      "show": [
       "m2"
+     ],
+     "link": [
+      {
+       "from": "m1",
+       "to": "m2"
+      }
      ],
      "hud": [
       {
@@ -548,10 +559,6 @@
     {
      "from": "big",
      "to": "prog"
-    },
-    {
-     "from": "prog",
-     "to": "mem"
     }
    ],
    "hud": [
@@ -583,6 +590,12 @@
      "show": [
       "chunk"
      ],
+     "link": [
+      {
+       "from": "prog",
+       "to": "chunk"
+      }
+     ],
      "say": "Le **flux** (*stream*) apporte le fichier par **morceaux** de 64 Ko, l'un après l'autre."
     },
     {
@@ -593,6 +606,12 @@
      "do": "scene",
      "show": [
       "one"
+     ],
+     "link": [
+      {
+       "from": "chunk",
+       "to": "one"
+      }
      ],
      "hud": [
       {

@@ -477,7 +477,7 @@
        "to": "srv"
       }
      ],
-     "say": "`EventSource` attend quelques secondes (`retry:`), puis **rouvre** le flux, sans une ligne de code de votre part."
+     "say": "`EventSource` attend quelques secondes (`retry:`), puis **rouvre** le flux, sans une ligne de code de ta part."
     },
     {
      "do": "send",

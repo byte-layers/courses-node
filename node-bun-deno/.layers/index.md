@@ -23,24 +23,36 @@ Pour exécuter du JavaScript hors du navigateur, il faut un **runtime** : un pro
 
 **Prérequis** : savoir ce qu'est un moteur JavaScript et un runtime, par exemple avec le bit [Le moteur JavaScript et son hôte](https://byte-layers.com/fr/bits/js-engine-runtime).
 
-# Node.js, Deno et Bun
+# Trois runtimes pour le même langage
 
-Les trois exécutent le même langage. Ils diffèrent par le moteur qu'ils embarquent, la langue dans laquelle ils sont écrits, et ce qu'ils fournissent autour.
+Node.js, Deno et Bun exécutent tous les trois du JavaScript hors du navigateur. Ils diffèrent par le moteur qu'ils
+embarquent, le langage dans lequel ils sont écrits et les outils qu'ils fournissent autour. Node.js est le plus ancien ;
+Deno et Bun cherchent à rester compatibles avec les programmes écrits pour lui.
 
-## Node.js : V8 sorti du navigateur, libuv et npm
+## Node.js : du JavaScript qui parle à la machine
 
-En 2009, Ryan Dahl présente un programme qui sort le moteur de Chrome du navigateur, pour écrire des serveurs en JavaScript. Voici de quoi il est fait :
+**Node.js** embarque **V8**, le moteur JavaScript de Chrome, pour exécuter votre code. Mais le langage JavaScript seul ne sait pas parler à la machine. Comment ça fonctionne ?
 
 ```scene
 lesson: assets/runtimes.scene.json
 step: node
 ```
 
-**Node.js** embarque **V8**, le moteur de Chrome, et des **API pour le système** : fichiers, réseau, processus. **libuv**, une bibliothèque écrite en C, gère les attentes (un fichier à lire, une réponse du réseau) pendant que le JavaScript continue. En 2010 arrive **npm** : un registre en ligne de **paquets**, du code réutilisable publié par d'autres, et l'outil `npm` qui les installe dans un projet. Node.js est le plus ancien des trois, et Deno comme Bun savent lancer une grande partie des programmes écrits pour lui.
+Les **API de Node.js** font le pont entre votre code JavaScript et le système : manipuler des fichiers, échanger sur le
+réseau… Elles reposent sur du code écrit en **C++**. Derrière elles, **libuv**, une bibliothèque écrite en **C**,
+transmet la demande au système d'exploitation et **gère l'attente** : pendant qu'un fichier se lit ou qu'une réponse
+arrive du réseau, le JavaScript continue.
+
+C'est ce qui fait Node.js : **la simplicité du JavaScript** pour écrire le programme, et **du code natif rapide**
+(C et C++) pour tout ce qui touche au système. On peut même y brancher ses propres modules écrits en C++, les
+**addons**, quand une partie doit aller plus vite.
+
+En 2010 arrive **npm** : un registre en ligne de **paquets**, du code réutilisable publié par d'autres, et l'outil `npm`
+qui les installe dans un projet.
 
 ## Deno : TypeScript sans réglage, et rien sans permission
 
-En 2018, le même Ryan Dahl présente **Deno**, pour corriger ce qu'il regrette de Node.js. Regardez un script qui veut lire un fichier :
+En 2018, Ryan Dahl, l'auteur de Node.js, présente **Deno**, un nouveau runtime qui reprend ce qu'il a appris avec le premier.
 
 ```scene
 lesson: assets/runtimes.scene.json
@@ -51,25 +63,32 @@ Deno garde **V8**, mais son cœur est écrit en **Rust**. Il lance un fichier **
 
 ## Bun : un autre moteur, et les outils dans le même programme
 
-Node.js et Deno partagent le même moteur, V8. **Bun**, de Jarred Sumner, sorti en version 1.0 en 2023, change jusqu'au moteur, et regroupe les outils :
+Node.js et Deno partagent le même moteur, V8. **Bun**, de Jarred Sumner, sorti en version 1.0 en 2023, change jusqu'au moteur.
 
 ```scene
 lesson: assets/runtimes.scene.json
 step: bun
 ```
 
-Bun n'embarque pas V8 mais **JavaScriptCore**, le moteur de Safari, et son cœur est écrit en **Zig**, un langage proche du C. Il regroupe dans **un seul programme** ce qui demande plusieurs outils avec Node.js : installer des paquets, lancer des tests, assembler le code avant de le livrer. Ses arguments sont la vitesse et la simplicité.
+Il n'embarque pas V8 mais **JavaScriptCore**, le moteur de Safari, et son cœur est écrit en **Rust**, comme celui de Deno. Il regroupe dans **un seul programme** ce qui demande plusieurs outils avec Node.js : installer des paquets, lancer des tests, assembler le code avant de le livrer. Ses arguments sont la vitesse et la simplicité.
+
+> 📜 **Repère historique : Bun, de Zig à Rust**
+>
+> Jusqu'à sa version 1.3, le cœur de Bun est écrit en **Zig**, un langage proche du C. En décembre 2025, **Anthropic**
+> rachète Bun. En 2026, l'équipe réécrit tout le cœur en **Rust**, en une dizaine de jours, avec l'aide d'agents d'IA.
+> La version 1.4, sortie en août 2026, est la première écrite en Rust. Le moteur, lui, reste JavaScriptCore.
 
 ## Le même langage, des API proches, des choix différents
 
-Les trois ne sont pas trois langages : un script qui n'utilise que le langage et les API communes tourne partout.
+Node.js, Deno et Bun ne sont pas trois langages : un script qui n'utilise que le langage et les API communes tourne
+sur les trois.
 
 ```scene
 lesson: assets/runtimes.scene.json
 step: compare
 ```
 
-Le langage est le même, et `console` ou `fetch` existent dans les trois. Deno et Bun savent aussi installer des **paquets npm** et imitent une grande partie des API de Node.js. Ce qui les sépare, ce sont des choix : l'ancienneté et l'habitude des équipes pour Node.js, la sécurité par défaut pour Deno, les outils intégrés pour Bun.
+`console` et `fetch`, par exemple, sont des API communes. Deno et Bun savent aussi installer des **paquets npm** et imitent une grande partie des API de Node.js. Ce qui les sépare, ce sont des choix : l'ancienneté et l'habitude des équipes pour Node.js, la sécurité par défaut pour Deno, les outils intégrés pour Bun.
 
 > 💡 **Remarque.** Ces trois projets évoluent vite, et chacun reprend les bonnes idées des autres : Node.js sait aujourd'hui lancer un fichier TypeScript simple, et propose un modèle de permissions. Avant de choisir, lisez les notes de version du moment.
 
@@ -106,13 +125,23 @@ questions:
     explanation: "Le langage est le même. Bun embarque JavaScriptCore, le moteur de Safari ; Node.js et Deno embarquent V8, celui de Chrome."
 ```
 
+> 📜 **Repère historique : pourquoi du JavaScript sur un serveur ?**
+>
+> En 2008, Google sort Chrome et son moteur **V8**, rapide et libre. En 2009, **Ryan Dahl** présente Node.js. Les
+> serveurs web de l'époque consacrent souvent un fil d'exécution à chaque connexion, et ce fil attend sans rien faire
+> pendant chaque lecture de disque ou de réseau. Ryan Dahl veut un serveur qui **n'attend jamais** : il lance la
+> demande, passe à la suite, et traite la réponse quand elle arrive. JavaScript s'y prête : dans le navigateur, on
+> y réagit déjà à des événements (un clic, une réponse du serveur) avec des fonctions appelées plus tard, et le langage
+> n'a pas de vieilles bibliothèques qui bloquent. Des millions de développeurs web le connaissent déjà : le même
+> langage sert désormais des deux côtés. npm suit en 2010, et le registre devient le plus grand du monde.
+
 > 📖 [À propos de Node.js (nodejs.org)](https://nodejs.org/en/about) · [La documentation de Deno : les permissions (docs.deno.com)](https://docs.deno.com/runtime/fundamentals/security/) · [La documentation de Bun (bun.com)](https://bun.com/docs)
 
 ## Récap
 
-- **Node.js** (2009) : le moteur **V8**, des API pour le système, **libuv** pour les attentes, et le registre de paquets **npm** (2010). Le plus ancien des trois.
+- **Node.js** (2009) : le moteur **V8** pour exécuter le JavaScript, les **API de Node.js** et **libuv** (en C) pour parler au système sans attendre, et le registre de paquets **npm** (2010). Le plus ancien des trois.
 - **Deno** (2018, du même auteur) : V8 et un cœur en **Rust**, **TypeScript** sans réglage, et **aucun accès** sans permission.
-- **Bun** (1.0 en 2023) : le moteur **JavaScriptCore** et un cœur en **Zig**, avec paquets, tests et assemblage dans le même programme.
+- **Bun** (1.0 en 2023) : le moteur **JavaScriptCore** et un cœur en **Rust**, avec paquets, tests et assemblage dans le même programme.
 - Le langage est le même partout ; Deno et Bun lisent aussi les paquets npm et imitent une grande partie des API de Node.js.
 - On choisit selon ce qui compte : l'existant et l'habitude, la sécurité par défaut, les outils fournis.
 

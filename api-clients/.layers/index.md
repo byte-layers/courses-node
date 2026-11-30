@@ -26,11 +26,11 @@ Une API se teste **avant** d'avoir un front, et souvent sans en avoir jamais : u
 
 # Tester une API
 
-Les exemples visent une API d'emprunts de livres qui écoute sur `http://localhost:3050`, avec les routes `GET /loans`, `POST /loans`, `GET`, `PUT` et `DELETE /loans/:id`. Le navigateur n'en teste qu'une partie : sa barre d'adresse n'envoie que des `GET`, sans corps ni en-tête choisi. Pour un `POST` ou un `DELETE`, il faut un vrai client HTTP.
+Le navigateur ne teste qu'une partie d'une API : sa barre d'adresse n'envoie que des `GET`, sans corps ni en-tête choisi. Pour un `POST` ou un `DELETE`, il faut un vrai client HTTP. Les exemples de ce bit visent une API d'emprunts de livres qui écoute sur `http://localhost:3050`, avec les routes `GET /loans`, `POST /loans`, `GET`, `PUT` et `DELETE /loans/:id`.
 
 ## curl : la requête écrite à la main
 
-**`curl`** est un client HTTP en ligne de commande, installé avec macOS, la plupart des Linux et Windows 10 et suivants. Sans option, il envoie un `GET` et affiche le corps de la réponse ; chaque option ajoute un morceau de la requête :
+**`curl`** est un client HTTP en ligne de commande, installé avec macOS, la plupart des Linux et Windows 10 et suivants. Sans option, il envoie un `GET` et affiche le corps de la réponse. Chaque option ajoute un morceau de la requête.
 
 ```scene
 lesson: assets/clients.scene.json

@@ -29,18 +29,18 @@ Deux personnes demandent une page au même serveur, presque en même temps. Pour
 
 ## Une entrée-sortie : le programme attend un autre que lui
 
-Un programme fait deux sortes de choses : calculer, et échanger avec l'extérieur. Comparez les durées :
+Un programme fait deux sortes de choses : calculer, et échanger avec l'extérieur. Les deux ne durent pas du tout le même temps.
 
 ```scene
 lesson: assets/io.scene.json
 step: io
 ```
 
-Un **calcul** se fait dans le processeur, en quelques milliardièmes de seconde. Lire un fichier, interroger une base de données, appeler une API sur le réseau : c'est une **entrée-sortie** (**E/S**, en anglais *I/O*, *input/output*). Elle prend de quelques microsecondes, pour un fichier déjà en mémoire (le **cache**), à des millisecondes, et bien plus sur le réseau : des milliers de fois plus qu'un calcul. Pendant ce temps, le programme dépend d'un autre que lui, le disque ou le réseau. Que faire pendant cette attente ? Il y a deux réponses.
+Un **calcul** se fait dans le processeur, en quelques milliardièmes de seconde. Lire un fichier, interroger une base de données, appeler une API sur le réseau, c'est une **entrée-sortie** (**E/S**, en anglais *I/O*, *input/output*). Pendant une E/S, le programme dépend d'un autre que lui : le disque ou le réseau. Lire un fichier prend de quelques microsecondes, s'il est déjà en mémoire (le **cache**), à des millisecondes ; le réseau prend bien plus. C'est des milliers de fois plus long qu'un calcul. Que faire pendant cette attente ? Il y a deux réponses.
 
 ## Un serveur bloquant : req2 attend que req1 ait fini
 
-Première réponse : attendre sans rien faire d'autre. Deux requêtes, **req1** en bleu et **req2** en vert, arrivent sur un serveur qui fonctionne ainsi :
+Première réponse : attendre sans rien faire d'autre. Deux requêtes arrivent sur un serveur qui fonctionne ainsi, **req1** en bleu et **req2** en vert.
 
 ```scene
 lesson: assets/io.scene.json
@@ -70,18 +70,18 @@ questions:
 
 ## Un serveur non bloquant : il passe à la requête suivante
 
-Seconde réponse, celle de Node.js : confier l'attente à quelqu'un d'autre, et rester libre. Voici les deux mêmes requêtes :
+Seconde réponse, celle de Node.js : confier l'attente à quelqu'un d'autre, et rester libre. Les deux mêmes requêtes arrivent sur ce serveur.
 
 ```scene
 lesson: assets/io.scene.json
 step: nonblocking
 ```
 
-Le serveur confie la lecture à **libuv**, la bibliothèque en C livrée avec Node.js, avec une **fonction de rappel** (*callback*) : la fonction à exécuter quand le fichier sera lu. Il est aussitôt libre, et prend req2. Les deux attentes se chevauchent, et req2 est servie vers 100 ms au lieu de 200 : c'est une **E/S non bloquante**. Un serveur qui passe son temps à attendre en tire beaucoup : c'est le cas de la plupart des serveurs web.
+Le serveur confie la lecture à **libuv**, la bibliothèque en C livrée avec Node.js, avec une **fonction de rappel** (*callback*) : la fonction à exécuter quand le fichier sera lu. Aussitôt libre, il prend req2. Les deux attentes se chevauchent : req2 est servie vers 100 ms au lieu de 200. C'est une **E/S non bloquante**. La plupart des serveurs web passent leur temps à attendre : ce sont eux qui en tirent le plus.
 
 ## readFileSync attend, readFile n'attend pas
 
-Node.js propose souvent les deux façons, pour la même opération. Voici un fichier lu avec chacune, et l'ordre des messages qu'elles affichent :
+Node.js propose souvent les deux façons pour la même opération. Quand on lit un fichier avec chacune, dans quel ordre s'affichent les messages ?
 
 ```scene
 lesson: assets/io.scene.json
@@ -92,7 +92,7 @@ step: code
 
 ## Ce qui bloque quand même : un long calcul
 
-Ne pas attendre les E/S ne rend pas tout plus rapide. Regardez une requête qui ne lit rien, mais calcule longtemps :
+Ne pas attendre les E/S ne rend pas tout plus rapide. Que se passe-t-il quand une requête ne lit rien, mais calcule longtemps ?
 
 ```scene
 lesson: assets/io.scene.json

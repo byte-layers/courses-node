@@ -474,7 +474,7 @@
        "label": "terminé, sans erreur"
       }
      ],
-     "say": "Le message est perdu et l'émetteur finit sans erreur. En TCP, la même erreur aurait donné `ECONNREFUSED`."
+     "say": "Le message est perdu et l'émetteur finit sans erreur. En TCP, le même envoi aurait échoué sur `ECONNREFUSED`."
     },
     {
      "do": "wait",

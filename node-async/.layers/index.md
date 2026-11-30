@@ -23,20 +23,20 @@ Node exécute votre code sur **un seul fil**, une instruction à la fois, et pou
 
 **Prérequis** : lire un fichier avec `readFileSync` ([Lire et écrire des fichiers avec Node](https://byte-layers.com/fr/bits/node-fs-paths)) et les fonctions fléchées de JavaScript. Pourquoi des entrées-sorties non bloquantes rendent un serveur rapide : [Pourquoi Node est rapide pour les E/S](https://byte-layers.com/fr/bits/blocking-io).
 
-# La boucle d'événements
+# Attendre sans bloquer : la boucle d'événements
 
 Lire un fichier prend un millième de seconde, une réponse d'API un dixième : des milliers de fois plus qu'un calcul. Si Node attendait sans rien faire, un serveur ne répondrait qu'à une personne à la fois. Node n'attend pas : il confie l'attente au système et continue.
 
 ## Un seul fil, et Node qui délègue
 
-`readFile` (sans `Sync`), du module `node:fs`, prend en dernier argument une fonction, le **callback** : la fonction à rappeler quand le fichier sera lu. Regardez dans quel ordre s'écrivent les trois lignes :
+`readFile` (sans `Sync`), du module `node:fs`, prend en dernier argument une fonction, le **callback** : la fonction à rappeler quand le fichier sera lu. Un script affiche `1. avant`, lance la lecture, puis affiche `2. après` ; son callback affiche `3. lu`. Dans quel ordre s'écrivent ces trois lignes ?
 
 ```scene
 lesson: assets/event-loop.scene.json
 step: callback
 ```
 
-`2. après` s'écrit avant `3. lu`. V8 ne lit pas le disque : il passe la demande aux **API de Node**, qui la confient au système grâce à la bibliothèque **libuv**, puis il continue. Quand la lecture est finie, le callback entre dans la **file d'attente**. La **boucle d'événements** tourne tant qu'il reste quelque chose à attendre : dès que la pile d'exécution est vide, elle donne à V8 la fonction suivante de la file.
+`2. après` s'écrit avant `3. lu`. V8 ne lit pas le disque. Il passe la demande aux **API de Node**, qui la confient au système grâce à la bibliothèque **libuv**, puis il continue. Quand la lecture est finie, le callback entre dans la **file d'attente**. La **boucle d'événements** tourne tant qu'il reste quelque chose à attendre : dès que la pile d'exécution est vide, elle donne à V8 la fonction suivante de la file.
 
 ## Du callback à la promesse
 
@@ -75,7 +75,7 @@ blanks:
 
 ## `async` et `await` : la même chose, de haut en bas
 
-Dans une fonction déclarée **`async`**, le mot **`await`** devant une promesse **met la fonction en pause** jusqu'au résultat, puis la reprend à la ligne suivante. Le code se lit de haut en bas, comme du code synchrone :
+Dans une fonction déclarée **`async`**, le mot **`await`** devant une promesse **met la fonction en pause** jusqu'au résultat, puis la reprend à la ligne suivante. Le code se lit de haut en bas, comme du code synchrone.
 
 ```scene
 lesson: assets/event-loop.scene.json
@@ -104,7 +104,7 @@ Ce n'est pas un défaut de `setTimeout` : c'est le prix d'un seul fil. Les fonct
 
 ## L'`await` oublié : `Promise { <pending> }`
 
-Une fonction qui rend une promesse la rend **tout de suite**. Sans `await`, la variable reçoit la promesse elle-même, pas le résultat :
+Une fonction qui rend une promesse la rend **tout de suite**. Sans `await`, la variable reçoit la promesse elle-même, pas le résultat.
 
 ```scene
 lesson: assets/event-loop.scene.json

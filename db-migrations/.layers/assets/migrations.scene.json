@@ -47,7 +47,7 @@
    ],
    "tone": "b",
    "title": "base",
-   "sub": "votre poste"
+   "sub": "ton poste"
   },
   {
    "id": "test",
@@ -220,7 +220,7 @@
        "tone": "g"
       }
      ],
-     "say": "Sur votre poste, vous avez ajouté la colonne `isbn` **à la main** : le code marche."
+     "say": "Sur ton poste, tu as ajouté la colonne `isbn` **à la main** : le code marche."
     },
     {
      "do": "send",
@@ -781,7 +781,7 @@
        "tone": "v"
       }
      ],
-     "say": "**TypeORM** : des classes `up` / `down`, qu'il sait **générer** en comparant vos entités à la base.",
+     "say": "**TypeORM** : des classes `up` / `down`, qu'il sait **générer** en comparant tes entités à la base.",
      "ms": 800
     },
     {

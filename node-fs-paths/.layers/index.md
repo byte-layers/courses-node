@@ -37,7 +37,7 @@ Dune,Karim,21
 Fondation,Léa,5
 ```
 
-Regardez ce que donne la lecture, sans puis avec un encodage :
+Que rend la lecture, sans puis avec un encodage ?
 
 ```scene
 lesson: assets/fs-paths.scene.json
@@ -48,14 +48,14 @@ Sans second argument, Node rend un **`Buffer`** : les octets du fichier, tels qu
 
 ## Le piège : un chemin relatif part du dossier courant
 
-`"data/emprunts.csv"` est un chemin **relatif** : il ne dit pas où il commence. Node le complète avec le **dossier courant**, celui où se trouve le terminal (`process.cwd()`), et pas avec le dossier du script :
+`"data/emprunts.csv"` est un chemin **relatif** : il ne dit pas où il commence. Node le complète avec le **dossier courant**, celui où se trouve le terminal (`process.cwd()`), et pas avec le dossier du script.
 
 ```scene
 lesson: assets/fs-paths.scene.json
 step: cwd
 ```
 
-Le script n'a pas changé, mais lancé depuis votre dossier personnel `~`, il y cherche un dossier `data` qui n'existe pas, et s'arrête sur **`ENOENT`** (*Error NO ENTry* : pas de fichier à ce chemin). Ce piège arrive dès qu'on lance le script depuis un autre dossier : à la main, par une tâche planifiée, ou par npm quand le script n'est pas à la racine du projet (npm lance ses scripts depuis le dossier de `package.json`).
+Le script n'a pas changé, mais lancé depuis votre dossier personnel `~`, il y cherche un dossier `data` qui n'existe pas, et s'arrête sur **`ENOENT`** (*Error NO ENTry* : pas de fichier à ce chemin). Ce piège arrive dès qu'on lance le script depuis un autre dossier : à la main, par une tâche planifiée, ou par npm. npm lance en effet ses scripts depuis le dossier de `package.json`, qui n'est pas toujours celui du script.
 
 ## `import.meta.dirname` et `path.join` : un chemin qui part du script
 
@@ -69,7 +69,7 @@ const chemin = path.join(import.meta.dirname, "data", "emprunts.csv");
 console.log(readFileSync(chemin, "utf8"));
 ```
 
-La scène relance ce script depuis votre dossier personnel, là où la version précédente échouait :
+Que donne ce script lancé depuis votre dossier personnel, là où la version précédente échouait ?
 
 ```scene
 lesson: assets/fs-paths.scene.json
@@ -96,7 +96,7 @@ blanks:
 
 ## Écrire : `JSON.stringify`, puis `writeFileSync`
 
-**`writeFileSync(chemin, texte)`** écrit un texte dans un fichier : il le crée, ou le **remplace entièrement** s'il existe. Pour garder un tableau d'objets, on le transforme d'abord en texte JSON avec **`JSON.stringify`** ; pour le relire, **`JSON.parse`** fait le chemin inverse :
+Pour garder un tableau d'objets après la fin du script, on l'écrit dans un fichier. **`writeFileSync(chemin, texte)`** écrit un texte : il crée le fichier, ou le **remplace entièrement** s'il existe. Le tableau se transforme donc d'abord en texte JSON avec **`JSON.stringify`**. Pour le relire, **`JSON.parse`** fait le chemin inverse.
 
 ```scene
 lesson: assets/fs-paths.scene.json

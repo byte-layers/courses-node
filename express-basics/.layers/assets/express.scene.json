@@ -761,7 +761,7 @@
        "tone": "r"
       }
      ],
-     "say": "Deux Kindred dans la liste."
+     "say": "La liste affiche maintenant deux Kindred."
     },
     {
      "do": "wait",

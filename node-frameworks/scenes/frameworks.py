@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 TASKS = [("t-routes", "routes", G(-8, -4)), ("t-body", "lire le corps", G(-4, -6)), ("t-static", "fichiers statiques", G(0, -8)),
          ("t-views", "pages HTML", G(4, -10)), ("t-valid", "validation", G(8, -12))]
@@ -130,4 +130,5 @@ lesson = {
     "legend": [{"tone": "r", "label": "à écrire"}, {"tone": "g", "label": "pris en charge"}, {"tone": "y", "label": "middleware"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "frameworks.scene.json", "node-frameworks"))

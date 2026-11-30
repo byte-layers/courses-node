@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "nav", "kind": "program", "at": G(-7, 7), "tone": "b", "title": "navigateur"},
@@ -127,7 +127,7 @@ steps.append({
         scene(say="Le lecteur appuie sur F5 : le navigateur demande de **renvoyer le formulaire**, et le livre est ajouté deux fois.",
               set=[{"id": "post", "tone": "r"}], hud=[hud("F5 renvoie", "le POST", "r")]),
         send(["nav", "app", "post"], tone="r", label="POST titre=Kindred"),
-        scene(say="Deux Kindred dans la liste.", set=[{"id": "post", "label": "ajouté 2 fois"}], hud=[hud("livres", "4", "r")]),
+        scene(say="La liste affiche maintenant deux Kindred.", set=[{"id": "post", "label": "ajouté 2 fois"}], hud=[hud("livres", "4", "r")]),
         wait(900),
         scene(say="La correction : répondre au `POST` par **`res.redirect(\"/livres\")`**. Le navigateur suit la redirection avec un `GET`.",
               set=[{"id": "post", "tone": "g", "label": "res.redirect(…)"}], hud=[hud("livres", "3", "b"), hud("F5 renvoie", "—", None)]),
@@ -147,4 +147,5 @@ lesson = {
     "legend": [{"tone": "b", "label": "requête"}, {"tone": "g", "label": "réponse"}, {"tone": "y", "label": "redirection"}, {"tone": "r", "label": "piège"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "express.scene.json", "express-basics"))

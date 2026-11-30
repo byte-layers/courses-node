@@ -5,7 +5,7 @@ depuis un autre dossier, on corrige le chemin, puis on écrit data/emprunts.json
 
 Dessin, une règle par sorte (le même pour toute la stack « Node.js : premiers pas ») :
 - le terminal = un bloc encre (i, >_) devant ;
-- le dossier du projet = un plateau jaune (y) qui porte ses fichiers ;
+- le dossier du projet = un socle jaune (y) qui porte ses fichiers (plateau aplati par flat_hosts) ;
 - un fichier de code = un bloc fichier jaune (y) ; un fichier de données (CSV, JSON) = un bloc fichier neutre (n) ;
 - le module node:fs = un bloc programme bleu (b), comme les API de Node dans toute la stack ;
 - ce que Node cherche et ne trouve pas = un bloc rose (r), estompé.
@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -45,7 +45,7 @@ ents = [
      "title": "lire.js", "detail": "Le script qui lit le fichier de données."},
     {"id": "csv", "kind": "file", "in": "proj", "at": rel(1.6, -0.9, 0.5), "size": [1.6, 1.6, 0.45], "tone": "n",
      "title": "data/emprunts.csv", "detail": "Le fichier de données, dans le sous-dossier `data` du projet."},
-    {"id": "ghost", "kind": "file", "at": G(-9, -3), "size": [1.6, 1.6, 0.45], "tone": "r",
+    {"id": "ghost", "kind": "file", "at": G(9, -10), "size": [1.6, 1.6, 0.45], "tone": "r",
      "title": "~/data/emprunts.csv", "label": "n'existe pas",
      "detail": "Là où Node cherche quand le terminal est dans `~` : ce fichier n'existe pas."},
     {"id": "fs", "kind": "program", "at": G(10, 3), "tone": "b", "title": "node:fs",
@@ -177,4 +177,5 @@ lesson = {
                {"tone": "b", "label": "module de Node"}, {"tone": "r", "label": "introuvable"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "fs-paths.scene.json", "node-fs-paths"))

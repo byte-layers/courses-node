@@ -2,7 +2,7 @@
 
 Exemple : une table de livres, ouverte depuis un script Node.
 Dessin (le même pour toute la stack node-databases) :
-- le code = un bloc programme pervenche (v) ; un processus = un plateau neutre (n) qui porte ce qui vit dedans ;
+- le code = un bloc programme pervenche (v) ; un processus = un socle plat (n, flat_hosts) qui porte ce qui vit dedans ;
 - la base = un cylindre bleu (b) ; un fichier sur le disque = un bloc fichier jaune (y) ; un serveur de base = un nœud bleu (b) ;
 - une requête = un paquet pervenche (v) ; ce qui revient = vert (g) ; ce qui est exclu ou perdu = rose (r).
 Lecture de bas en haut : le code devant, ce qu'il appelle au fond.
@@ -12,16 +12,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     # 1. fichier ou serveur
     {"id": "proc", "kind": "layer", "at": G(-6, 4), "size": [5, 5, 0.5], "tone": "n", "title": "processus node",
-     "detail": "Le **processus** de votre programme : SQLite y tourne, comme une bibliothèque, sans programme à part."},
-    {"id": "app", "kind": "program", "in": "proc", "at": [0, 0, 0.5], "tone": "v", "title": "votre script"},
+     "detail": "Le **processus** de ton programme : SQLite y tourne, comme une bibliothèque, sans programme à part."},
+    {"id": "app", "kind": "program", "in": "proc", "at": [0, 0, 0.5], "tone": "v", "title": "ton script"},
     {"id": "dbfile", "kind": "file", "at": G(-6, -6), "tone": "y", "title": "library.db",
      "detail": "Toute la base tient dans **un fichier** : tables, index, données."},
-    {"id": "app2", "kind": "program", "at": G(7, 6), "tone": "v", "title": "votre script"},
+    {"id": "app2", "kind": "program", "at": G(7, 6), "tone": "v", "title": "ton script"},
     {"id": "net", "kind": "node", "at": G(7, -1), "size": [1.8, 1.8, 0.8], "tone": "n", "title": "réseau", "sub": "port 5432"},
     {"id": "pgsrv", "kind": "node", "at": G(7, -8), "tone": "b", "title": "serveur PostgreSQL",
      "detail": "Un **serveur** de base : un programme à installer, lancer, administrer, qui écoute sur le réseau."},
@@ -62,7 +62,7 @@ steps.append({
         wait(800),
         scene(show=["dbfile"], link=[L("app", "dbfile")], set=[{"id": x, "dim": True} for x in ("app2", "net", "pgsrv")], ms=700),
         send(["app", "dbfile"], tone="v", label="SELECT", reply="lignes"),
-        scene(say="Avec **SQLite**, le code de la base tourne **dans votre processus** et lit directement un fichier.",
+        scene(say="Avec **SQLite**, le code de la base tourne **dans ton processus** et lit directement un fichier.",
               set=[{"id": "dbfile", "label": "rien à installer"}]),
         wait(800),
         scene(say="`node:sqlite` embarque SQLite dans Node : **aucun paquet npm**, aucun serveur.",
@@ -164,7 +164,7 @@ steps.append({
         send(["app4", "mem"], tone="v", label="SELECT", reply="3 lignes"),
         scene(say="Il lance ses requêtes, vérifie les résultats…", set=[{"id": "app4", "label": "3 livres : ok"}]),
         wait(700),
-        scene(hide=["mem"], set=[{"id": "proc4", "label": "terminé", "dim": True}], hud=[hud("livres", "—", "r")],
+        scene(hide=["mem"], set=[{"id": "proc4", "note": "terminé", "dim": True}], hud=[hud("livres", "—", "r")],
               say="…puis le processus se termine, et la base **disparaît** avec lui : rien à nettoyer.", ms=900),
         wait(2200),
     ],
@@ -196,4 +196,5 @@ lesson = {
                {"tone": "y", "label": "fichier"}, {"tone": "g", "label": "résultat"}, {"tone": "r", "label": "exclu, perdu"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "sqlite.scene.json", "node-sqlite-sqlite"))

@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 
 def typ(t):
@@ -169,4 +169,5 @@ lesson = {
                {"tone": "g", "label": "Node.js, ça marche"}, {"tone": "r", "label": "ça casse"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "modules.scene.json", "node-modules"))

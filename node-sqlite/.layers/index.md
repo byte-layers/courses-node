@@ -43,7 +43,7 @@ C'est la base des applications mobiles, des navigateurs, de nombreux outils en l
 
 ## Ouvrir la base, puis exécuter du SQL avec `exec`
 
-Deux gestes suffisent pour créer une table. `new DatabaseSync(chemin)` **ouvre** la base, et crée le fichier s'il n'existe pas ; `db.exec(sql)` lance du SQL tel quel :
+Deux gestes suffisent pour créer une table : `new DatabaseSync(chemin)` **ouvre** la base, et crée le fichier s'il n'existe pas ; `db.exec(sql)` lance du SQL tel quel.
 
 ```scene
 lesson: assets/sqlite.scene.json
@@ -54,12 +54,14 @@ step: exec
 
 ## Préparer une requête, puis la lancer : `run`, `get`, `all`
 
-Pour des valeurs qui changent, on **prépare** la requête : `db.prepare(sql)` rend une **requête préparée** (un `StatementSync`), avec des `?` à la place des valeurs. On la lance ensuite autant de fois qu'on veut :
+Pour des valeurs qui changent, on **prépare** la requête. `db.prepare(sql)` rend une **requête préparée** (un `StatementSync`), avec des `?` à la place des valeurs. On la lance ensuite autant de fois qu'on veut, avec des valeurs différentes.
 
 ```scene
 lesson: assets/sqlite.scene.json
 step: prepare
 ```
+
+Trois méthodes la lancent, selon ce qu'on attend en retour :
 
 | Méthode | Pour | Ce qu'elle rend |
 |---|---|---|
@@ -69,7 +71,7 @@ step: prepare
 
 Les objets rendus s'affichent `[Object: null prototype] { id: 1, title: 'Dune', … }` dans la console : des objets sans prototype, qui se lisent comme les autres (`livre.title`).
 
-Les **clés étrangères** sont vérifiées par défaut. Prenez une table d'emprunts, `loans`, dont la colonne `book_id` déclare `REFERENCES books (id)`, et une base de trois livres : `INSERT INTO loans (book_id, borrower) VALUES (?, ?)` lancé avec `run(42, "Ada")` est refusé, car le livre 42 n'existe pas, et `run` lève `FOREIGN KEY constraint failed`.
+Les **clés étrangères** sont vérifiées par défaut. Prenez une table d'emprunts, `loans`, dont la colonne `book_id` déclare `REFERENCES books (id)`, et une base de trois livres. Lancé avec `run(42, "Ada")`, `INSERT INTO loans (book_id, borrower) VALUES (?, ?)` est refusé, car le livre 42 n'existe pas : `run` lève `FOREIGN KEY constraint failed`.
 
 Les `?` ne sont pas qu'une commodité : ils protègent de l'injection SQL, le sujet de [Requêtes paramétrées et injection SQL](https://byte-layers.com/fr/bits/sql-parameters).
 
@@ -81,25 +83,25 @@ Les `?` ne sont pas qu'une commodité : ils protègent de l'injection SQL, le su
 const db = new DatabaseSync(":memory:");
 ```
 
-Suivez la vie d'une telle base pendant un test :
+Chaque lancement part d'une base vide, et rien ne reste sur le disque.
 
 ```scene
 lesson: assets/sqlite.scene.json
 step: memory
 ```
 
-Chaque lancement part d'une base vide, et rien ne reste sur le disque. C'est l'usage qu'on fait d'**H2** en Java : des tests qui créent leurs tables et leurs données, vérifient, puis disparaissent. Attention au revers : une base en mémoire ne parle que le SQL de SQLite, et une requête propre à PostgreSQL qui passe ici peut échouer en production.
+C'est l'usage qu'on fait d'**H2** en Java : des tests qui créent leurs tables et leurs données, vérifient, puis disparaissent. Attention au revers : une base en mémoire ne parle que le SQL de SQLite, et une requête propre à PostgreSQL qui passe ici peut échouer en production.
 
 ## Le fichier `.db` reste hors du dépôt
 
-On versionne le **code** et le **schéma** (un `schema.sql`, ou des migrations), qui suffisent à recréer la base. Le fichier de base, lui, reste en dehors de Git :
+On versionne le **code** et le **schéma** (un `schema.sql`, ou des migrations), qui suffisent à recréer la base. Le fichier de base, lui, reste en dehors de Git.
 
 ```scene
 lesson: assets/sqlite.scene.json
 step: git
 ```
 
-Il change à chaque écriture, ses différences ne se lisent pas (c'est un fichier binaire), et il peut contenir des données personnelles. Une ligne suffit dans `.gitignore` :
+Ce fichier change à chaque écriture, ses différences ne se lisent pas (c'est un fichier binaire), et il peut contenir des données personnelles. Une ligne suffit dans `.gitignore` :
 
 ```text
 *.db

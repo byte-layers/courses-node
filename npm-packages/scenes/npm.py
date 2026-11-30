@@ -6,9 +6,9 @@ dépendance de développement, et on lance ses scripts.
 Dessin, une règle par sorte (le même pour toute la stack « Node.js : premiers pas ») :
 - vous = un acteur devant ; le terminal = un bloc encre (i, >_) devant ;
 - le registre npm (npmjs.com) = un cylindre neutre (n) au fond : il stocke les paquets publiés ;
-- votre projet = un plateau jaune (y) qui porte ses fichiers ; package.json et package-lock.json = des blocs fichier
+- votre projet = un socle jaune (y) qui porte ses fichiers (plateau devenu socle plat par flat_hosts : on vise ses fichiers, jamais le socle) ; package.json et package-lock.json = des blocs fichier
   neutres (n) ; node_modules = un bloc bleu (b), comme les modules qui ne sont pas à vous ;
-- le dépôt Git = un plateau neutre (n) : ce qui y est posé est versionné ; ce qui reste hors du plateau ne l'est pas.
+- le dépôt Git = un socle neutre (n) : ce qui y est posé est versionné ; ce qui reste hors du socle ne l'est pas.
 Lecture de bas en haut : vous et le terminal devant (sy 9), le projet au milieu (sy 0), le registre au fond (sy -11).
 """
 import sys
@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -51,7 +51,7 @@ ents = [
     {"id": "nm", "kind": "file", "in": "proj", "at": rel(2.7, -2.7), "size": [1.6, 1.6, 0.6], "tone": "b",
      "title": "node_modules",
      "detail": "Le code des paquets installés. Il se reconstruit à tout moment avec `npm install`."},
-    {"id": "reg", "kind": "store", "at": G(3, -12), "tone": "n", "title": "registre npm", "sub": "npmjs.com",
+    {"id": "reg", "kind": "store", "at": G(-3, -12), "tone": "n", "title": "registre npm", "sub": "npmjs.com",
      "detail": "Le **registre npm** stocke les paquets publiés : des millions, librement téléchargeables."},
     {"id": "git", "kind": "layer", "at": G(-8, -4), "size": [4.6, 4.6, 0.55], "tone": "n", "title": "dépôt Git",
      "detail": "Ce qui est posé sur ce plateau est **versionné** : envoyé avec le code et récupéré par les autres."},
@@ -71,15 +71,16 @@ steps = []
 steps.append({
     "id": "init", "label": "npm init", "title": "npm init -y écrit package.json",
     "body": ["Un dossier devient un projet npm quand il a son `package.json`."],
-    "labels": "left", "show": ["vous", "term", "proj"], "links": [L("vous", "term"), L("term", "proj")],
+    "labels": "left", "show": ["vous", "term", "proj", {"id": "pkg", "dim": True}],
+    "links": [L("vous", "term"), L("term", "pkg")],
     "widgets": [TERM],
     "script": [
         wait(700), typ("npm init -y"),
-        send(["term", "proj"], label="npm init -y",
+        send(["term", "pkg"], label="npm init -y",
              explain=["`npm init` crée le projet ; `-y` accepte toutes les réponses par défaut, sans questions."]),
         out("Wrote to /Users/lea/biblio/package.json:"),
         scene(say="npm écrit **`package.json`** : le nom du dossier, la version `1.0.0`, un script `test`, et `\"type\": \"commonjs\"`.",
-              show=["pkg"]),
+              set=[{"id": "pkg", "dim": False}]),
         PROMPT, wait(2400),
     ],
 })
@@ -89,16 +90,17 @@ steps.append({
     "id": "install", "label": "npm install", "title": "npm install télécharge le paquet dans node_modules",
     "body": ["`npm install picocolors` demande le paquet au registre, le range dans `node_modules` et le note dans `package.json`."],
     "labels": "left", "show": ["vous", "term", "proj", "pkg", "reg"],
-    "links": [L("vous", "term"), L("term", "proj"), L("proj", "reg")],
+    "links": [L("vous", "term"), L("term", "reg")],
     "hud": [{"label": "dependencies", "value": "aucune"}],
     "widgets": [TERM],
     "script": [
         wait(700), typ("npm install picocolors"),
-        send(["term", "proj", "reg"], label="picocolors",
-             explain=["Tu demandes le paquet `picocolors`.", "npm le cherche dans le **registre**, sur npmjs.com."]),
-        send(["reg", "proj"], tone="b", label="picocolors 1.1.1",
+        send(["term", "reg"], label="picocolors",
+             explain=["Tu demandes le paquet `picocolors` : npm le cherche dans le **registre**, sur npmjs.com."]),
+        scene(show=[{"id": "nm", "dim": True}], link=[L("reg", "nm")], ms=500),
+        send(["reg", "nm"], tone="b", label="picocolors 1.1.1",
              explain=["Le registre envoie la dernière version publiée."]),
-        scene(say="Le code du paquet arrive dans **`node_modules`**, dans le dossier du projet.", show=["nm"],
+        scene(say="Le code du paquet arrive dans **`node_modules`**, dans le dossier du projet.", set=[{"id": "nm", "dim": False}],
               link=[L("pkg", "nm", dashed=True)]),
         scene(say="`package.json` le note dans `dependencies` : `\"picocolors\": \"^1.1.1\"`, une version 1.1.1 ou plus récente, sans changer de 1.",
               set=[{"id": "pkg", "label": "picocolors ^1.1.1"}], hud=[hud("dependencies", "picocolors", "b")]),
@@ -184,4 +186,5 @@ lesson = {
                {"tone": "n", "label": "npm, registre"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "npm.scene.json", "npm-packages"))

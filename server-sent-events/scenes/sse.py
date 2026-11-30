@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "srv", "kind": "node", "at": G(0, -6), "tone": "n", "title": "serveur Node.js", "icon": "⚙",
@@ -102,7 +102,7 @@ steps.append({
               set=[{"id": "srv", "label": "redémarre…", "tone": "r", "dim": True}, {"id": "page", "label": "flux coupé", "tone": "r"}],
               unlink=[{"from": "page", "to": "srv"}]),
         wait(1300),
-        scene(say="`EventSource` attend quelques secondes (`retry:`), puis **rouvre** le flux, sans une ligne de code de votre part.",
+        scene(say="`EventSource` attend quelques secondes (`retry:`), puis **rouvre** le flux, sans une ligne de code de ta part.",
               set=[{"id": "srv", "label": "numéro 10", "tone": "n", "dim": False}, {"id": "page", "label": "se reconnecte…", "tone": "b"}],
               link=[L("page", "srv")]),
         send(["page", "srv"], label="Last-Event-ID: 9", tone="v"),
@@ -145,4 +145,5 @@ lesson = {
                {"tone": "g", "label": "événement"}, {"tone": "r", "label": "coupure"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "sse.scene.json", "server-sent-events"))

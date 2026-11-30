@@ -75,6 +75,72 @@ def traffic(path, gap=380, fallback=None, only=None, **kw):
     return d
 
 
+def flat_hosts(lesson):
+    """Remplace chaque plateau hôte (`layer` qui porte des blocs, jamais relié) par un socle plat en pointillés (`zone`), et pose ses enfants au sol.
+
+    Le moteur peint liens et paquets sous les entités : un trajet vers un bloc posé sur un plateau passerait sous le
+    plateau, invisible (retour de Boris, 2026-11-30). Sur un socle plat, liens et paquets restent visibles. Le titre du
+    plateau devient l'étiquette du socle ; une note posée par étape s'y ajoute (« Node.js · le plus ancien ») ; le
+    `detail` et le `sub` d'un plateau sont perdus (un socle n'en a pas). Contrôle : tools/checks/hidden_packets.py.
+    """
+    ents = lesson.get("entities", [])
+    # un socle ne se relie pas : seuls les plateaux qui portent des blocs et ne sont jamais visés deviennent des socles
+    hosts = {e.get("in") for e in ents}
+    aimed = set()
+    for st in lesson.get("steps", []):
+        ls = list(st.get("links", []))
+        for a in st.get("script", []):
+            ls += a.get("link", [])
+            if a.get("do") == "send":
+                aimed.update(r.split(":")[0] for r in a["path"])
+        for l in ls:
+            aimed.update(r.split(":")[0] for r in (l.get("path") or [l["from"], l["to"]]))
+    layers = {e["id"]: e for e in ents if e.get("kind") == "layer" and e["id"] in hosts and e["id"] not in aimed}
+    if not layers:
+        return lesson
+    titles = {i: e.get("title", "") for i, e in layers.items()}
+
+    def label(i, note=None):
+        t = titles[i]
+        return (f"{t} · {note}" if note else t)[:40]
+
+    def patch(d):
+        if not isinstance(d, dict) or d.get("id") not in layers:
+            return d
+        i = d["id"]
+        out = {k: v for k, v in d.items() if k in ("id", "at", "in", "tone", "dim")}
+        if "title" in d and d["title"]:
+            titles[i] = d["title"]
+        if "note" in d or "title" in d:
+            out["label"] = label(i, d.get("note"))
+        if isinstance(out.get("at"), list):
+            out["at"] = out["at"][:2]
+        return out
+
+    new = []
+    for e in ents:
+        if e["id"] in layers:
+            z = {"id": e["id"], "kind": "zone", "at": e["at"][:2], "size": e["size"][:2], "label": label(e["id"], e.get("note"))}
+            for k in ("in", "tone"):
+                if k in e:
+                    z[k] = e[k]
+            new.append(z)
+        else:
+            if e.get("in") in layers and len(e.get("at", [])) == 3:
+                e = dict(e, at=[e["at"][0], e["at"][1], 0])
+            new.append(e)
+    lesson["entities"] = new
+    for st in lesson.get("steps", []):
+        for key in ("show", "set"):
+            if key in st:
+                st[key] = [patch(x) for x in st[key]]
+        for a in st.get("script", []):
+            for key in ("show", "set"):
+                if key in a:
+                    a[key] = [patch(x) for x in a[key]]
+    return lesson
+
+
 def write(lesson, *paths):
     """Écrit la leçon (JSON indenté, UTF-8) à chaque chemin."""
     for out in paths:

@@ -3,6 +3,7 @@
 Exemple : une petite application de livres et d'emprunts, qui lit et écrit dans une base.
 Dessin, une règle par sorte (le même pour toute la stack node-databases) :
 - le code de l'application (une fonction, un module, une route) = un bloc programme pervenche (v) ;
+- le pool = un socle plat (flat_hosts) qui porte ses connexions ; chaque connexion ouverte est reliée au serveur ;
 - un module partagé (db.js) ou un fichier = un bloc fichier jaune (y) ;
 - la base de données = un cylindre bleu (b) ; une connexion = un lien vers la base, comptée dans un encart ;
 - le repository = un nœud rose (r) ; une couche d'outil (ORM, query builder, driver) = un nœud neutre (n) ;
@@ -14,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     # 1. une connexion par requête
@@ -38,12 +39,12 @@ ents = [
     {"id": "c1", "kind": "file", "in": "pool", "at": [-1.9, 0, 0.5], "size": [1.2, 1.2, 0.35], "tone": "n"},
     {"id": "c2", "kind": "file", "in": "pool", "at": [0, 0, 0.5], "size": [1.2, 1.2, 0.35], "tone": "n"},
     {"id": "c3", "kind": "file", "in": "pool", "at": [1.9, 0, 0.5], "size": [1.2, 1.2, 0.35], "tone": "n"},
-    {"id": "r1", "kind": "program", "at": G(-8, 8), "tone": "v", "title": "requête",
+    {"id": "r1", "kind": "program", "at": G(-8, 12), "tone": "v", "title": "requête",
      "detail": "Cinq requêtes arrivent en même temps, par exemple cinq visiteurs d'un site."},
-    {"id": "r2", "kind": "program", "at": G(-4, 8), "tone": "v"},
-    {"id": "r3", "kind": "program", "at": G(0, 8), "tone": "v"},
-    {"id": "r4", "kind": "program", "at": G(4, 8), "tone": "v"},
-    {"id": "r5", "kind": "program", "at": G(8, 8), "tone": "v"},
+    {"id": "r2", "kind": "program", "at": G(-4, 12), "tone": "v"},
+    {"id": "r3", "kind": "program", "at": G(0, 12), "tone": "v"},
+    {"id": "r4", "kind": "program", "at": G(4, 12), "tone": "v"},
+    {"id": "r5", "kind": "program", "at": G(8, 12), "tone": "v"},
     # 4. le repository
     {"id": "route", "kind": "program", "at": G(-6, 8), "tone": "v", "title": "route GET /books"},
     {"id": "import", "kind": "program", "at": G(6, 8), "tone": "v", "title": "import d'un CSV"},
@@ -52,15 +53,15 @@ ents = [
      "detail": "Le **repository** : un objet qui offre des opérations sur les livres, et le seul endroit où s'écrit leur SQL."},
     {"id": "db4", "kind": "store", "at": G(0, -9), "tone": "b", "title": "base"},
     # 5. les étages
-    {"id": "app5", "kind": "program", "at": G(-12, 7), "tone": "v", "title": "votre code"},
+    {"id": "app5", "kind": "program", "at": G(-12, 7), "tone": "v", "title": "ton code"},
     {"id": "repo5", "kind": "node", "at": G(-7, 4), "size": [2.2, 2.2, 0.9], "tone": "r", "title": "repository"},
     {"id": "orm", "kind": "node", "at": G(-2, 1), "size": [2.2, 2.2, 0.9], "tone": "n", "title": "ORM", "sub": "TypeORM",
-     "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à votre place."},
+     "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à ta place."},
     {"id": "qb", "kind": "node", "at": G(3, -2), "size": [2.2, 2.2, 0.9], "tone": "n", "title": "query builder",
      "detail": "Le **query builder** fabrique le texte SQL à partir d'appels de fonctions. Knex en est un ; TypeORM a le sien, dessous."},
     {"id": "drv", "kind": "node", "at": G(8, -5), "size": [2.2, 2.2, 0.9], "tone": "n", "title": "driver",
      "sub": "node:sqlite, better-sqlite3, pg",
-     "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que vous écrivez vous-même."},
+     "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que tu écris toi-même."},
     {"id": "db5", "kind": "store", "at": G(13, -8), "tone": "b", "title": "base"},
 ]
 steps = []
@@ -115,14 +116,14 @@ steps.append({
     "body": ["Avec un serveur de base, l'application ouvre ses connexions à la demande, puis les garde ouvertes et les prête."],
     "hud": [{"label": O, "value": "0 / 3"}, {"label": W, "value": "0"}],
     "show": ["pg", "pool", "c1", "c2", "c3", "r1", "r2", "r3", "r4", "r5"],
-    "links": [L("pool", "pg")],
+    "links": [],
     "script": [
         wait(800),
         scene(say="Le **pool** démarre vide : il n'ouvre une connexion qu'à la première demande, jusqu'à trois.",
-              set=[{"id": "pool", "label": "0 ouverte"}] + [{"id": c, "dim": True} for c in ("c1", "c2", "c3")], ms=300),
+              set=[{"id": "pool", "note": "0 ouverte"}] + [{"id": c, "dim": True} for c in ("c1", "c2", "c3")], ms=300),
         wait(700),
-        scene(link=[L("r1", "c1"), L("r2", "c2"), L("r3", "c3")],
-              set=[{"id": c, "tone": "g", "dim": False} for c in ("c1", "c2", "c3")] + [{"id": "pool", "label": "3 ouvertes, prêtées"}],
+        scene(link=[L("r1", "c1"), L("r2", "c2"), L("r3", "c3"), L("c1", "pg"), L("c2", "pg"), L("c3", "pg")],
+              set=[{"id": c, "tone": "g", "dim": False} for c in ("c1", "c2", "c3")] + [{"id": "pool", "note": "3 ouvertes, prêtées"}],
               hud=[hud(O, "3 / 3", "y")], ms=600),
         send(["r1", "c1", "pg"], tone="v", label="SELECT"),
         scene(say="Trois requêtes arrivent ensemble : le pool ouvre trois connexions et en **prête** une à chacune ; les suivantes attendent.",
@@ -132,10 +133,10 @@ steps.append({
         send(["c1", "r1"], tone="g", label="lignes"),
         scene(say="Une requête a fini : elle **rend** sa connexion, que le pool **garde ouverte** et prête à la suivante, sans la rouvrir.",
               unlink=[L("r1", "c1")], link=[L("r4", "c1")], hide=["r1"],
-              set=[{"id": "r4", "dim": False, "label": None}], hud=[hud(W, "1", "r")]),
+              set=[{"id": "r4", "dim": False, "label": None, "at": G(-8, 12)}], hud=[hud(W, "1", "r")]),
         send(["r4", "c1", "pg"], tone="v", label="SELECT"),
         scene(say="Le nombre de connexions reste **borné** : le serveur n'en voit jamais plus de trois venues de cette application.",
-              set=[{"id": "pool", "label": "jamais plus de 3"}]),
+              set=[{"id": "pool", "note": "jamais plus de 3"}]),
         wait(2200),
     ],
 })
@@ -175,7 +176,7 @@ steps.append({
     "script": [
         wait(700),
         send(["app5", "repo5"], tone="v", label="findById(2)"),
-        scene(say="Votre code appelle le repository : **aucun SQL** à cet étage.", set=[{"id": "app5", "label": "aucun SQL"}], ms=300),
+        scene(say="Ton code appelle le repository : **aucun SQL** à cet étage.", set=[{"id": "app5", "label": "aucun SQL"}], ms=300),
         scene(set=[{"id": "orm", "dim": False}], ms=500),
         send(["repo5", "orm"], tone="v", label="findOneBy({ id: 2 })"),
         scene(say="Avec un **ORM**, le repository demande un objet `Book` ; l'ORM sait quelle table et quelles colonnes.",
@@ -200,4 +201,5 @@ lesson = {
                {"tone": "g", "label": "résultat, prêtée"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "access.scene.json", "data-access-layer-access"))

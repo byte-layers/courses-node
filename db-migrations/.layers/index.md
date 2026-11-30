@@ -30,7 +30,7 @@ L'exemple garde la bibliothèque : une table `books`, une table `loans`. La vers
 
 ## Le code change, les bases ne suivent pas toutes
 
-Ajouter la colonne à la main, sur sa base, est rapide. Le problème arrive avec les autres bases :
+Ajouter la colonne à la main, sur sa base, est rapide. Le problème arrive avec les autres bases, qui n'ont pas reçu la commande.
 
 ```scene
 lesson: assets/migrations.scene.json
@@ -50,7 +50,7 @@ migrations/
   003-add-returned-at.sql   ALTER TABLE loans ADD COLUMN returned_at TEXT;
 ```
 
-Un petit programme les applique. Il garde dans la base elle-même une **table de suivi**, qui note chaque fichier appliqué :
+Un petit programme les applique. Il garde dans la base elle-même une **table de suivi**, qui note chaque fichier appliqué, et n'applique que ceux qu'elle n'a pas encore notés.
 
 ```scene
 lesson: assets/migrations.scene.json
@@ -61,25 +61,27 @@ Chaque migration passe dans une **transaction** : si une instruction échoue, ri
 
 ## Une migration passée ne se modifie pas : on en écrit une nouvelle
 
-Une fois qu'une migration est appliquée quelque part, son fichier est figé. Si vous le modifiez, la table de suivi dit « déjà fait », et la modification ne s'applique **que sur les bases neuves** :
+Une fois qu'une migration est appliquée quelque part, son fichier est figé. Si vous le modifiez, la table de suivi dit « déjà fait », et la modification ne s'applique **que sur les bases neuves**.
 
 ```scene
 lesson: assets/migrations.scene.json
 step: never-edit
 ```
 
-Pour le repérer, la table note une **empreinte** (*checksum*) du contenu de chaque fichier, par exemple son SHA-256 ; un fichier dont l'empreinte a changé est refusé. Le bon geste est toujours le même : remettre le fichier tel qu'il était et écrire une **nouvelle** migration. Seule exception, une migration jamais partagée, encore sur votre seul poste.
+Pour repérer un fichier modifié, la table note une **empreinte** (*checksum*) du contenu de chaque fichier, par exemple son SHA-256 ; un fichier dont l'empreinte a changé est refusé. Le bon geste est toujours le même : remettre le fichier tel qu'il était et écrire une **nouvelle** migration. Seule exception, une migration jamais partagée, encore sur votre seul poste.
 
 > 💡 **Remarque.** Beaucoup d'outils proposent aussi une migration **descendante** (`down`), qui défait la montante (`up`) : pratique sur son poste pour revenir en arrière. En production, on préfère en général corriger en avant, par une nouvelle migration : un `down` qui supprime une colonne supprime aussi ses données.
 
 ## Flyway, Liquibase, Knex, TypeORM : le même mécanisme
 
-En production, on prend en général un outil existant plutôt qu'un script maison. Deux familles existent, et toutes reprennent le mécanisme ci-dessus :
+En production, on prend en général un outil existant plutôt qu'un script maison. Ces outils forment deux familles : ceux qui ne dépendent pas de la techno (Flyway, Liquibase), et ceux d'un projet Node (Knex, TypeORM). Tous reprennent le mécanisme des sections précédentes.
 
 ```scene
 lesson: assets/migrations.scene.json
 step: tools
 ```
+
+Le tableau compare leurs migrations, leur table de suivi, et ce qu'ils font d'un fichier modifié :
 
 | Outil | Famille | Les migrations | La table de suivi | Fichier modifié |
 |---|---|---|---|---|

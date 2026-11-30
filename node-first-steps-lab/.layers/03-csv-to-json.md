@@ -40,7 +40,7 @@ Chroniques martiennes,Léa,-12
 
 Cette section est un **objectif**. Le module **`node:fs`** (*file system*) lit et écrit les fichiers : `readFileSync(chemin, "utf8")` rend le contenu en texte, `writeFileSync(chemin, texte)` crée ou remplace un fichier.
 
-Le piège est le chemin : `"data/emprunts.csv"` est **relatif**, et Node.js le complète avec le dossier **du terminal**, pas celui du script. La scène montre un script de lecture lancé depuis le dossier personnel :
+Le piège est le chemin : `"data/emprunts.csv"` est **relatif**, et Node.js le complète avec le dossier **du terminal**, pas celui du script. Que se passe-t-il quand on lance un script de lecture depuis le dossier personnel ?
 
 ```scene
 lesson: assets/cwd.scene.json

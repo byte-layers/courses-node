@@ -21,17 +21,17 @@ contract:
   validated_on: 2026-11-30
 ---
 
-Un guichet appelle un nouveau numéro toutes les trois secondes, et une page l'affiche sans être rechargée ; elle a aussi un bouton pour appeler le suivant. Les Server-Sent Events savent pousser chaque numéro vers la page, mais la page ne peut rien répondre sur le même flux. Pour un chat, un jeu ou un éditeur partagé, il faut que les deux côtés parlent quand ils veulent : c'est ce qu'offre **WebSocket**, un protocole à part, qui s'ouvre pourtant par une requête HTTP. Vous saurez comment se passe cette ouverture, ce qui circule ensuite, et ce qu'il faut à Node.js pour jouer le rôle du serveur.
+Un guichet appelle un nouveau numéro toutes les trois secondes, et une page l'affiche sans être rechargée ; elle a aussi un bouton pour appeler le suivant. Les Server-Sent Events savent pousser chaque numéro vers la page, mais la page ne peut rien répondre sur le même flux. Pour un chat, un jeu ou un éditeur partagé, il faut que les deux côtés parlent quand ils veulent. C'est ce qu'offre **WebSocket** : un protocole à part, qui s'ouvre pourtant par une requête HTTP. Vous saurez comment se passe cette ouverture, ce qui circule ensuite, et ce qu'il faut à Node.js pour jouer le rôle du serveur.
 
 **Prérequis** : le bit [Les Server-Sent Events : un flux du serveur vers la page](https://byte-layers.com/fr/bits/server-sent-events), et avant lui [Polling et long polling : faire du temps réel avec de simples requêtes HTTP](https://byte-layers.com/fr/bits/http-polling).
 
-# WebSocket
+# Un protocole à part, qui passe là où passe le web
 
-WebSocket est un protocole standard (RFC 6455), présent dans tous les navigateurs actuels. Ses adresses commencent par **`ws://`**, ou **`wss://`** quand la connexion est chiffrée, comme `https://`. Il peut utiliser le même port que le site (80 et 443 par défaut) : un serveur Node.js peut servir ses pages et ses canaux WebSocket sur un seul port.
+WebSocket est un protocole standard (RFC 6455), présent dans tous les navigateurs actuels. Pour passer là où passe déjà le web, il utilise le même port que le site : 80 par défaut, ou 443 quand la connexion est chiffrée. Un serveur Node.js peut ainsi servir ses pages et ses canaux WebSocket sur un seul port. Les adresses WebSocket commencent par **`ws://`**, ou **`wss://`** pour une connexion chiffrée, comme `https://`.
 
 ## La poignée de main : une requête HTTP qui demande à changer de protocole
 
-Tout commence par une requête HTTP `GET`, avec deux en-têtes qui disent « gardons cette connexion, mais changeons de protocole ». Si le serveur accepte, il répond **`101 Switching Protocols`**, et à partir de là, plus personne ne parle HTTP sur cette connexion.
+Tout commence par une requête HTTP `GET`, avec deux en-têtes, `Connection: Upgrade` et `Upgrade: websocket`, qui disent « gardons cette connexion, mais changeons de protocole ». Si le serveur accepte, il répond **`101 Switching Protocols`**. À partir de là, plus personne ne parle HTTP sur cette connexion.
 
 ```scene
 lesson: assets/websocket.scene.json
@@ -49,7 +49,7 @@ Côté page, cette poignée de main tient en une ligne : `new WebSocket('ws://lo
 
 ## Un canal dans les deux sens
 
-Une fois le canal ouvert, les deux côtés s'envoient des **messages** quand ils veulent, sans requête ni réponse, sur la même connexion TCP. Le protocole les transporte dans des **trames** (*frames*) ; l'onglet **Messages** de la ligne `websocket` les affiche une par une, avec leur sens.
+Une fois le canal ouvert, les deux côtés s'envoient des **messages** quand ils veulent, sans requête ni réponse, sur la même connexion TCP. Le protocole les transporte dans des **trames** (*frames*). Dans les outils de développement, l'onglet **Messages** de la ligne `websocket` les affiche une par une, avec leur sens.
 
 ```scene
 lesson: assets/websocket.scene.json
@@ -67,7 +67,7 @@ socket.onmessage = (event) => {                       // le serveur a écrit
 document.querySelector('#next').onclick = () => socket.send('next');   // la page écrit
 ```
 
-Un message est du **texte** ou des **données binaires**. Comme avec les SSE, un objet passe en JSON. Contrairement aux SSE, il n'y a **pas de reconnexion automatique** : si la connexion tombe, l'événement `close` se déclenche, et c'est à vous de rouvrir un `WebSocket`.
+Un message est du **texte** ou des **données binaires**. Comme avec les SSE, un objet passe en JSON. Contrairement aux SSE, il n'y a **pas de reconnexion automatique**. Si la connexion tombe, l'événement `close` se déclenche, et c'est à vous de rouvrir un `WebSocket`.
 
 ## Une trame pèse quelques octets de plus que son contenu
 
@@ -78,11 +78,11 @@ lesson: assets/websocket.scene.json
 step: frames
 ```
 
-Pour un message court, l'en-tête d'une trame fait **2 octets** dans le sens serveur vers page, et **6** dans l'autre sens : le navigateur y ajoute une clé de 4 octets qui brouille le contenu (le *masque*), une protection contre les proxys qui prendraient ces octets pour du HTTP. Avec des messages petits et fréquents, la différence avec le polling se compte en ordres de grandeur.
+Pour un message court, l'en-tête d'une trame fait **2 octets** du serveur vers la page, et **6** de la page vers le serveur. Les 4 octets de plus sont une clé que le navigateur ajoute pour brouiller le contenu : le *masque*. Il empêche qu'un vieux proxy prenne ces octets pour une requête HTTP. Avec des messages petits et fréquents, la différence avec le polling se compte en ordres de grandeur.
 
 ## Node.js 24 sait ouvrir un canal, pas en accepter
 
-Depuis Node.js 22, un **client** WebSocket est disponible partout, comme dans le navigateur : la classe globale `WebSocket`. Mais `node:http` ne sait pas faire la poignée de main côté serveur : il faut un paquet.
+Depuis Node.js 22, un script peut ouvrir un canal sans rien installer : la classe **`WebSocket`** est globale, comme dans le navigateur. Mais `node:http` ne sait pas faire la poignée de main côté serveur. Pour accepter des canaux, il faut un paquet.
 
 ```scene
 lesson: assets/websocket.scene.json

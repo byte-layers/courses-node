@@ -114,20 +114,17 @@
   },
   {
    "id": "pool",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -0.5,
     -0.5
    ],
    "size": [
     6.4,
-    3.2,
-    0.5
+    3.2
    ],
-   "tone": "n",
-   "title": "pool",
-   "sub": "jusqu'à 3 connexions, gardées ouvertes",
-   "detail": "Le **pool** ouvre ses connexions à la demande, les garde ouvertes après usage et les prête aux requêtes, une à la fois."
+   "label": "pool",
+   "tone": "n"
   },
   {
    "id": "c1",
@@ -136,7 +133,7 @@
    "at": [
     -1.9,
     0,
-    0.5
+    0
    ],
    "size": [
     1.2,
@@ -152,7 +149,7 @@
    "at": [
     0,
     0,
-    0.5
+    0
    ],
    "size": [
     1.2,
@@ -168,7 +165,7 @@
    "at": [
     1.9,
     0,
-    0.5
+    0
    ],
    "size": [
     1.2,
@@ -181,8 +178,8 @@
    "id": "r1",
    "kind": "program",
    "at": [
-    0.0,
-    8.0
+    2.0,
+    10.0
    ],
    "tone": "v",
    "title": "requête",
@@ -192,8 +189,8 @@
    "id": "r2",
    "kind": "program",
    "at": [
-    2.0,
-    6.0
+    4.0,
+    8.0
    ],
    "tone": "v"
   },
@@ -201,8 +198,8 @@
    "id": "r3",
    "kind": "program",
    "at": [
-    4.0,
-    4.0
+    6.0,
+    6.0
    ],
    "tone": "v"
   },
@@ -210,8 +207,8 @@
    "id": "r4",
    "kind": "program",
    "at": [
-    6.0,
-    2.0
+    8.0,
+    4.0
    ],
    "tone": "v"
   },
@@ -219,8 +216,8 @@
    "id": "r5",
    "kind": "program",
    "at": [
-    8.0,
-    0.0
+    10.0,
+    2.0
    ],
    "tone": "v"
   },
@@ -274,7 +271,7 @@
     9.5
    ],
    "tone": "v",
-   "title": "votre code"
+   "title": "ton code"
   },
   {
    "id": "repo5",
@@ -306,7 +303,7 @@
    "tone": "n",
    "title": "ORM",
    "sub": "TypeORM",
-   "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à votre place."
+   "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à ta place."
   },
   {
    "id": "qb",
@@ -339,7 +336,7 @@
    "tone": "n",
    "title": "driver",
    "sub": "node:sqlite, better-sqlite3, pg",
-   "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que vous écrivez vous-même."
+   "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que tu écris toi-même."
   },
   {
    "id": "db5",
@@ -718,12 +715,7 @@
     "r4",
     "r5"
    ],
-   "links": [
-    {
-     "from": "pool",
-     "to": "pg"
-    }
-   ],
+   "links": [],
    "script": [
     {
      "do": "wait",
@@ -734,7 +726,7 @@
      "set": [
       {
        "id": "pool",
-       "label": "0 ouverte"
+       "label": "pool · 0 ouverte"
       },
       {
        "id": "c1",
@@ -770,6 +762,18 @@
       {
        "from": "r3",
        "to": "c3"
+      },
+      {
+       "from": "c1",
+       "to": "pg"
+      },
+      {
+       "from": "c2",
+       "to": "pg"
+      },
+      {
+       "from": "c3",
+       "to": "pg"
       }
      ],
      "set": [
@@ -790,7 +794,7 @@
       },
       {
        "id": "pool",
-       "label": "3 ouvertes, prêtées"
+       "label": "pool · 3 ouvertes, prêtées"
       }
      ],
      "hud": [
@@ -869,7 +873,11 @@
       {
        "id": "r4",
        "dim": false,
-       "label": null
+       "label": null,
+       "at": [
+        2.0,
+        10.0
+       ]
       }
      ],
      "hud": [
@@ -896,7 +904,7 @@
      "set": [
       {
        "id": "pool",
-       "label": "jamais plus de 3"
+       "label": "pool · jamais plus de 3"
       }
      ],
      "say": "Le nombre de connexions reste **borné** : le serveur n'en voit jamais plus de trois venues de cette application."
@@ -1142,7 +1150,7 @@
        "label": "aucun SQL"
       }
      ],
-     "say": "Votre code appelle le repository : **aucun SQL** à cet étage.",
+     "say": "Ton code appelle le repository : **aucun SQL** à cet étage.",
      "ms": 300
     },
     {

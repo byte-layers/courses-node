@@ -24,7 +24,7 @@ Un programme qui grandit se découpe en fichiers, les **modules** : chacun range
 
 **Prérequis** : lancer un script avec `node`, vu au bit [L'environnement Node.js](https://byte-layers.com/fr/bits/node-environment). Le fichier `package.json` est expliqué en détail au bit [npm : le projet, ses dépendances et ses scripts](https://byte-layers.com/fr/bits/npm-packages) ; ici, seul son champ `"type"` compte.
 
-# Les modules
+# Découper un programme en modules
 
 Un script de trois cents lignes se relit mal, et une fonction utile à deux scripts ne doit pas être copiée deux fois. Node lit chaque fichier comme un module à part : ce qu'il déclare reste chez lui, sauf ce qu'il **exporte**.
 
@@ -39,7 +39,7 @@ export function ajouter(a, b) {
 }
 ```
 
-La scène suit l'import, puis le lancement d'`index.js` :
+Que fait Node quand `index.js` importe cette fonction et qu'on le lance ?
 
 ```scene
 lesson: assets/modules.scene.json
@@ -62,7 +62,7 @@ blanks:
 
 ## Le champ `"type"` : `Cannot use import statement outside a module`
 
-Node connaît deux systèmes de modules, et il doit savoir lequel suit un fichier `.js`. Il regarde le champ **`"type"`** du `package.json` le plus proche. Or `npm init -y` (npm 11, livré avec Node 24) écrit `"type": "commonjs"` :
+Node connaît deux systèmes de modules : les **modules ES**, ceux d'`import` et `export`, et le **CommonJS**, plus ancien, présenté plus bas. Pour savoir lequel suit un fichier `.js`, il regarde le champ **`"type"`** du `package.json` le plus proche. Or `npm init -y` (npm 11, livré avec Node 24) écrit `"type": "commonjs"`.
 
 ```scene
 lesson: assets/modules.scene.json
@@ -92,7 +92,7 @@ function ajouter(a, b) {
 module.exports = { ajouter };
 ```
 
-Et voici `index.cjs`, qui l'utilise. La scène montre ensuite `r.js`, un fichier `.js` qui appelle `require` dans un projet en `"type": "module"` : ce qui arrive quand on mélange les deux systèmes.
+`index.cjs` l'utilise avec `require`. Et que se passe-t-il quand on mélange les deux systèmes, avec un fichier `.js` qui appelle `require` dans un projet en `"type": "module"` ?
 
 ```scene
 lesson: assets/modules.scene.json
@@ -109,14 +109,14 @@ Un fichier suit **un seul** système : `require` dans un module ES donne `requir
 
 ## Les modules intégrés : `node:fs`, `node:os`, `node:path`
 
-Node est livré avec ses propres modules : les fichiers (`node:fs`), les chemins (`node:path`), le système (`node:os`), le serveur HTTP (`node:http`). Ils s'importent comme les vôtres, avec le préfixe **`node:`** au lieu d'un chemin :
+Node est livré avec ses propres modules : les fichiers (`node:fs`), les chemins (`node:path`), le système (`node:os`), le serveur HTTP (`node:http`). Ils s'importent comme les vôtres, avec le préfixe **`node:`** au lieu d'un chemin.
 
 ```scene
 lesson: assets/modules.scene.json
 step: integres
 ```
 
-Deux formes d'import se voient dans cette scène. Sans accolades, `import os from "node:os"` prend l'**export par défaut** du module, sous le nom de votre choix. Entre accolades, `import { readdirSync } from "node:fs"` prend un **export nommé**, sous son nom exact. Un module peut proposer les deux : `export default` pour l'un, `export` pour les autres.
+Ces imports prennent deux formes. Sans accolades, `import os from "node:os"` prend l'**export par défaut** du module, sous le nom de votre choix. Entre accolades, `import { readdirSync } from "node:fs"` prend un **export nommé**, sous son nom exact. Un module peut proposer les deux : `export default` pour l'un, `export` pour les autres.
 
 > 📖 [Les modules ES dans Node.js](https://nodejs.org/docs/latest-v24.x/api/esm.html) · [Choisir le système : le champ `"type"`](https://nodejs.org/docs/latest-v24.x/api/packages.html#type) · [Les modules CommonJS](https://nodejs.org/docs/latest-v24.x/api/modules.html) · [`import` (MDN)](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/import)
 

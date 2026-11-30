@@ -25,13 +25,13 @@ Un guichet appelle un nouveau numéro toutes les trois secondes, et une page doi
 
 **Prérequis** : le polling et le long polling, dans le bit [Polling et long polling : faire du temps réel avec de simples requêtes HTTP](https://byte-layers.com/fr/bits/http-polling), et un serveur écrit avec `node:http`, dans le bit [Un serveur HTTP avec l'API de Node](https://byte-layers.com/fr/bits/node-http-server).
 
-# Les Server-Sent Events
+# Quand seul le serveur a des nouvelles à donner
 
-Les SSE font partie du standard HTML depuis longtemps et marchent dans tous les navigateurs actuels. Ils restent du **HTTP ordinaire** : pas de nouveau protocole, rien à configurer de spécial sur un proxy. C'est l'outil le plus simple dès que seul le serveur a des nouvelles à donner : un compteur, un fil de notifications, la progression d'une tâche longue, le texte d'une réponse générée mot à mot.
+Un compteur, un fil de notifications, la progression d'une tâche longue, le texte d'une réponse générée mot à mot : dans tous ces cas, seul le serveur a des nouvelles à donner. Les SSE sont alors l'outil le plus simple. Ils restent du **HTTP ordinaire** : pas de nouveau protocole, rien de spécial à configurer sur un proxy. Ils font partie du standard HTML et marchent dans tous les navigateurs actuels.
 
 ## Une requête, une réponse qui ne se termine pas
 
-La page ouvre le flux ; le serveur répond tout de suite `200`, avec le type **`text/event-stream`**, mais **n'appelle jamais `res.end()`**. La réponse reste ouverte, et le serveur y écrit à chaque changement.
+La page ouvre le flux par une requête. Le serveur répond tout de suite `200`, avec le type **`text/event-stream`**, mais **n'appelle jamais `res.end()`**. La réponse reste ouverte, et le serveur y écrit un événement à chaque changement.
 
 ```scene
 lesson: assets/sse.scene.json
@@ -49,12 +49,14 @@ source.onmessage = (event) => {
 
 ## Le format : des lignes de texte
 
-Un flux SSE est du **texte**, ligne par ligne. Chaque événement est une ou plusieurs lignes `champ: valeur`, terminées par une **ligne vide**. `curl -N` (`-N` : ne pas attendre la fin pour afficher) le montre tel qu'il passe :
+Un flux SSE est du **texte**, ligne par ligne. Chaque événement est une ou plusieurs lignes `champ: valeur`, terminées par une **ligne vide**. `curl -N` affiche ce flux tel qu'il passe, sans attendre la fin de la réponse (c'est le rôle de `-N`).
 
 ```scene
 lesson: assets/sse.scene.json
 step: format
 ```
+
+Un événement peut porter quatre champs :
 
 | Champ | Rôle |
 |---|---|
@@ -74,7 +76,7 @@ function events(req, res) {
 }
 ```
 
-`Cache-Control: no-cache` empêche un intermédiaire de garder le flux en cache. Le `req.on('close', …)` compte autant que le reste : sans lui, le serveur continuerait d'écrire pour une page fermée, et garderait sa fonction en mémoire.
+`Cache-Control: no-cache` empêche un intermédiaire de garder le flux en cache. Le `req.on('close', …)` compte autant que le reste : sans lui, le serveur continuerait d'écrire pour une page fermée, et garderait en mémoire la fonction abonnée au compteur.
 
 ## Le flux coupé, EventSource se reconnecte seul
 
@@ -85,7 +87,7 @@ lesson: assets/sse.scene.json
 step: reconnect
 ```
 
-Si le serveur numérote ses événements avec `id:`, le navigateur envoie à la reconnexion l'en-tête **`Last-Event-ID`** avec le dernier numéro reçu ; au serveur de renvoyer ce qui a été manqué. Pour un compteur, l'état actuel suffit ; pour un fil de notifications, c'est ce qui évite d'en perdre.
+Si le serveur numérote ses événements avec `id:`, le navigateur envoie à la reconnexion l'en-tête **`Last-Event-ID`** avec le dernier numéro reçu. Au serveur, alors, de renvoyer ce que la page a manqué. Pour un compteur, l'état actuel suffit ; pour un fil de notifications, c'est ce qui évite d'en perdre.
 
 ## Du serveur vers la page, et c'est tout
 
@@ -98,7 +100,7 @@ step: one-way
 
 Deux autres limites à connaître :
 
-- En **HTTP/1.1**, un navigateur n'ouvre qu'environ **six connexions** vers un même serveur ; chaque flux SSE en occupe une, aussi longtemps qu'il dure. Avec sept onglets ouverts sur la même application, le septième attend. En HTTP/2, les flux partagent une seule connexion et la limite disparaît en pratique.
+- En **HTTP/1.1**, un navigateur n'ouvre qu'environ **six connexions** vers un même serveur. Chaque flux SSE en occupe une, aussi longtemps qu'il dure. Avec sept onglets ouverts sur la même application, le septième attend. En HTTP/2, les flux partagent une seule connexion et la limite disparaît en pratique.
 - Le flux transporte du **texte** : un objet passe en JSON (`JSON.stringify` d'un côté, `JSON.parse(event.data)` de l'autre).
 
 Quand la page doit, elle aussi, parler souvent au serveur (un chat, un jeu, un éditeur partagé), il faut un canal dans les deux sens : c'est WebSocket.

@@ -4,7 +4,7 @@ Dessin, une règle par sorte :
 - un outil client (curl, Bruno, un fichier .http) = un bloc programme pervenche (v) à gauche ;
 - l'API = un bloc neutre (n) à droite ;
 - un fichier qu'on garde (requête enregistrée, collection) = un bloc fichier jaune (y) ;
-- le dépôt Git du projet = un plateau neutre (n) qui porte des fichiers.
+- le dépôt Git du projet = un plateau neutre (n) qui porte des fichiers, aplati en socle par `flat_hosts` (règle 6).
 Couleurs : réponse réussie verte (g), erreur du client jaune (y).
 """
 import sys
@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -106,7 +106,7 @@ steps.append({
               show=["bru"], link=[L("bruno", "bru")]),
         wait(1300),
         scene(say="Versionnées avec le code, les requêtes changent avec lui : la relecture d'une route nouvelle montre aussi la requête qui la teste.",
-              set=[{"id": "repo", "label": "git commit"}]),
+              set=[{"id": "repo", "note": "git commit"}]),
         wait(2400),
     ],
 })
@@ -117,4 +117,5 @@ lesson = {
                {"tone": "g", "label": "succès"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "clients.scene.json", "api-clients"))

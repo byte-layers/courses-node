@@ -25,28 +25,26 @@
  "entities": [
   {
    "id": "nav",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -2.0,
     4.0
    ],
    "size": [
     6.4,
-    6.4,
-    0.4
+    6.4
    ],
-   "tone": "b",
-   "title": "navigateur",
-   "detail": "Le **navigateur** applique la règle de même origine : c'est lui qui bloque, pas l'API."
+   "label": "navigateur",
+   "tone": "b"
   },
   {
    "id": "page",
    "kind": "file",
    "in": "nav",
    "at": [
-    -1.5,
-    0.1,
-    0.4
+    0.2,
+    -1.4,
+    0
    ],
    "size": [
     1.6,
@@ -62,9 +60,9 @@
    "kind": "node",
    "in": "nav",
    "at": [
-    1.6,
     -0.2,
-    0.4
+    1.6,
+    0
    ],
    "size": [
     1.4,
@@ -129,21 +127,28 @@
     "front",
     "api"
    ],
-   "links": [
-    {
-     "from": "nav",
-     "to": "front"
-    }
-   ],
    "script": [
     {
      "do": "wait",
-     "ms": 700
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "page"
+     ],
+     "link": [
+      {
+       "from": "page",
+       "to": "front"
+      }
+     ],
+     "ms": 400
     },
     {
      "do": "send",
      "path": [
-      "nav",
+      "page",
       "front"
      ],
      "label": "GET /",
@@ -152,9 +157,6 @@
     },
     {
      "do": "scene",
-     "show": [
-      "page"
-     ],
      "hud": [
       {
        "label": "origine",
@@ -259,9 +261,9 @@
      "do": "send",
      "path": [
       "api",
-      "nav"
+      "page"
      ],
-     "label": "200, sans autorisation",
+     "label": "200, retenue",
      "tone": "r"
     },
     {

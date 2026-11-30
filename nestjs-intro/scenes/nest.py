@@ -3,6 +3,7 @@
 Dessin, une règle par sorte :
 - le client = un bloc programme pervenche (v) à gauche ;
 - l'application Nest = un grand plateau neutre (n) ; un module = un plateau bleu (b) posé dessus ;
+  le module, jamais visé, devient un socle plat (`flat_hosts`, règle 6) ;
 - une classe écrite par vous (contrôleur, service) = un bloc fichier jaune (y) ;
 - ce que Nest fournit (pipe, filtre d'exceptions, injecteur) = un bloc programme (v) dans l'application.
 Couleurs : réponse réussie verte (g), refus jaune (y).
@@ -12,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -32,7 +33,7 @@ ents = [
      "detail": "Le **contrôleur** reçoit les requêtes HTTP : une méthode par route."},
     {"id": "svc", "kind": "file", "in": "mod", "at": rel(1.8, 1), "size": [1.5, 1.5, 0.4], "tone": "y", "title": "LoansService",
      "detail": "Le **service** porte le métier et l'accès aux données ; il ne connaît pas HTTP."},
-    {"id": "inj", "kind": "program", "at": G(4, 10), "tone": "v", "title": "injecteur",
+    {"id": "inj", "kind": "program", "at": G(-3, 9), "tone": "v", "title": "injecteur",
      "detail": "L'**injecteur** de Nest crée les services et les passe à ceux qui les demandent."},
 ]
 R = "réponse"
@@ -143,4 +144,5 @@ lesson = {
                {"tone": "b", "label": "module"}, {"tone": "g", "label": "succès"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "nest.scene.json", "nestjs-intro"))

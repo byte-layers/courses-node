@@ -818,7 +818,7 @@
        "label": "logging : query"
       }
      ],
-     "say": "Avec le **journal des requêtes** (`logging`), chaque SQL envoyé s'affiche : ici, des alias que vous n'auriez pas écrits."
+     "say": "Avec le **journal des requêtes** (`logging`), chaque SQL envoyé s'affiche : ici, des alias que tu n'aurais pas écrits."
     },
     {
      "do": "wait",

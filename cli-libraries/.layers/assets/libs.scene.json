@@ -7,7 +7,7 @@
  "legend": [
   {
    "tone": "v",
-   "label": "votre outil"
+   "label": "ton outil"
   },
   {
    "tone": "b",
@@ -169,7 +169,7 @@
     -8.0,
     2.0
    ],
-   "label": "vous, au clavier"
+   "label": "toi, au clavier"
   },
   {
    "id": "pipe",

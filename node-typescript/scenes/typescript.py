@@ -5,7 +5,7 @@ Exemple du bit : emprunt.ts, un type Emprunt et une fonction annotée ; lancé p
 Dessin, une règle par sorte (le même pour toute la stack « Node.js : premiers pas ») :
 - le terminal = un bloc encre (i, >_) devant ;
 - un fichier de code = un bloc fichier jaune (y) ;
-- Node.js = un plateau vert (g) qui porte ce qui tourne dedans : l'effaceur de types (b, comme les API de Node) et V8
+- Node.js = un socle vert (g, plateau aplati par flat_hosts) qui porte ce qui tourne dedans : l'effaceur de types (b, comme les API de Node) et V8
   (v, JS) ;
 - tsc, le vérificateur de TypeScript, = un bloc programme neutre (n) à part : il ne fait pas partie de Node ;
 - une erreur de type = rose (r) ; ce qui passe = vert (g).
@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -162,4 +162,5 @@ lesson = {
                {"tone": "n", "label": "tsc, hors de Node"}, {"tone": "r", "label": "erreur"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "typescript.scene.json", "node-typescript"))

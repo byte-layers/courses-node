@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55  # hauteur d'un plateau
 
@@ -52,7 +52,7 @@ ents = [
                "`window` (la fenêtre), `fetch` (le réseau), `console`…"},
     {"id": "html", "kind": "file", "at": G(-9, -13), "tone": "y", "title": "index.html"},
     {"id": "js", "kind": "file", "at": G(9, -13), "tone": "y", "title": "script.js"},
-    {"id": "page", "kind": "layer", "at": G(0, 12), "size": [4.2, 4.2, 0.35], "tone": "b", "title": "page affichée",
+    {"id": "page", "kind": "layer", "at": G(1, 14), "size": [4.2, 4.2, 0.35], "tone": "b", "title": "page affichée",
      "label": "Bonjour"},
 
     # --- étape node
@@ -211,4 +211,5 @@ lesson = {
                {"tone": "i", "label": "API du système"}, {"tone": "y", "label": "fichier de code"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "engine-host.scene.json", "js-engine-runtime"))

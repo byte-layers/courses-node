@@ -5,7 +5,7 @@ L'exemple : un même petit script, bonjour.js, et trois programmes capables de l
 Dessin, une règle par sorte (la même que dans le bit js-engine-runtime) :
 - un runtime = un plateau neutre (n) qui porte ce qui le compose ;
 - un moteur JavaScript = un bloc node pervenche (v), icône JS ; son nom dans le label (V8, JavaScriptCore) ;
-- une pièce écrite dans un autre langage (libuv en C, le cœur Rust de Deno, le cœur Zig de Bun) = un bloc program encre (i) ;
+- une pièce écrite dans un autre langage (libuv en C, le cœur Rust de Deno, le cœur Rust de Bun) = un bloc program encre (i) ;
 - les API pour le système = un bloc program encre (i) ;
 - un service ou un outil autour (le registre npm, les outils de Bun) = un bloc jaune (y) pour ce qui est partagé
   (paquets, fichiers), vert (g) pour ce qui est autorisé, rose (r) pour ce qui est refusé ;
@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -33,13 +33,18 @@ ents = [
     {"id": "n-v8", "kind": "node", "in": "node", "at": on(-3.8, 0), "tone": "v", "title": "moteur JavaScript", "icon": "JS",
      "label": "V8"},
     {"id": "n-uv", "kind": "program", "in": "node", "at": on(3.8, -1.4), "tone": "i", "title": "libuv",
-     "detail": "**libuv**, une bibliothèque en C : elle gère les attentes (fichiers, réseau) pendant que le JavaScript continue."},
+     "detail": "**libuv**, une bibliothèque écrite en C : elle transmet les demandes au système et gère l'attente "
+               "(un fichier à lire, une réponse du réseau) pendant que le JavaScript continue."},
     {"id": "n-api", "kind": "program", "in": "node", "at": on(0, -4.4), "tone": "i", "title": "API de Node.js",
-     "label": "fs, http, process"},
+     "label": "fichiers, réseau…",
+     "detail": "Les **API de Node.js** font le pont entre ton code JavaScript et le système (fichiers, réseau…). "
+               "Elles reposent sur du code écrit en C++."},
+    {"id": "n-os", "kind": "store", "at": G(11, -3), "tone": "n", "title": "système", "sub": "fichiers, réseau",
+     "detail": "Le **système d'exploitation** : lui seul touche au disque, au réseau, aux processus."},
     {"id": "npm", "kind": "store", "at": G(-12, 5), "tone": "y", "title": "npm", "sub": "registre de paquets",
      "detail": "**npm** (2010) : un registre en ligne où l'on publie des **paquets** (du code réutilisable), et l'outil "
                "`npm` qui les installe dans un projet."},
-    {"id": "script", "kind": "file", "at": G(-2, 9), "tone": "y", "title": "bonjour.js"},
+    {"id": "script", "kind": "file", "at": G(-2, 12), "tone": "y", "title": "bonjour.js"},
 
     # --- Deno
     {"id": "deno", "kind": "layer", "at": G(-2, -2), "size": [7.4, 7.4, H], "tone": "n", "title": "Deno",
@@ -53,7 +58,7 @@ ents = [
      "detail": "Par défaut, un script lancé par Deno n'a **aucun accès** au disque, au réseau ni aux variables "
                "d'environnement. Dans un terminal, Deno demande l'autorisation ; sans terminal, ou avec `--no-prompt`, "
                "il refuse. On peut aussi l'accorder au lancement (`--allow-read`)."},
-    {"id": "d-disk", "kind": "store", "at": G(10, -12), "tone": "n", "title": "fichiers", "sub": "disque"},
+    {"id": "d-disk", "kind": "store", "at": G(11, -3), "tone": "n", "title": "fichiers", "sub": "disque"},
 
     # --- Bun
     {"id": "bun", "kind": "layer", "at": G(-2, -2), "size": [7.4, 7.4, H], "tone": "n", "title": "Bun",
@@ -61,7 +66,7 @@ ents = [
     {"id": "b-jsc", "kind": "node", "in": "bun", "at": on(-3.8, 0), "tone": "v", "title": "moteur JavaScript", "icon": "JS",
      "label": "JavaScriptCore",
      "detail": "**JavaScriptCore**, le moteur de Safari, et non V8."},
-    {"id": "b-zig", "kind": "program", "in": "bun", "at": on(0, -4.4), "tone": "i", "title": "cœur en Zig"},
+    {"id": "b-core", "kind": "program", "in": "bun", "at": on(0, -4.4), "tone": "i", "title": "cœur en Rust"},
     {"id": "b-tools", "kind": "program", "in": "bun", "at": on(3.8, -1.4), "tone": "y", "title": "outils intégrés",
      "detail": "Bun regroupe dans **un seul programme** ce qui demande plusieurs outils avec Node.js : installer des "
                "paquets, lancer des tests, assembler le code pour le livrer."},
@@ -73,32 +78,38 @@ ents = [
     {"id": "cd-e", "kind": "node", "in": "cd", "at": on(0, 0), "tone": "v", "icon": "JS"},
     {"id": "cb", "kind": "layer", "at": G(11, -3), "size": [4, 4, H], "tone": "n", "title": "Bun", "sub": "JavaScriptCore"},
     {"id": "cb-e", "kind": "node", "in": "cb", "at": on(0, 0), "tone": "v", "icon": "JS"},
-    {"id": "same", "kind": "file", "at": G(0, 8), "tone": "y", "title": "bonjour.js", "label": "console, fetch"},
-    {"id": "pkgs", "kind": "store", "at": G(0, -13), "tone": "y", "title": "npm", "sub": "paquets"},
+    {"id": "same", "kind": "file", "at": G(-5, 9), "tone": "y", "title": "bonjour.js", "label": "console, fetch"},
+    {"id": "pkgs", "kind": "store", "at": G(6, 9), "tone": "y", "title": "npm", "sub": "paquets"},
 ]
 
 steps = []
 
 # ---------- 1. Node.js
 steps.append({
-    "id": "node", "label": "Node.js", "title": "Node.js : V8 sorti du navigateur, libuv et npm",
-    "body": ["Le plus ancien des trois, présenté en 2009 : le moteur de Chrome, sorti du navigateur."],
-    "hud": [{"label": "année", "value": "2009"}, {"label": "moteur", "value": "—"}, {"label": "paquets", "value": "—"}],
+    "id": "node", "label": "Node.js", "title": "Node.js : du JavaScript qui parle à la machine",
+    "body": ["V8 exécute le JavaScript ; les API de Node.js et libuv le relient au système."],
+    "hud": [{"label": "moteur", "value": "—"}, {"label": "système", "value": "—"}, {"label": "paquets", "value": "—"}],
     "labels": "left",
     "show": ["node", "n-v8", "script"],
     "links": [L("script", "n-v8")],
     "script": [
         wait(700),
         send(["script", "n-v8"], tone="y", label="bonjour.js"),
-        scene(say="En 2009, Ryan Dahl présente **Node.js** : le moteur **V8** de Chrome, sorti du navigateur.",
+        scene(say="**Node.js** exécute ton script hors du navigateur. Pour les instructions, il embarque **V8**, le moteur de Chrome.",
               hud=[hud("moteur", "V8", "v")]),
-        wait(700),
-        scene(say="Autour, des **API pour le système** : fichiers, réseau, processus.",
-              show=["n-api"], link=[L("n-v8", "n-api")]),
-        wait(700),
-        scene(say="Et **libuv**, une bibliothèque en C qui gère les attentes, pour que le JavaScript n'attende pas.",
-              show=["n-uv"], link=[L("n-api", "n-uv")]),
         wait(800),
+        scene(say="Mais le langage JavaScript seul ne sait pas parler à la machine.",
+              show=["n-os"], hud=[hud("système", "hors d'atteinte", "r")]),
+        wait(900),
+        scene(say="Les **API de Node.js** font le pont entre ton code et le système : fichiers, réseau…",
+              show=["n-api"], link=[L("n-v8", "n-api")]),
+        wait(800),
+        scene(say="Derrière elles, **libuv**, écrite en **C**, transmet la demande au système et gère l'attente.",
+              show=["n-uv"], link=[L("n-api", "n-uv"), L("n-uv", "n-os")]),
+        send(["n-uv", "n-os"], tone="y", kind="read", label="lire", reply="contenu"),
+        scene(say="Pendant que le disque répond, le JavaScript continue : la simplicité du langage, la vitesse du code natif.",
+              hud=[hud("système", "par libuv", "g")]),
+        wait(900),
         scene(say="En 2010 arrive **npm** : un registre de paquets, du code que d'autres ont écrit et qu'on installe en une commande.",
               show=["npm"], link=[L("npm", "script")], hud=[hud("paquets", "npm", "y")]),
         send(["npm", "script"], tone="y", label="paquet"),
@@ -109,7 +120,7 @@ steps.append({
 # ---------- 2. Deno
 steps.append({
     "id": "deno", "label": "Deno", "title": "Deno : TypeScript sans réglage, et rien sans permission",
-    "body": ["Annoncé en 2018 par l'auteur de Node.js, pour corriger ce qu'il regrettait de son premier runtime."],
+    "body": ["Annoncé en 2018 par l'auteur de Node.js, avec ce qu'il a appris de son premier runtime."],
     "hud": [{"label": "année", "value": "2018"}, {"label": "moteur", "value": "V8"}, {"label": "disque", "value": "—"}],
     "labels": "left",
     "show": ["deno", "d-v8", "d-rust", "d-ts"],
@@ -122,8 +133,8 @@ steps.append({
         scene(say="Il lance un fichier **TypeScript** tel quel, sans outil à installer ni réglage.",
               set=[{"id": "d-ts", "label": "lancé tel quel"}]),
         wait(800),
-        scene(show=["d-guard", "d-disk"], link=[L("d-rust", "d-guard"), L("d-guard", "d-disk")], ms=600),
-        send(["d-rust", "d-guard"], tone="r", label="lire un fichier ?"),
+        scene(show=["d-guard", "d-disk"], link=[L("d-ts", "d-guard"), L("d-guard", "d-disk")], ms=600),
+        send(["d-ts", "d-guard"], tone="r", label="lire un fichier ?"),
         scene(say="Par défaut, un script n'a **aucun accès** : ni disque, ni réseau. Deno le met en pause et te demande : `Allow? [y/n/A]`.",
               set=[{"id": "d-guard", "label": "en pause"}], hud=[hud("disque", "demandé", "y")]),
         wait(1000),
@@ -143,18 +154,18 @@ steps.append({
     "body": ["Version 1.0 en 2023 : la vitesse et la simplicité sont ses arguments."],
     "hud": [{"label": "année", "value": "2023"}, {"label": "moteur", "value": "—"}],
     "labels": "left",
-    "show": ["bun", "b-jsc", "b-zig", "script"],
-    "links": [L("script", "b-jsc"), L("b-jsc", "b-zig")],
+    "show": ["bun", "b-jsc", "b-core", "script"],
+    "links": [L("script", "b-jsc"), L("b-jsc", "b-core")],
     "script": [
         wait(700),
         send(["script", "b-jsc"], tone="y", label="bonjour.js"),
         scene(say="**Bun** ne prend pas V8 : il utilise **JavaScriptCore**, le moteur de Safari.",
               hud=[hud("moteur", "JavaScriptCore", "v")]),
         wait(700),
-        scene(say="Son cœur est écrit en **Zig**, un langage proche du C.", set=[{"id": "b-zig", "label": "Zig"}]),
+        scene(say="Son cœur est écrit en **Rust**, comme celui de Deno.", set=[{"id": "b-core", "label": "Rust"}]),
         wait(700),
         scene(say="Il regroupe dans **un seul programme** ce qui demande plusieurs outils avec Node.js.",
-              show=["b-tools"], link=[L("b-zig", "b-tools")]),
+              show=["b-tools"], link=[L("b-core", "b-tools")]),
         scene(say="Installer des paquets, lancer des tests, assembler le code : tout passe par la commande `bun`.",
               set=[{"id": "b-tools", "label": "paquets, tests, assemblage"}]),
         wait(2400),
@@ -194,4 +205,5 @@ lesson = {
                {"tone": "y", "label": "code, paquets"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "runtimes.scene.json", "node-bun-deno"))

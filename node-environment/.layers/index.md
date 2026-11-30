@@ -23,13 +23,13 @@ contract:
 
 **Prérequis** : avoir Node.js 24 installé, et savoir ce qu'est un runtime : [Le moteur et l'hôte](https://byte-layers.com/fr/bits/js-engine-runtime) et le lab [JavaScript hors du navigateur](https://byte-layers.com/fr/labs/js-runtimes-lab). Le JavaScript lui-même (variables, fonctions, tableaux) est supposé connu.
 
-# L'environnement Node.js
+# Exécuter du JavaScript dans un terminal
 
-Node.js est un programme comme un autre : on le lance dans un terminal. Il contient un moteur JavaScript, **V8**, le même que celui de Chrome, et des **API** pour parler au système : les fichiers, le réseau, le programme en cours. Il n'a pas de page à afficher.
+Node.js est un programme comme un autre : on le lance dans un terminal. Il exécute le JavaScript avec **V8**, le moteur de Chrome. Il n'a pas de page à afficher : à la place, il donne au script des **API** pour parler au système (manipuler des fichiers, échanger sur le réseau…).
 
 ## Le REPL : essayer une ligne de JavaScript
 
-Tapé seul, sans nom de fichier, `node` ouvre le **REPL** (*Read, Eval, Print, Loop* : lire, évaluer, afficher, recommencer). Chaque ligne que vous tapez est exécutée tout de suite, et sa valeur s'affiche :
+Tapé seul, sans nom de fichier, `node` ouvre le **REPL** (*Read, Eval, Print, Loop* : lire, évaluer, afficher, recommencer). Chaque ligne que vous tapez est exécutée tout de suite, et sa valeur s'affiche.
 
 ```scene
 lesson: assets/environment.scene.json
@@ -40,7 +40,7 @@ Le REPL sert à **essayer** : une méthode dont on doute, une expression, la ver
 
 ## Lancer un fichier : `node bonjour.js`
 
-Un programme qu'on veut garder s'écrit dans un fichier, un **script**. `node bonjour.js` lit ce fichier, exécute ses lignes de la première à la dernière, puis **s'arrête** :
+Un programme qu'on veut garder s'écrit dans un fichier, un **script**. `node bonjour.js` lit ce fichier, exécute ses lignes de la première à la dernière, puis **s'arrête**.
 
 ```scene
 lesson: assets/environment.scene.json
@@ -51,7 +51,7 @@ Le chemin du fichier se donne par rapport au dossier où se trouve le terminal :
 
 ## Pas de `window` ni de `document` : `process` à la place
 
-Le langage est le même que dans le navigateur, mais l'**hôte** n'est pas le même. Node garde les globales du langage et des API communes (`console`, `setTimeout`, `fetch`, `JSON`) ; il n'a pas celles de la page, et il ajoute les siennes, dont **`process`** :
+Le langage est le même que dans le navigateur, mais l'**hôte** n'est pas le même. Node garde les globales du langage et des API communes : `console`, `setTimeout`, `fetch`, `JSON`. Il n'a pas celles de la page. Il ajoute les siennes, dont **`process`**.
 
 ```scene
 lesson: assets/environment.scene.json
@@ -68,7 +68,7 @@ Un code qui touche à la page se teste donc dans un navigateur ; un code qui cal
 
 ## `process.argv` : lire les mots tapés après le nom du script
 
-Un script devient utile quand on peut lui donner des valeurs au lancement : `node salut.js Léa Martin`. Node range la ligne entière dans **`process.argv`**, un tableau de textes :
+Un script devient utile quand on peut lui donner des valeurs au lancement : `node salut.js Léa Martin`. Node range la ligne entière dans **`process.argv`**, un tableau de textes.
 
 ```scene
 lesson: assets/environment.scene.json
@@ -89,14 +89,14 @@ blanks:
 
 ## `process.exit` : s'arrêter et signaler une erreur
 
-Quand il manque un argument, le script ne peut rien faire d'utile : il explique comment s'en servir, puis s'arrête avec **`process.exit(1)`**. Le nombre est le **code de sortie**, que le système garde après la fin du programme :
+Quand il manque un argument, le script ne peut rien faire d'utile : il explique comment s'en servir, puis s'arrête avec **`process.exit(1)`**. Le nombre est le **code de sortie**, que le système garde après la fin du programme.
 
 ```scene
 lesson: assets/environment.scene.json
 step: exit
 ```
 
-`0` veut dire « tout s'est bien passé » ; tout autre nombre, une erreur. Le code ne s'affiche pas tout seul : `echo $?` le montre dans le terminal (sous Windows, dans Git Bash). Il compte quand des programmes s'enchaînent : une suite de commandes enchaînées par `&&`, un script npm ou une intégration continue s'arrête au premier programme qui rend autre chose que `0`.
+`0` veut dire « tout s'est bien passé » ; tout autre nombre, une erreur. Le code ne s'affiche pas tout seul : `echo $?` le montre dans le terminal (sous Windows, dans Git Bash). Il compte quand des programmes se suivent : une suite de commandes reliées par `&&`, un script npm ou une intégration continue s'arrête au premier programme qui rend autre chose que `0`.
 
 Voici `salut.js` en entier, avec sa vérification des arguments :
 

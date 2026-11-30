@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "srv", "kind": "node", "at": G(0, -6), "tone": "n", "title": "serveur Node.js", "icon": "⚙",
@@ -56,7 +56,7 @@ steps.append({
               set=[{"id": "srv", "label": "lit la demande"}]),
         wait(1000),
         {"do": "line", "n": 6},
-        scene(say="`Sec-WebSocket-Key` : un nombre au hasard, que le serveur doit transformer pour prouver qu'il parle WebSocket.",
+        scene(say="`Sec-WebSocket-Key` : une valeur au hasard, que le serveur doit transformer pour prouver qu'il parle WebSocket.",
               set=[{"id": "srv", "label": "calcule l'Accept"}]),
         wait(1000),
         {"do": "line", "n": 8},
@@ -160,4 +160,5 @@ lesson = {
                {"tone": "g", "label": "trame WebSocket"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "websocket.scene.json", "websocket-protocol"))

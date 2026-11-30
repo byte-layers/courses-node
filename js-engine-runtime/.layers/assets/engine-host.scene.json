@@ -89,19 +89,17 @@
   },
   {
    "id": "nav",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -1.0,
     -1.0
    ],
    "size": [
     9,
-    9,
-    0.55
+    9
    ],
-   "tone": "n",
-   "title": "navigateur",
-   "detail": "Le **navigateur** est l'hôte du moteur JavaScript : il lui fournit une page à modifier et des outils."
+   "label": "navigateur",
+   "tone": "n"
   },
   {
    "id": "rendu",
@@ -110,7 +108,7 @@
    "at": [
     -2.8,
     2.2,
-    0.55
+    0
    ],
    "tone": "b",
    "title": "moteur de rendu",
@@ -124,7 +122,7 @@
    "at": [
     2.2,
     -2.8,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "moteur JavaScript",
@@ -137,7 +135,7 @@
    "at": [
     -2.6,
     -2.6,
-    0.55
+    0
    ],
    "tone": "b",
    "title": "API du navigateur",
@@ -168,8 +166,8 @@
    "id": "page",
    "kind": "layer",
    "at": [
-    6.0,
-    6.0
+    7.5,
+    6.5
    ],
    "size": [
     4.2,
@@ -182,19 +180,17 @@
   },
   {
    "id": "machine",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -2.0,
     -1.0
    ],
    "size": [
     7.4,
-    7.4,
-    0.55
+    7.4
    ],
-   "tone": "n",
-   "title": "Node.js",
-   "detail": "**Node.js** est un autre hôte pour le même langage : un programme qui tourne sur la machine, sans fenêtre."
+   "label": "Node.js",
+   "tone": "n"
   },
   {
    "id": "v8",
@@ -203,7 +199,7 @@
    "at": [
     -1.0,
     2.4,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "moteur JavaScript",
@@ -218,7 +214,7 @@
    "at": [
     -1.7,
     -1.7,
-    0.55
+    0
    ],
    "tone": "i",
    "title": "API de Node.js",
@@ -261,18 +257,17 @@
   },
   {
    "id": "hnav",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -4.75,
     1.75
    ],
    "size": [
     5.2,
-    5.2,
-    0.55
+    5.2
    ],
-   "tone": "n",
-   "title": "navigateur"
+   "label": "navigateur",
+   "tone": "n"
   },
   {
    "id": "hnav-js",
@@ -281,7 +276,7 @@
    "at": [
     -0.4,
     1.4,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "moteur JavaScript",
@@ -294,25 +289,24 @@
    "at": [
     -0.3,
     -1.5,
-    0.55
+    0
    ],
    "tone": "b",
    "title": "API du navigateur"
   },
   {
    "id": "hnode",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     1.75,
     -4.75
    ],
    "size": [
     5.2,
-    5.2,
-    0.55
+    5.2
    ],
-   "tone": "n",
-   "title": "Node.js"
+   "label": "Node.js",
+   "tone": "n"
   },
   {
    "id": "hnode-js",
@@ -321,7 +315,7 @@
    "at": [
     -0.4,
     1.4,
-    0.55
+    0
    ],
    "tone": "v",
    "icon": "JS"
@@ -333,7 +327,7 @@
    "at": [
     -0.3,
     -1.5,
-    0.55
+    0
    ],
    "tone": "i",
    "title": "API de Node.js"

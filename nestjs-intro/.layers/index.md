@@ -31,7 +31,7 @@ Nest est né en 2017 de ce constat : sur un gros projet Express, chaque équipe 
 
 ## Une structure imposée : modules, contrôleurs, services
 
-Une application Nest est un arbre de **modules**. Le module racine, `AppModule`, importe un module par partie du métier ; chaque module déclare ses contrôleurs et ses services :
+Une application Nest est un arbre de **modules**. Le module racine, `AppModule`, importe un module par partie du métier ; chaque module déclare ses contrôleurs et ses services.
 
 ```scene
 lesson: assets/nest.scene.json
@@ -58,7 +58,7 @@ lesson: assets/nest.scene.json
 step: controller
 ```
 
-Voici deux routes du contrôleur des emprunts : la lecture d'un emprunt et la création :
+Voici deux routes du contrôleur des emprunts, la lecture d'un emprunt et la création :
 
 ```typescript
 @Controller('loans')

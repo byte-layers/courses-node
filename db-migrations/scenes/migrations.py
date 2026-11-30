@@ -12,13 +12,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     # 1. les bases qui divergent
     {"id": "code", "kind": "program", "at": G(0, 8), "tone": "v", "title": "application v3",
      "detail": "La nouvelle version du code lit la colonne `isbn`."},
-    {"id": "dev", "kind": "store", "at": G(-8, -4), "tone": "b", "title": "base", "sub": "votre poste"},
+    {"id": "dev", "kind": "store", "at": G(-8, -4), "tone": "b", "title": "base", "sub": "ton poste"},
     {"id": "test", "kind": "store", "at": G(0, -4), "tone": "b", "sub": "recette"},
     {"id": "prod", "kind": "store", "at": G(8, -4), "tone": "b", "sub": "production"},
     # 2 et 3. le principe
@@ -44,7 +44,7 @@ steps.append({
     "script": [
         wait(700),
         send(["code", "dev"], tone="v", label="SELECT isbn", reply="ok"),
-        scene(say="Sur votre poste, vous avez ajouté la colonne `isbn` **à la main** : le code marche.",
+        scene(say="Sur ton poste, tu as ajouté la colonne `isbn` **à la main** : le code marche.",
               set=[{"id": "dev", "tone": "g"}]),
         send(["code", "prod"], tone="v", label="SELECT isbn", reply="erreur"),
         scene(say="En production, personne ne l'a ajoutée : `no such column: isbn`.",
@@ -138,7 +138,7 @@ steps.append({
                    {"id": "m2", "title": "…-AddIsbn.js"}, {"id": "m3", "title": "…-AddReturnedAt.js"},
                    {"id": "db", "sub": "migrations"}],
               hud=[hud("outil", "TypeORM", "v"), hud(T, "migrations", "v")],
-              say="**TypeORM** : des classes `up` / `down`, qu'il sait **générer** en comparant vos entités à la base.", ms=800),
+              say="**TypeORM** : des classes `up` / `down`, qu'il sait **générer** en comparant tes entités à la base.", ms=800),
         wait(2200),
     ],
 })
@@ -149,4 +149,5 @@ lesson = {
                {"tone": "b", "label": "base de données"}, {"tone": "g", "label": "appliquée"}, {"tone": "r", "label": "manque, a changé"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "migrations.scene.json", "db-migrations-migrations"))

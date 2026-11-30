@@ -27,8 +27,8 @@
    "id": "client",
    "kind": "program",
    "at": [
-    -4.5,
-    4.5
+    1.0,
+    7.0
    ],
    "tone": "v",
    "title": "client",
@@ -38,8 +38,8 @@
    "id": "api",
    "kind": "node",
    "at": [
-    -0.5,
-    0.5
+    6.0,
+    2.0
    ],
    "tone": "n",
    "title": "API",
@@ -48,28 +48,26 @@
   },
   {
    "id": "coll",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
-    4.0,
-    -4.0
+    -3.0,
+    -3.0
    ],
    "size": [
-    5.2,
-    5.2,
-    0.55
+    6.8,
+    6.8
    ],
    "tone": "n",
-   "title": "/loans",
-   "detail": "La **collection** : tous les emprunts. Son adresse est `/loans`."
+   "label": "/loans"
   },
   {
    "id": "l1",
    "kind": "file",
    "in": "coll",
    "at": [
-    -1.4,
-    0.2,
-    0.55
+    -2.625,
+    2.625,
+    0
    ],
    "size": [
     1.3,
@@ -84,9 +82,9 @@
    "kind": "file",
    "in": "coll",
    "at": [
-    0.2,
-    -1.4,
-    0.55
+    -0.875,
+    0.875,
+    0
    ],
    "size": [
     1.3,
@@ -101,9 +99,9 @@
    "kind": "file",
    "in": "coll",
    "at": [
-    0.7,
-    0.7,
-    0.55
+    0.875,
+    -0.875,
+    0
    ],
    "size": [
     1.3,
@@ -119,9 +117,9 @@
    "kind": "file",
    "in": "coll",
    "at": [
-    1.75,
-    -0.15,
-    0.55
+    2.625,
+    -2.625,
+    0
    ],
    "size": [
     1.3,
@@ -140,7 +138,6 @@
    "body": [
     "La collection a une adresse, chaque élément a la sienne : l'URL nomme la chose, pas l'action."
    ],
-   "labels": "left",
    "show": [
     "client",
     "api",
@@ -153,10 +150,6 @@
     {
      "from": "client",
      "to": "api"
-    },
-    {
-     "from": "api",
-     "to": "coll"
     }
    ],
    "script": [
@@ -183,17 +176,20 @@
      "set": [
       {
        "id": "coll",
-       "label": null
+       "label": "/loans"
       }
      ],
      "ms": 300
     },
     {
+     "do": "wait",
+     "ms": 900
+    },
+    {
      "do": "send",
      "path": [
       "client",
-      "api",
-      "coll"
+      "api"
      ],
      "label": "GET /loans",
      "reply": "[3 emprunts]",
@@ -205,9 +201,43 @@
       {
        "id": "client",
        "label": "[…] 3 emprunts"
+      },
+      {
+       "id": "l1",
+       "tone": "g"
+      },
+      {
+       "id": "l2",
+       "tone": "g"
+      },
+      {
+       "id": "l3",
+       "tone": "g"
       }
      ],
      "say": "`/loans` désigne la **collection** entière : `GET /loans` la renvoie, sous forme de tableau JSON."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "l1",
+       "tone": "y"
+      },
+      {
+       "id": "l2",
+       "tone": "y"
+      },
+      {
+       "id": "l3",
+       "tone": "y"
+      }
+     ],
+     "ms": 300
     },
     {
      "do": "wait",
@@ -279,7 +309,6 @@
      "value": "—"
     }
    ],
-   "labels": "left",
    "show": [
     "client",
     "api",
@@ -292,10 +321,6 @@
     {
      "from": "client",
      "to": "api"
-    },
-    {
-     "from": "api",
-     "to": "coll"
     }
    ],
    "script": [
@@ -307,8 +332,7 @@
      "do": "send",
      "path": [
       "client",
-      "api",
-      "coll"
+      "api"
      ],
      "label": "POST /loans",
      "reply": "201",
@@ -455,7 +479,6 @@
      "value": "—"
     }
    ],
-   "labels": "left",
    "show": [
     "client",
     "api",
@@ -467,10 +490,6 @@
     {
      "from": "client",
      "to": "api"
-    },
-    {
-     "from": "api",
-     "to": "coll"
     }
    ],
    "script": [
@@ -482,8 +501,7 @@
      "do": "send",
      "path": [
       "client",
-      "api",
-      "coll"
+      "api"
      ],
      "label": "POST /loans",
      "reply": "201 Created",
@@ -571,8 +589,7 @@
      "do": "send",
      "path": [
       "client",
-      "api",
-      "coll"
+      "api"
      ],
      "label": "GET /loans/99",
      "reply": "404",
@@ -640,7 +657,6 @@
      "value": "—"
     }
    ],
-   "labels": "left",
    "show": [
     "client",
     "api",
@@ -652,10 +668,6 @@
     {
      "from": "client",
      "to": "api"
-    },
-    {
-     "from": "api",
-     "to": "coll"
     }
    ],
    "script": [
@@ -726,8 +738,7 @@
      "do": "send",
      "path": [
       "client",
-      "api",
-      "coll"
+      "api"
      ],
      "label": "GET /loans/99",
      "reply": "200 { error }",
@@ -758,8 +769,7 @@
      "do": "send",
      "path": [
       "client",
-      "api",
-      "coll"
+      "api"
      ],
      "label": "GET /loans/99",
      "reply": "404 { error }",

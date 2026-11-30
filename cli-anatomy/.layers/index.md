@@ -25,7 +25,7 @@ Un outil en ligne de commande est un programme qu'on lance depuis un terminal, o
 
 # Anatomie d'un outil en ligne de commande
 
-Deux exemples servent de fil. Le premier, `import.mjs`, est un petit outil qui fusionne des exports CSV d'emprunts de bibliothèques en un fichier JSON, qu'une autre application importera ensuite ; le second, `compter.mjs`, plus court encore, compte les lignes d'un fichier, et sert à montrer le code de sortie et le lancement par son nom. Le premier se lance ainsi :
+Deux outils servent d'exemple. `import.mjs` fusionne des exports CSV d'emprunts de bibliothèques en un fichier JSON, qu'une autre application importera ensuite. `compter.mjs`, plus court, compte les lignes d'un fichier ; il sert pour le code de sortie et le lancement par son nom. `import.mjs` se lance ainsi :
 
 ```bash
 node import.mjs centre.csv --sort date > loans.json
@@ -48,7 +48,7 @@ $ node args.mjs livres.csv --sort date
 ]
 ```
 
-La scène suit ces mots, de la ligne tapée jusqu'aux cases du tableau :
+Chaque mot de la ligne tapée devient une case du tableau.
 
 ```scene
 lesson: assets/cli.scene.json
@@ -59,7 +59,7 @@ Les deux premières cases sont toujours le chemin de `node` et celui du script. 
 
 ## Trois canaux : stdin, stdout, stderr
 
-Tout programme lancé par le shell reçoit trois canaux : l'**entrée standard** (*stdin*, le clavier ou un fichier envoyé avec `<`), la **sortie standard** (*stdout*) et la **sortie d'erreur** (*stderr*), qui s'affichent toutes les deux à l'écran par défaut. En Node, `console.log` écrit sur stdout, `console.error` sur stderr.
+Un outil produit deux sortes de texte : son résultat, qu'on veut pouvoir envoyer dans un fichier ou à un autre programme, et ses messages, destinés à la personne devant l'écran. Il faut donc pouvoir les séparer. Tout programme lancé par le shell reçoit pour cela trois canaux : l'**entrée standard** (*stdin*), la **sortie standard** (*stdout*) et la **sortie d'erreur** (*stderr*). L'entrée standard vient du clavier, ou d'un fichier envoyé avec `<`. Les deux sorties s'affichent à l'écran par défaut. En Node, `console.log` écrit sur stdout, `console.error` sur stderr.
 
 ```scene
 lesson: assets/cli.scene.json
@@ -70,7 +70,7 @@ La différence se voit dès qu'on **redirige** : `> loans.json` envoie stdout da
 
 ## Le code de sortie : ce que lit la commande suivante
 
-Quand un programme se termine, il rend au shell un nombre : le **code de sortie**. **0** veut dire « réussi », tout autre nombre « échoué ». `echo $?` l'affiche juste après la commande, et `&&` ne lance la commande suivante que si la précédente a rendu 0. Voici un petit outil, `compter.mjs`, qui compte les lignes d'un fichier, lancé deux fois :
+Un script qui enchaîne des commandes doit savoir si la précédente a réussi, sans lire ses messages. Pour cela, un programme qui se termine rend au shell un nombre : le **code de sortie**. **0** veut dire « réussi », tout autre nombre « échoué ». `echo $?` l'affiche juste après la commande. `&&` ne lance la commande suivante que si la précédente a rendu 0. Voici `compter.mjs` lancé deux fois, sur un fichier qui existe puis sur un fichier absent :
 
 ```text
 $ node compter.mjs livres.txt && echo suite
@@ -82,7 +82,7 @@ $ echo $?
 2
 ```
 
-La scène montre ce que le shell fait de ce nombre :
+Au second lancement, `compter` rend 2, et `echo suite` ne s'exécute pas.
 
 ```scene
 lesson: assets/cli.scene.json
@@ -103,13 +103,13 @@ try {
 
 ## Lancer l'outil par son nom : shebang et `bin`
 
-Taper `node compter.mjs` suffit pour soi. Pour en faire une commande, deux pièces. La première ligne du fichier, le **shebang**, dit au système quel programme doit le lancer :
+Taper `node compter.mjs` suffit pour soi. Pour en faire une commande qu'on lance par son nom, il faut deux pièces : le **shebang**, en première ligne du fichier, et le champ **`bin`** de `package.json`. Le shebang dit au système quel programme doit lancer le fichier :
 
 ```javascript
 #!/usr/bin/env node
 ```
 
-`/usr/bin/env node` cherche `node` dans le **`PATH`**, la liste des dossiers où le shell cherche les commandes. Une fois le fichier rendu exécutable (`chmod +x compter.mjs`), `./compter.mjs livres.txt` fonctionne sous macOS et Linux. La seconde pièce est le champ **`bin`** de `package.json`, qui donne un nom de commande à un fichier du paquet :
+`/usr/bin/env node` cherche `node` dans le **`PATH`**, la liste des dossiers où le shell cherche les commandes. Une fois le fichier rendu exécutable (`chmod +x compter.mjs`), `./compter.mjs livres.txt` fonctionne sous macOS et Linux. Le champ `bin` donne un nom de commande à un fichier du paquet :
 
 ```json
 {
@@ -120,7 +120,7 @@ Taper `node compter.mjs` suffit pour soi. Pour en faire une commande, deux pièc
 }
 ```
 
-La scène rejoue les deux pièces, avec les vraies sorties :
+Reste à installer le paquet, pour que `compter` se lance comme n'importe quelle commande.
 
 ```scene
 lesson: assets/cli.scene.json

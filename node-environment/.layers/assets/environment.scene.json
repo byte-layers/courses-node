@@ -46,19 +46,17 @@
   },
   {
    "id": "node",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     1.0,
     -3.0
    ],
    "size": [
     5.4,
-    5.4,
-    0.55
+    5.4
    ],
-   "tone": "g",
-   "title": "Node.js",
-   "detail": "**Node.js** est un programme : il contient un moteur JavaScript et des API pour parler au système."
+   "label": "Node.js",
+   "tone": "g"
   },
   {
    "id": "v8",
@@ -67,7 +65,7 @@
    "at": [
     -0.6,
     1.8,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "V8",
@@ -81,7 +79,7 @@
    "at": [
     0.6,
     -1.8,
-    0.55
+    0
    ],
    "tone": "b",
    "title": "API de Node",
@@ -92,8 +90,8 @@
    "id": "file",
    "kind": "file",
    "at": [
-    6.0,
-    2.0
+    8.5,
+    -0.5
    ],
    "tone": "y",
    "title": "bonjour.js",
@@ -312,7 +310,7 @@
     },
     {
      "from": "term",
-     "to": "node"
+     "to": "v8"
     },
     {
      "from": "file",
@@ -350,7 +348,7 @@
      "do": "send",
      "path": [
       "term",
-      "node"
+      "v8"
      ],
      "label": "node bonjour.js",
      "explain": [
@@ -603,7 +601,7 @@
     },
     {
      "from": "term",
-     "to": "node"
+     "to": "v8"
     }
    ],
    "widgets": [
@@ -627,7 +625,7 @@
      "do": "send",
      "path": [
       "term",
-      "node"
+      "v8"
      ],
      "label": "node salut.js Léa Martin",
      "explain": [
@@ -733,7 +731,7 @@
     },
     {
      "from": "term",
-     "to": "node"
+     "to": "v8"
     }
    ],
    "hud": [
@@ -763,7 +761,7 @@
      "do": "send",
      "path": [
       "term",
-      "node"
+      "v8"
      ],
      "label": "node salut.js",
      "explain": [
@@ -856,7 +854,7 @@
      "do": "send",
      "path": [
       "term",
-      "node"
+      "v8"
      ],
      "label": "node salut.js Léa Martin",
      "explain": [

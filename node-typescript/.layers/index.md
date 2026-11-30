@@ -25,9 +25,7 @@ contract:
 
 # TypeScript lancé par Node
 
-Pendant des années, lancer du TypeScript demandait une étape de compilation (`tsc` écrit des `.js`, Node lance les `.js`) ou un outil à part comme `ts-node` ou `tsx`. Node 24 sait le faire seul pour un fichier simple. Il le fait en enlevant les types, ce qui a une conséquence importante.
-
-> ⚖️ **Ce que « simple » exclut.** Node ne lit pas `tsconfig.json` (pas d'alias de chemins comme `@/lib`), refuse les fichiers `.ts` placés dans `node_modules`, et ne transforme aucune syntaxe : il efface, rien de plus. Pour un projet qui compte sur ces réglages, on garde `tsc` pour compiler, ou un outil comme `tsx`.
+Pendant des années, lancer du TypeScript demandait une étape de compilation (`tsc` écrit des `.js`, Node lance les `.js`) ou un outil à part comme `ts-node` ou `tsx`. Node 24 sait le faire seul pour un fichier simple. Il le fait en enlevant les types, sans les vérifier.
 
 ## `node emprunt.ts` : Node lance le fichier directement
 
@@ -44,7 +42,7 @@ const dune: Emprunt = { livre: "Dune", jours: 21 };
 console.log(dune.livre, statut(dune));
 ```
 
-La scène suit `node emprunt.ts`, de la commande à la sortie :
+Que fait Node de ce fichier quand on tape `node emprunt.ts` ?
 
 ```scene
 lesson: assets/typescript.scene.json
@@ -72,7 +70,7 @@ La vérification est le travail de **`tsc`**, le compilateur du paquet `typescri
 npm install --save-dev typescript @types/node
 ```
 
-Puis on vérifie le fichier sans rien écrire, grâce à **`--noEmit`** :
+Puis on vérifie le fichier sans rien écrire, avec l'option **`--noEmit`** : `npx tsc --noEmit --types node emprunt.ts`.
 
 ```scene
 lesson: assets/typescript.scene.json
@@ -88,7 +86,7 @@ step: tsc
 
 `tsc` rend un code de sortie non nul dès qu'il trouve une erreur : rangé dans un script npm (`"check": "tsc --noEmit --types node emprunt.ts"`), il arrête une chaîne de commandes avant qu'un bug de type parte en production.
 
-> ⚖️ **Dans un vrai projet**, ces options ne se tapent pas à chaque fois : elles s'écrivent une fois pour toutes dans un fichier `tsconfig.json`, que `tsc` lit tout seul. Node, lui, ne le lit pas.
+> ⚖️ **Dans un vrai projet**, ces options ne se tapent pas à chaque fois : elles s'écrivent une fois pour toutes dans un fichier `tsconfig.json`, que `tsc` lit tout seul.
 
 ## Ce que Node refuse : `enum`, paramètres de constructeur
 
@@ -109,9 +107,11 @@ Voici les trois syntaxes refusées, constatées avec Node 24.18, et ce qu'on éc
 
 L'option **`--erasableSyntaxOnly`** de `tsc` signale ces syntaxes avant même de lancer Node (`error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled`).
 
+> ⚖️ **Ce que « simple » exclut encore.** Node ne lit pas `tsconfig.json` (pas d'alias de chemins comme `@/lib`), et il refuse les fichiers `.ts` placés dans `node_modules`. Pour un projet qui compte sur ces réglages, on garde `tsc` pour compiler, ou un outil comme `tsx`.
+
 ## Les imports : l'extension `.ts`, et `import type`
 
-Deux règles reviennent dès qu'un fichier TypeScript en importe un autre. D'abord, comme pour un module ES en JavaScript, le chemin garde son **extension réelle** : `import { statut } from "./statut.ts"`. Node le lance tel quel ; `tsc`, lui, refuse par défaut un import qui finit en `.ts` (`error TS5097`) : on ajoute l'option **`--allowImportingTsExtensions`**, permise avec `--noEmit`.
+Deux règles reviennent dès qu'un fichier TypeScript en importe un autre. D'abord, comme pour un module ES en JavaScript, le chemin garde son **extension réelle** : `import { statut } from "./statut.ts"`. Node le lance tel quel. `tsc`, lui, refuse par défaut un import qui finit en `.ts` (`error TS5097`) : on ajoute l'option **`--allowImportingTsExtensions`**, permise avec `--noEmit`.
 
 Ensuite, un import qui ne contient que des types se marque **`import type`** : Node l'efface entièrement. Sans le mot `type`, Node cherche une vraie valeur à l'exécution et s'arrête sur `does not provide an export named 'Emprunt'`.
 

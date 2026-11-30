@@ -48,19 +48,17 @@
   },
   {
    "id": "node",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -0.5,
     -2.5
    ],
    "size": [
     5.6,
-    5.6,
-    0.55
+    5.6
    ],
-   "tone": "g",
-   "title": "Node.js 24",
-   "detail": "Depuis Node 22.18 et 23.6, Node lance un fichier `.ts` simple sans réglage."
+   "label": "Node.js 24",
+   "tone": "g"
   },
   {
    "id": "strip",
@@ -69,7 +67,7 @@
    "at": [
     -0.6,
     1.8,
-    0.55
+    0
    ],
    "tone": "b",
    "title": "effaceur de types",
@@ -82,7 +80,7 @@
    "at": [
     0.6,
     -1.8,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "V8",

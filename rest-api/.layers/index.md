@@ -34,7 +34,7 @@ Une bibliothèque veut suivre ses **emprunts** : quel livre, qui l'a emprunté, 
 
 ## Une ressource, une adresse
 
-Une API REST range ses données en **ressources**. Les emprunts forment une **collection**, à l'adresse `/loans` ; chaque emprunt est un **élément**, à l'adresse `/loans/<identifiant>`. L'adresse nomme la chose, jamais l'action :
+Une API REST range ses données en **ressources**. Les emprunts forment une **collection**, à l'adresse `/loans` ; chaque emprunt est un **élément**, à l'adresse `/loans/<identifiant>`. L'adresse nomme la chose, jamais l'action.
 
 ```scene
 lesson: assets/rest.scene.json
@@ -47,11 +47,18 @@ step: resources
 | `/loans/3` | l'emprunt dont l'identifiant vaut 3 |
 | `/loans?returned=false` | la même collection, filtrée par un paramètre de requête : les emprunts en cours |
 
-Les noms sont au pluriel, en minuscules, et le plus souvent en anglais, comme le reste du code. REST n'est pas une norme qu'un outil vérifie, mais un **style** décrit par Roy Fielding en 2000 : ce sont des conventions, que la plupart des API publiques suivent.
+Les noms sont au pluriel, en minuscules, et le plus souvent en anglais, comme le reste du code. REST n'est pas une norme qu'un outil vérifie, mais un **style** : ce sont des conventions, que la plupart des API publiques suivent.
+
+> 📜 **Repère historique : d'où vient REST ?**
+>
+> En 2000, **Roy Fielding**, l'un des auteurs de la norme HTTP/1.1, décrit REST dans sa thèse de doctorat. Il y met
+> en mots les principes qui ont guidé la conception du web : des ressources nommées par des adresses, et un petit
+> nombre de méthodes que tous les programmes comprennent. Les API web reprennent ensuite ces principes pour échanger
+> des données plutôt que des pages.
 
 ## Les verbes : lire, créer, remplacer, modifier, supprimer
 
-Ce qu'on fait d'une ressource, c'est la **méthode** HTTP qui le dit, qu'on appelle aussi le **verbe**. Les cinq verbes d'une API couvrent les quatre opérations qu'on abrège **CRUD** (*Create, Read, Update, Delete*) :
+Ce qu'on fait d'une ressource, c'est la **méthode** HTTP qui le dit, qu'on appelle aussi le **verbe**. Les cinq verbes d'une API couvrent les quatre opérations qu'on abrège **CRUD** (*Create, Read, Update, Delete*).
 
 ```scene
 lesson: assets/rest.scene.json

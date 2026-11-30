@@ -21,19 +21,17 @@
  "entities": [
   {
    "id": "node",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -2.0,
     0.0
    ],
    "size": [
     7.4,
-    7.4,
-    0.55
+    7.4
    ],
-   "tone": "n",
-   "title": "Node.js",
-   "detail": "**Node.js**, présenté en 2009 par Ryan Dahl : le moteur V8 sorti du navigateur, et des API pour le système."
+   "label": "Node.js",
+   "tone": "n"
   },
   {
    "id": "n-v8",
@@ -42,7 +40,7 @@
    "at": [
     -1.9,
     1.9,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "moteur JavaScript",
@@ -56,11 +54,11 @@
    "at": [
     1.2,
     -2.6,
-    0.55
+    0
    ],
    "tone": "i",
    "title": "libuv",
-   "detail": "**libuv**, une bibliothèque en C : elle gère les attentes (fichiers, réseau) pendant que le JavaScript continue."
+   "detail": "**libuv**, une bibliothèque écrite en C : elle transmet les demandes au système et gère l'attente (un fichier à lire, une réponse du réseau) pendant que le JavaScript continue."
   },
   {
    "id": "n-api",
@@ -69,11 +67,24 @@
    "at": [
     -2.2,
     -2.2,
-    0.55
+    0
    ],
    "tone": "i",
    "title": "API de Node.js",
-   "label": "fs, http, process"
+   "label": "fichiers, réseau…",
+   "detail": "Les **API de Node.js** font le pont entre ton code JavaScript et le système (fichiers, réseau…). Elles reposent sur du code écrit en C++."
+  },
+  {
+   "id": "n-os",
+   "kind": "store",
+   "at": [
+    4.0,
+    -7.0
+   ],
+   "tone": "n",
+   "title": "système",
+   "sub": "fichiers, réseau",
+   "detail": "Le **système d'exploitation** : lui seul touche au disque, au réseau, aux processus."
   },
   {
    "id": "npm",
@@ -91,27 +102,25 @@
    "id": "script",
    "kind": "file",
    "at": [
-    3.5,
-    5.5
+    5.0,
+    7.0
    ],
    "tone": "y",
    "title": "bonjour.js"
   },
   {
    "id": "deno",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -2.0,
     0.0
    ],
    "size": [
     7.4,
-    7.4,
-    0.55
+    7.4
    ],
-   "tone": "n",
-   "title": "Deno",
-   "detail": "**Deno**, annoncé en 2018 par Ryan Dahl, l'auteur de Node.js ; version 1.0 en 2020."
+   "label": "Deno",
+   "tone": "n"
   },
   {
    "id": "d-v8",
@@ -120,7 +129,7 @@
    "at": [
     -1.9,
     1.9,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "moteur JavaScript",
@@ -134,7 +143,7 @@
    "at": [
     -2.2,
     -2.2,
-    0.55
+    0
    ],
    "tone": "i",
    "title": "cœur en Rust"
@@ -157,7 +166,7 @@
    "at": [
     1.2,
     -2.6,
-    0.55
+    0
    ],
    "tone": "r",
    "title": "permissions",
@@ -167,8 +176,8 @@
    "id": "d-disk",
    "kind": "store",
    "at": [
-    -1.0,
-    -11.0
+    4.0,
+    -7.0
    ],
    "tone": "n",
    "title": "fichiers",
@@ -176,19 +185,17 @@
   },
   {
    "id": "bun",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -2.0,
     0.0
    ],
    "size": [
     7.4,
-    7.4,
-    0.55
+    7.4
    ],
-   "tone": "n",
-   "title": "Bun",
-   "detail": "**Bun**, de Jarred Sumner ; version 1.0 en 2023."
+   "label": "Bun",
+   "tone": "n"
   },
   {
    "id": "b-jsc",
@@ -197,7 +204,7 @@
    "at": [
     -1.9,
     1.9,
-    0.55
+    0
    ],
    "tone": "v",
    "title": "moteur JavaScript",
@@ -206,16 +213,16 @@
    "detail": "**JavaScriptCore**, le moteur de Safari, et non V8."
   },
   {
-   "id": "b-zig",
+   "id": "b-core",
    "kind": "program",
    "in": "bun",
    "at": [
     -2.2,
     -2.2,
-    0.55
+    0
    ],
    "tone": "i",
-   "title": "cœur en Zig"
+   "title": "cœur en Rust"
   },
   {
    "id": "b-tools",
@@ -224,7 +231,7 @@
    "at": [
     1.2,
     -2.6,
-    0.55
+    0
    ],
    "tone": "y",
    "title": "outils intégrés",
@@ -232,19 +239,17 @@
   },
   {
    "id": "cn",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -7.0,
     4.0
    ],
    "size": [
     4,
-    4,
-    0.55
+    4
    ],
-   "tone": "n",
-   "title": "Node.js",
-   "sub": "V8"
+   "label": "Node.js",
+   "tone": "n"
   },
   {
    "id": "cn-e",
@@ -253,26 +258,24 @@
    "at": [
     0.0,
     0.0,
-    0.55
+    0
    ],
    "tone": "v",
    "icon": "JS"
   },
   {
    "id": "cd",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -1.5,
     -1.5
    ],
    "size": [
     4,
-    4,
-    0.55
+    4
    ],
-   "tone": "n",
-   "title": "Deno",
-   "sub": "V8"
+   "label": "Deno",
+   "tone": "n"
   },
   {
    "id": "cd-e",
@@ -281,26 +284,24 @@
    "at": [
     0.0,
     0.0,
-    0.55
+    0
    ],
    "tone": "v",
    "icon": "JS"
   },
   {
    "id": "cb",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     4.0,
     -7.0
    ],
    "size": [
     4,
-    4,
-    0.55
+    4
    ],
-   "tone": "n",
-   "title": "Bun",
-   "sub": "JavaScriptCore"
+   "label": "Bun",
+   "tone": "n"
   },
   {
    "id": "cb-e",
@@ -309,7 +310,7 @@
    "at": [
     0.0,
     0.0,
-    0.55
+    0
    ],
    "tone": "v",
    "icon": "JS"
@@ -318,8 +319,8 @@
    "id": "same",
    "kind": "file",
    "at": [
-    4.0,
-    4.0
+    2.0,
+    7.0
    ],
    "tone": "y",
    "title": "bonjour.js",
@@ -329,8 +330,8 @@
    "id": "pkgs",
    "kind": "store",
    "at": [
-    -6.5,
-    -6.5
+    7.5,
+    1.5
    ],
    "tone": "y",
    "title": "npm",
@@ -341,17 +342,17 @@
   {
    "id": "node",
    "label": "Node.js",
-   "title": "Node.js : V8 sorti du navigateur, libuv et npm",
+   "title": "Node.js : du JavaScript qui parle à la machine",
    "body": [
-    "Le plus ancien des trois, présenté en 2009 : le moteur de Chrome, sorti du navigateur."
+    "V8 exécute le JavaScript ; les API de Node.js et libuv le relient au système."
    ],
    "hud": [
     {
-     "label": "année",
-     "value": "2009"
+     "label": "moteur",
+     "value": "—"
     },
     {
-     "label": "moteur",
+     "label": "système",
      "value": "—"
     },
     {
@@ -394,11 +395,29 @@
        "tone": "v"
       }
      ],
-     "say": "En 2009, Ryan Dahl présente **Node.js** : le moteur **V8** de Chrome, sorti du navigateur."
+     "say": "**Node.js** exécute ton script hors du navigateur. Pour les instructions, il embarque **V8**, le moteur de Chrome."
     },
     {
      "do": "wait",
-     "ms": 700
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "show": [
+      "n-os"
+     ],
+     "hud": [
+      {
+       "label": "système",
+       "value": "hors d'atteinte",
+       "tone": "r"
+      }
+     ],
+     "say": "Mais le langage JavaScript seul ne sait pas parler à la machine."
+    },
+    {
+     "do": "wait",
+     "ms": 900
     },
     {
      "do": "scene",
@@ -411,11 +430,11 @@
        "to": "n-api"
       }
      ],
-     "say": "Autour, des **API pour le système** : fichiers, réseau, processus."
+     "say": "Les **API de Node.js** font le pont entre ton code et le système : fichiers, réseau…"
     },
     {
      "do": "wait",
-     "ms": 700
+     "ms": 800
     },
     {
      "do": "scene",
@@ -426,13 +445,39 @@
       {
        "from": "n-api",
        "to": "n-uv"
+      },
+      {
+       "from": "n-uv",
+       "to": "n-os"
       }
      ],
-     "say": "Et **libuv**, une bibliothèque en C qui gère les attentes, pour que le JavaScript n'attende pas."
+     "say": "Derrière elles, **libuv**, écrite en **C**, transmet la demande au système et gère l'attente."
+    },
+    {
+     "do": "send",
+     "path": [
+      "n-uv",
+      "n-os"
+     ],
+     "label": "lire",
+     "reply": "contenu",
+     "kind": "read",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "système",
+       "value": "par libuv",
+       "tone": "g"
+      }
+     ],
+     "say": "Pendant que le disque répond, le JavaScript continue : la simplicité du langage, la vitesse du code natif."
     },
     {
      "do": "wait",
-     "ms": 800
+     "ms": 900
     },
     {
      "do": "scene",
@@ -474,7 +519,7 @@
    "label": "Deno",
    "title": "Deno : TypeScript sans réglage, et rien sans permission",
    "body": [
-    "Annoncé en 2018 par l'auteur de Node.js, pour corriger ce qu'il regrettait de son premier runtime."
+    "Annoncé en 2018 par l'auteur de Node.js, avec ce qu'il a appris de son premier runtime."
    ],
    "hud": [
     {
@@ -557,7 +602,7 @@
      ],
      "link": [
       {
-       "from": "d-rust",
+       "from": "d-ts",
        "to": "d-guard"
       },
       {
@@ -570,7 +615,7 @@
     {
      "do": "send",
      "path": [
-      "d-rust",
+      "d-ts",
       "d-guard"
      ],
      "label": "lire un fichier ?",
@@ -674,7 +719,7 @@
    "show": [
     "bun",
     "b-jsc",
-    "b-zig",
+    "b-core",
     "script"
    ],
    "links": [
@@ -684,7 +729,7 @@
     },
     {
      "from": "b-jsc",
-     "to": "b-zig"
+     "to": "b-core"
     }
    ],
    "script": [
@@ -720,11 +765,11 @@
      "do": "scene",
      "set": [
       {
-       "id": "b-zig",
-       "label": "Zig"
+       "id": "b-core",
+       "label": "Rust"
       }
      ],
-     "say": "Son cœur est écrit en **Zig**, un langage proche du C."
+     "say": "Son cœur est écrit en **Rust**, comme celui de Deno."
     },
     {
      "do": "wait",
@@ -737,7 +782,7 @@
      ],
      "link": [
       {
-       "from": "b-zig",
+       "from": "b-core",
        "to": "b-tools"
       }
      ],
@@ -884,15 +929,15 @@
      "set": [
       {
        "id": "cn",
-       "note": "le plus ancien"
+       "label": "Node.js · le plus ancien"
       },
       {
        "id": "cd",
-       "note": "permissions"
+       "label": "Deno · permissions"
       },
       {
        "id": "cb",
-       "note": "tout-en-un"
+       "label": "Bun · tout-en-un"
       }
      ],
      "say": "Ce qui change, ce sont les choix : l'ancienneté, la sécurité par défaut, les outils fournis."

@@ -25,9 +25,9 @@ Un guichet appelle les numéros les uns après les autres, et une page affiche l
 
 **Prérequis** : un serveur HTTP écrit avec `node:http`, ce qu'enseigne le bit [Un serveur HTTP avec l'API de Node](https://byte-layers.com/fr/bits/node-http-server).
 
-# Polling et long polling
+# Le temps réel avec de simples requêtes HTTP
 
-« Temps réel », sur le web, veut dire : la page apprend un changement **peu après** qu'il a eu lieu sur le serveur, sans que l'utilisateur recharge. Un compteur de file d'attente, une notification, le prix d'une enchère, un message de chat. Ce bit pose le problème et ses deux réponses les plus anciennes, faites de simples requêtes HTTP.
+Sur le web, « temps réel » veut dire que la page apprend un changement **peu après** qu'il a eu lieu sur le serveur, sans que l'utilisateur recharge. C'est le cas d'un compteur de file d'attente, d'une notification, du prix d'une enchère ou d'un message de chat. Les deux plus anciennes façons d'y arriver, le **polling** et le **long polling**, n'utilisent que des requêtes HTTP ordinaires.
 
 ## En HTTP, le serveur ne parle que si on lui demande
 
@@ -42,14 +42,14 @@ La page a donc deux choix : **redemander** souvent, ou demander d'une façon qui
 
 ## Le polling : redemander toutes les secondes
 
-Le **polling** (*interrogation*) est la solution la plus simple : la page redemande le numéro à intervalle fixe, avec `setInterval` et `fetch`. Le serveur n'a rien de spécial à faire ; une route ordinaire, `GET /number`, suffit.
+Le **polling** (*interrogation*) est la solution la plus simple : la page redemande le numéro à intervalle fixe. Le serveur n'a rien de spécial à faire ; une route ordinaire, `GET /number`, suffit.
 
 ```scene
 lesson: assets/polling.scene.json
 step: polling
 ```
 
-Côté page, le polling tient en quelques lignes : un `fetch` de la route, lancé par `setInterval` chaque seconde, qui écrit le numéro reçu dans la page :
+Côté page, `setInterval` lance chaque seconde un `fetch` de la route, puis écrit le numéro reçu dans la page :
 
 ```javascript
 // dans la page
@@ -59,18 +59,18 @@ setInterval(async () => {
 }, 1000);
 ```
 
-Deux défauts se lisent dans la scène. Le **retard** : un changement n'est vu qu'à la requête suivante, donc jusqu'à une seconde plus tard ; raccourcir l'intervalle réduit le retard, mais multiplie les requêtes. Le **gaspillage** : quand rien ne change, chaque réponse répète la précédente. Avec un numéro qui change toutes les trois secondes, deux requêtes sur trois ne servent à rien, et chacune transporte ses en-têtes HTTP complets.
+Deux défauts se lisent dans la scène. Le **retard** : un changement n'est vu qu'à la requête suivante, donc jusqu'à une seconde plus tard. Raccourcir l'intervalle réduit le retard, mais multiplie les requêtes. Le **gaspillage** : quand rien ne change, chaque réponse répète la précédente. Avec un numéro qui change toutes les trois secondes, deux requêtes sur trois ne servent à rien, et chacune transporte ses en-têtes HTTP complets.
 
 ## Le long polling : le serveur garde la requête ouverte
 
-Le **long polling** inverse l'attente : la page demande « le numéro **suivant** », et le serveur **ne répond pas** tant que le numéro n'a pas changé. Il garde l'objet réponse (`res`) de côté, et ne l'utilise qu'au changement. Dès qu'elle reçoit la réponse, la page relance la même question.
+Pour ne plus envoyer de requêtes pour rien, le **long polling** inverse l'attente : la page demande « le numéro **suivant** », et le serveur **ne répond pas** tant que le numéro n'a pas changé. Il garde l'objet réponse (`res`) de côté, et ne l'utilise qu'au changement. Dès qu'elle reçoit la réponse, la page relance la même question.
 
 ```scene
 lesson: assets/polling.scene.json
 step: long-polling
 ```
 
-Côté serveur, la réponse en attente est gardée dans un ensemble, et servie au changement (`reply` écrit le numéro en JSON et termine la réponse) :
+Côté serveur, les réponses en attente vont dans un ensemble ; `reply` écrit le numéro en JSON et termine la réponse :
 
 ```javascript
 // dans le serveur : GET /number/next?since=7
@@ -83,11 +83,11 @@ function nextNumber(req, res, since) {
 counter.onChange(() => { for (const res of waiting) reply(res); waiting.clear(); });
 ```
 
-Le paramètre `since` dit quel numéro la page connaît déjà : si le serveur a changé entre deux requêtes, il répond aussitôt, et rien n'est perdu. En échange, le serveur doit **garder une connexion ouverte par page** qui attend, et la page doit gérer les coupures : une requête trop longue peut être fermée par un proxy, et il faut alors relancer.
+Le paramètre `since` dit quel numéro la page connaît déjà : si le numéro a changé entre deux requêtes, le serveur répond aussitôt, et rien n'est perdu. En échange, le serveur doit **garder une connexion ouverte pour chaque page** qui attend. La page, de son côté, doit gérer les coupures : un proxy peut fermer une requête trop longue, et il faut alors la relancer.
 
 ## Six secondes, deux pages : combien de requêtes ?
 
-Mettez les deux côte à côte, sur le même guichet, pendant six secondes :
+Le même guichet sert deux pages pendant six secondes : l'une en polling, l'autre en long polling.
 
 ```scene
 lesson: assets/polling.scene.json

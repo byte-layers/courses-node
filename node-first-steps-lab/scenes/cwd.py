@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import G, L, scene, send, wait, write, hud, flat_hosts
 
 H = 0.55
 
@@ -91,4 +91,5 @@ lesson = {
                {"tone": "b", "label": "module de Node"}, {"tone": "r", "label": "introuvable"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "cwd.scene.json", "node-first-steps-lab-cwd"))

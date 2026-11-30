@@ -24,9 +24,9 @@ Avec le seul module `node:http`, un serveur web se construit à la main : chaque
 
 **Prérequis** : [Un serveur HTTP avec l'API de Node](https://byte-layers.com/fr/bits/node-http-server), pour ce que `createServer`, `req` et `res` font et ne font pas.
 
-# Les frameworks web de Node
+# Deux familles de frameworks, et Nest entre les deux
 
-Deux familles se dessinent. Les **micro-frameworks** donnent des routes et une chaîne de **middlewares**, et vous laissent choisir le reste. Les **frameworks complets** livrent tout un projet organisé : base de données, validation, authentification, avec leurs conventions. Nest se place entre les deux.
+Les frameworks web de Node se rangent en deux familles. Les **micro-frameworks** donnent des routes et une chaîne de **middlewares**, et vous laissent choisir le reste. Les **frameworks complets** livrent tout un projet organisé : base de données, validation, authentification, avec leurs conventions. Nest se place entre les deux.
 
 ## Ce que node:http laisse à écrire
 
@@ -63,7 +63,7 @@ Express est resté le framework web Node le plus installé. Sa version 4 date de
 
 ## Micro-frameworks ou frameworks complets
 
-**Koa** (2013), écrit par l'équipe d'Express, garde l'idée des middlewares avec un cœur minuscule ; même le routeur est un paquet à part, `@koa/router`. Koa 1 écrivait ses middlewares avec des générateurs ; les fonctions `async` arrivent avec Koa 2, en 2017. **Fastify** (2016, version 1.0 en 2018) vise la vitesse et **valide** les requêtes par un schéma JSON déclaré avec la route. À l'autre bout, **LoopBack** (2013, réécrit en 2017) et **AdonisJS** (2015) sont des frameworks **complets** : modèles et base de données, validation, authentification, commandes pour générer le code.
+Après Express, les frameworks partent dans deux directions opposées : un cœur plus petit encore, ou tout le projet livré d'avance. **Koa** (2013), écrit par l'équipe d'Express, garde l'idée des middlewares, sans rien d'autre : même le routeur est un paquet à part, `@koa/router`. Koa 1 écrivait ses middlewares avec des générateurs ; les fonctions `async` arrivent avec Koa 2, en 2017. **Fastify** (2016, version 1.0 en 2018) vise la vitesse et **valide** les requêtes par un schéma JSON déclaré avec la route. À l'autre bout, **LoopBack** (2013, réécrit en 2017) et **AdonisJS** (2015) sont des frameworks **complets** : modèles et base de données, validation, authentification, commandes pour générer le code.
 
 ```scene
 lesson: assets/frameworks.scene.json

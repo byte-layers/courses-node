@@ -31,7 +31,7 @@ Dès que le front et l'API sont deux programmes séparés, ils écoutent sur deu
 
 ## Une origine : schéma, hôte et port
 
-L'**origine** d'une page est le trio **schéma** (`http` ou `https`), **hôte** (`localhost`, `app.exemple.fr`) et **port** (`3053`, ou 443 par défaut en `https`). Deux adresses ont la même origine seulement si les trois sont identiques :
+L'**origine** d'une page est le trio **schéma** (`http` ou `https`), **hôte** (`localhost`, `app.exemple.fr`) et **port** (`3053`, ou 443 par défaut en `https`). Deux adresses ont la même origine seulement si les trois sont identiques.
 
 ```scene
 lesson: assets/cors.scene.json
@@ -47,7 +47,7 @@ step: origin
 
 ## La requête part, la réponse est retenue
 
-Par défaut, le navigateur applique la **politique de même origine** (*same-origin policy*) : un script peut **envoyer** une requête vers une autre origine, mais il ne peut pas **lire** la réponse, sauf si le serveur l'y autorise. C'est ce que montre la scène :
+Une page piégée, ouverte dans votre navigateur, pourrait appeler votre webmail ou votre banque avec vos cookies, et lire les réponses. Pour l'en empêcher, le navigateur applique par défaut la **politique de même origine** (*same-origin policy*) : un script peut **envoyer** une requête vers une autre origine, mais il ne peut pas **lire** la réponse, sauf si le serveur l'y autorise.
 
 ```scene
 lesson: assets/cors.scene.json
@@ -61,11 +61,11 @@ Voici la vraie console de Chrome, dans ce cas : un front sur le port 3053, une A
   caption: "La page affiche « Failed to fetch » ; la console dit pourquoi : blocked by CORS policy, et la ligne GET finit par net::ERR_FAILED 200 (OK)"
 ```
 
-Lisez la seconde ligne de la console : `200 (OK)`. L'API a bien répondu ; c'est le navigateur qui a gardé la réponse pour lui. Le script, lui, ne reçoit qu'une erreur réseau générique, `TypeError: Failed to fetch`, sans le détail : seule la console dit la vraie cause. Et `curl`, qui n'est pas un navigateur, n'applique pas cette règle : il obtient la réponse. Pourquoi cette protection ? Sans elle, une page piégée ouverte dans votre navigateur pourrait lire, avec vos cookies, les réponses de votre webmail ou de votre banque.
+Lisez la seconde ligne de la console : `200 (OK)`. L'API a bien répondu ; c'est le navigateur qui a gardé la réponse pour lui. Le script, lui, ne reçoit qu'une erreur réseau générique, `TypeError: Failed to fetch`, sans le détail : seule la console dit la vraie cause. Et `curl`, qui n'est pas un navigateur, n'applique pas cette règle : il obtient la réponse.
 
 ## L'API autorise l'origine du front
 
-**CORS** (*Cross-Origin Resource Sharing*) est le mécanisme qui permet au serveur de lever cette protection, origine par origine. L'API ajoute à ses réponses l'en-tête **`Access-Control-Allow-Origin`**, avec l'origine autorisée ; le navigateur le compare à l'origine de la page, et livre la réponse s'ils correspondent :
+**CORS** (*Cross-Origin Resource Sharing*) est le mécanisme qui permet au serveur de lever cette protection, origine par origine. L'API ajoute à ses réponses l'en-tête **`Access-Control-Allow-Origin`**, avec l'origine autorisée ; le navigateur le compare à l'origine de la page, et livre la réponse s'ils correspondent.
 
 ```scene
 lesson: assets/cors.scene.json

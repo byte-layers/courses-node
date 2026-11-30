@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "srv", "kind": "node", "at": G(2, -6), "tone": "v", "title": "serveur", "sub": "port 3040", "icon": "JS",
@@ -108,7 +108,7 @@ steps.append({
         scene(say="Le même envoi vers un port où **personne n'écoute** : en UDP, rien ne prévient l'émetteur.",
               show=["nowhere"], link=[L("sensor", "nowhere")]),
         send(["sensor", "nowhere"], tone="r", label="température 21.7"),
-        scene(say="Le message est perdu et l'émetteur finit sans erreur. En TCP, la même erreur aurait donné `ECONNREFUSED`.",
+        scene(say="Le message est perdu et l'émetteur finit sans erreur. En TCP, le même envoi aurait échoué sur `ECONNREFUSED`.",
               set=[{"id": "sensor", "label": "terminé, sans erreur"}]),
         wait(2400),
     ],
@@ -151,4 +151,5 @@ lesson = {
     "legend": [{"tone": "b", "label": "TCP"}, {"tone": "y", "label": "UDP"}, {"tone": "g", "label": "HTTP"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "network.scene.json", "node-network"))

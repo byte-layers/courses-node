@@ -25,11 +25,11 @@ contract:
 
 # npm : le projet, ses dépendances et ses scripts
 
-Node apporte les fichiers, le réseau, les processus. Pour le reste (lire un CSV avec des guillemets, colorer un terminal, vérifier des types), quelqu'un a souvent déjà écrit un **paquet** (*package*) : un dossier de code publié, avec son nom et sa version. npm va le chercher pour vous.
+Un programme a souvent besoin de ce que Node ne fournit pas : lire un CSV avec des guillemets, colorer un terminal, vérifier des types. Bien souvent, quelqu'un a déjà écrit ce code et l'a publié en **paquet** (*package*) : un dossier de code, avec son nom et sa version. npm va le chercher pour vous.
 
 ## `npm init` : la fiche du projet, `package.json`
 
-Un dossier devient un projet npm quand il contient un fichier **`package.json`**. `npm init` le crée en posant des questions ; avec `-y`, il prend toutes les réponses par défaut :
+Un dossier devient un projet npm quand il contient un fichier **`package.json`**. `npm init` le crée en posant des questions ; avec `-y`, il prend toutes les réponses par défaut.
 
 ```scene
 lesson: assets/npm.scene.json
@@ -58,14 +58,14 @@ Voici ce qu'écrit `npm init -y` dans un dossier `biblio`, avec npm 11 (livré a
 
 ## `npm install` : télécharger un paquet dans `node_modules`
 
-`npm install <nom>` demande le paquet au **registre npm** (le site npmjs.com), le copie dans le dossier **`node_modules`** du projet, et le note dans `package.json` :
+`npm install <nom>` demande le paquet au **registre npm** (le site npmjs.com), le copie dans le dossier **`node_modules`** du projet, et le note dans `package.json`.
 
 ```scene
 lesson: assets/npm.scene.json
 step: install
 ```
 
-Trois choses ont changé dans le dossier. `package.json` a une rubrique `"dependencies": { "picocolors": "^1.1.1" }` : le **`^`** accepte les versions plus récentes tant que le premier chiffre ne change pas (pour une version 1.x ou plus ; en 0.x, le `^` ne laisse passer que les correctifs : `^0.4.2` accepte `0.4.9`, pas `0.5.0`). `node_modules` contient le code du paquet, et de ses propres dépendances s'il en a. **`package-lock.json`** note la version exacte de chaque paquet installé : c'est lui qui garantit que tout le monde installe la même chose.
+Trois choses ont changé dans le dossier. `package.json` a une rubrique `"dependencies": { "picocolors": "^1.1.1" }` : le **`^`** accepte les versions plus récentes tant que le premier chiffre ne change pas. Pour une version 0.x, il ne laisse passer que les correctifs : `^0.4.2` accepte `0.4.9`, pas `0.5.0`. `node_modules` contient le code du paquet, et de ses propres dépendances s'il en a. **`package-lock.json`** note la version exacte de chaque paquet installé : c'est lui qui garantit que tout le monde installe la même chose.
 
 Le paquet s'importe ensuite par son nom, sans `./` : `import pc from "picocolors";`.
 
@@ -96,7 +96,7 @@ blanks:
 
 ## Ce qui se versionne, et ce qui se reconstruit
 
-`node_modules` pèse vite des dizaines de mégaoctets, et il se reconstruit à l'identique à partir de deux fichiers. Il ne va donc **jamais** dans le dépôt Git :
+`node_modules` pèse vite des dizaines de mégaoctets, et il se reconstruit à l'identique à partir de deux fichiers. Il ne va donc **jamais** dans le dépôt Git.
 
 ```scene
 lesson: assets/npm.scene.json
@@ -113,7 +113,7 @@ Une ligne `node_modules/` dans le fichier `.gitignore` du projet suffit. Le lock
 
 ## `npm run` : les commandes du projet
 
-La rubrique **`scripts`** donne un nom court aux commandes du projet. `npm run <nom>` lance la commande qui porte ce nom :
+Les commandes d'un projet sont souvent longues, et toute l'équipe doit taper les mêmes. La rubrique **`scripts`** leur donne un nom court. `npm run <nom>` lance la commande qui porte ce nom.
 
 ```scene
 lesson: assets/npm.scene.json
@@ -138,7 +138,7 @@ blanks:
 
 ## `npx` : lancer un outil sans l'ajouter au projet
 
-**`npx`** exécute la commande d'un paquet. Si le paquet est dans `node_modules`, il prend celui-là ; sinon, il le télécharge dans un cache, hors du projet :
+**`npx`** exécute la commande d'un paquet. Si le paquet est dans `node_modules`, il prend celui-là ; sinon, il le télécharge dans un cache, hors du projet.
 
 ```scene
 lesson: assets/npm.scene.json

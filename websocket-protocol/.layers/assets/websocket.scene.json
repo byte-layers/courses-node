@@ -152,7 +152,7 @@
        "label": "calcule l'Accept"
       }
      ],
-     "say": "`Sec-WebSocket-Key` : un nombre au hasard, que le serveur doit transformer pour prouver qu'il parle WebSocket."
+     "say": "`Sec-WebSocket-Key` : une valeur au hasard, que le serveur doit transformer pour prouver qu'il parle WebSocket."
     },
     {
      "do": "wait",

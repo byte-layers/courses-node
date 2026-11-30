@@ -30,7 +30,7 @@ Les exemples viennent d'un même cas : des bibliothèques déposent leurs export
 
 ## `fs.watch` : être prévenu quand un dossier change
 
-**`fs.watch(dossier, fonction)`** demande au système d'exploitation de prévenir Node à chaque changement dans le dossier. La fonction reçoit deux valeurs : le type d'événement, `rename` (un fichier apparaît, disparaît ou change de nom) ou `change` (son contenu change), et le nom du fichier concerné.
+Un programme qui traite les fichiers d'un dossier doit savoir quand un fichier arrive, sans relire le dossier en boucle. **`fs.watch(dossier, fonction)`** appelle la fonction à chaque changement dans le dossier. La fonction reçoit deux valeurs : le type d'événement et le nom du fichier concerné. Le type vaut `rename` quand un fichier apparaît, disparaît ou change de nom, et `change` quand son contenu change.
 
 ```javascript
 import { watch } from "node:fs";
@@ -39,7 +39,7 @@ watch("inbox", (event, name) => console.log(event, name));
 console.log("Surveille inbox/");
 ```
 
-La scène montre le trajet d'un événement, du dossier jusqu'à la fonction :
+Un événement part du dossier : le système d'exploitation prévient Node, qui appelle la fonction.
 
 ```scene
 lesson: assets/watch.scene.json
@@ -58,7 +58,7 @@ Deux fichiers copiés l'un après l'autre, `c.csv` puis `d.csv`, donnent trois �
 2373 ms rename d.csv
 ```
 
-La scène rejoue ces trois événements, puis le remède :
+Le fichier `d.csv` est annoncé deux fois, à 51 ms d'écart.
 
 ```scene
 lesson: assets/watch.scene.json
@@ -98,18 +98,18 @@ console.log(`${dune} emprunts de Dune`);
 console.log(`mémoire : ${Math.round(process.memoryUsage().rss / 1e6)} Mo`);
 ```
 
-La scène suit ce qui s'accumule dans la mémoire du programme :
+Tout le fichier s'accumule alors dans la mémoire du programme.
 
 ```scene
 lesson: assets/watch.scene.json
 step: memory
 ```
 
-Le programme affiche `500000 emprunts de Dune` et `mémoire : 574 Mo`, contre 44 Mo pour un Node qui ne fait rien : le texte entier, puis un tableau de 2 millions de chaînes, sont en mémoire en même temps. `process.memoryUsage().rss` donne la mémoire occupée par le processus. Avec la mémoire limitée à 64 Mo (`node --max-old-space-size=64`), la même lecture s'arrête sur `FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory`. Sans limite, un fichier plus gros finit aussi par échouer, autrement : une chaîne JavaScript ne dépasse pas environ 536 millions de caractères, et `readFileSync(…, "utf8")` sur un fichier plus grand lève l'erreur `ERR_STRING_TOO_LONG`.
+Le programme affiche `500000 emprunts de Dune` et `mémoire : 574 Mo`, contre 44 Mo pour un Node qui ne fait rien. Au texte entier s'ajoute, en même temps, un tableau de 2 millions de chaînes. `process.memoryUsage().rss` donne la mémoire occupée par le processus. Avec la mémoire limitée à 64 Mo (`node --max-old-space-size=64`), la même lecture s'arrête sur `FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory`. Sans limite, un fichier plus gros finit aussi par échouer, autrement : une chaîne JavaScript ne dépasse pas environ 536 millions de caractères, et `readFileSync(…, "utf8")` sur un fichier plus grand lève l'erreur `ERR_STRING_TOO_LONG`.
 
 ## Ligne à ligne : un flux et `readline`
 
-Un **flux** (*stream*) lit un fichier par **morceaux**, 64 Ko par 64 Ko pour `createReadStream`. Le module **`readline`** découpe ces morceaux en lignes, et une boucle **`for await`** en reçoit une à la fois :
+Pour que la mémoire ne dépende plus de la taille du fichier, il faut n'en garder qu'une ligne à la fois. Un **flux** (*stream*) lit un fichier par **morceaux**, 64 Ko par 64 Ko pour `createReadStream`, et le module **`readline`** découpe ces morceaux en lignes :
 
 ```javascript
 import { createReadStream } from "node:fs";
@@ -122,14 +122,14 @@ console.log(`${dune} emprunts de Dune`);
 console.log(`mémoire : ${Math.round(process.memoryUsage().rss / 1e6)} Mo`);
 ```
 
-La scène suit les morceaux du flux et les lignes qui en sortent :
+Une boucle **`for await`** reçoit ensuite ces lignes une à la fois.
 
 ```scene
 lesson: assets/watch.scene.json
 step: lines
 ```
 
-Même résultat, `500000 emprunts de Dune`, et `mémoire : 73 Mo` ; avec la limite de 64 Mo, il passe aussi. Chaque ligne est traitée puis oubliée : la mémoire ne dépend plus de la taille du fichier. `crlfDelay: Infinity` fait compter une fin de ligne Windows (`\r\n`) comme une seule. Le temps reste du même ordre, 0,26 s contre 0,24 s ici : on ne gagne pas en vitesse, on gagne la possibilité de lire n'importe quelle taille.
+Même résultat, `500000 emprunts de Dune`, et `mémoire : 73 Mo` ; avec la limite de 64 Mo, il passe aussi. Chaque ligne est traitée puis oubliée. `crlfDelay: Infinity` fait compter une fin de ligne Windows (`\r\n`) comme une seule. Le temps reste du même ordre, 0,26 s contre 0,24 s ici : on ne gagne pas en vitesse, on gagne la possibilité de lire n'importe quelle taille.
 
 > 📖 [`fs.watch` et ses limites](https://nodejs.org/api/fs.html#fswatchfilename-options-listener) · [`fs.createReadStream`](https://nodejs.org/api/fs.html#fscreatereadstreampath-options) · [Lire un fichier ligne à ligne avec `readline`](https://nodejs.org/api/readline.html#example-read-file-stream-line-by-line) · [`process.memoryUsage`](https://nodejs.org/api/process.html#processmemoryusage)
 

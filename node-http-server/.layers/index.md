@@ -129,14 +129,14 @@ createServer((req, res) => {
 }).listen(3045);
 ```
 
-Regardez ce qui arrive quand le corps est grand :
+Et quand le corps est grand, comment arrive-t-il ?
 
 ```scene
 lesson: assets/server.scene.json
 step: body
 ```
 
-Un petit JSON comme `{"titre":"Kindred"}` arrive en un seul morceau de 19 octets, ce qui cache le problème. Avec 200 000 caractères envoyés par `curl --data-binary`, ce serveur a reçu quatre morceaux, de 65 385, 65 536, 65 536 et 3 543 octets. Le `JSON.parse(corps)` se fait donc dans `end`, jamais avant, et dans un `try` : un client peut envoyer n'importe quoi. Le même code s'écrit aussi `for await (const morceau of req) corps += morceau;`.
+Un petit JSON comme `{"titre":"Kindred"}` arrive en un seul morceau de 19 octets, ce qui cache le découpage. Avec 200 000 caractères envoyés par `curl --data-binary`, ce serveur a reçu quatre morceaux, de 65 385, 65 536, 65 536 et 3 543 octets. Le `JSON.parse(corps)` se fait donc dans `end`, jamais avant, et dans un `try` : un client peut envoyer n'importe quoi. Le même code s'écrit aussi `for await (const morceau of req) corps += morceau;`.
 
 > 📖 [http.createServer](https://nodejs.org/docs/latest-v24.x/api/http.html#httpcreateserveroptions-requestlistener) · [La requête, http.IncomingMessage](https://nodejs.org/docs/latest-v24.x/api/http.html#class-httpincomingmessage) · [La réponse, http.ServerResponse](https://nodejs.org/docs/latest-v24.x/api/http.html#class-httpserverresponse) · [response.end](https://nodejs.org/docs/latest-v24.x/api/http.html#responseenddata-encoding-callback) · [Anatomie d'une transaction HTTP](https://nodejs.org/learn/http/anatomy-of-an-http-transaction) · [L'objet URL](https://nodejs.org/docs/latest-v24.x/api/url.html#class-url)
 

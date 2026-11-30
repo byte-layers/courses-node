@@ -29,7 +29,7 @@ Un fichier `.js` n'est que du texte. Pour qu'il fasse quelque chose, il faut un 
 
 ## Un moteur JavaScript lit le code et l'exécute
 
-Le **moteur JavaScript** est le programme qui lit le code et l'exécute, instruction par instruction. Regardez ce qu'il sait faire seul, et ce qui lui manque :
+Le **moteur JavaScript** est le programme qui lit le code et l'exécute, instruction par instruction.
 
 ```scene
 lesson: assets/engine-host.scene.json
@@ -40,14 +40,19 @@ Le moteur comprend **le langage** : calculer, comparer, ranger des valeurs dans 
 
 ## Le navigateur : un moteur de rendu, un moteur JavaScript, des API
 
-Le premier hôte du JavaScript, c'est le navigateur. Il contient deux moteurs, et un ensemble d'outils qu'il prête au script. Suivez un script qui change le titre d'une page :
+Le premier hôte du JavaScript, c'est le navigateur. Il contient deux moteurs : un **moteur de rendu**, qui dessine la
+page à partir du HTML et du CSS, et un **moteur JavaScript**, qui exécute les scripts. Il prête aussi des outils au
+moteur JavaScript, par exemple `document`, qui permet au script de modifier la page.
 
 ```scene
 lesson: assets/engine-host.scene.json
 step: browser
 ```
 
-Le **moteur de rendu** lit le HTML et le CSS, et dessine la page. Le moteur JavaScript, lui, ne dessine rien : il passe par les **API du navigateur** (*Application Programming Interface*, des objets et des fonctions mis à disposition par l'hôte). La plus connue est `document`, la page vue par le script, qu'on appelle le **DOM** (*Document Object Model*). Il y a aussi `window` pour la fenêtre, `fetch` pour le réseau, `console` pour afficher des messages.
+Ces outils s'appellent les **API du navigateur** (*Application Programming Interface* : des objets et des fonctions
+que l'hôte met à disposition). Le moteur JavaScript ne dessine rien : pour changer la page, il passe par elles.
+`document`, la page vue par le script, s'appelle le **DOM** (*Document Object Model*). Il y a aussi `window` pour la
+fenêtre, `fetch` pour le réseau et `console` pour afficher des messages.
 
 ## À toi : qui fait quoi dans le navigateur ?
 
@@ -84,7 +89,7 @@ questions:
 
 ## Un runtime : le moteur JavaScript et les API du système
 
-Un **runtime** (environnement d'exécution) est un hôte qui sort le JavaScript du navigateur : un programme qui tourne sur la machine et embarque un moteur. **Node.js** est le plus ancien des runtimes répandus aujourd'hui. Regardez Node.js lancer un script qui lit un fichier, puis un script écrit pour une page :
+Un **runtime** (environnement d'exécution) est un hôte qui sort le JavaScript du navigateur : un programme qui tourne sur la machine et embarque un moteur. **Node.js** est le plus ancien des runtimes répandus aujourd'hui.
 
 ```scene
 lesson: assets/engine-host.scene.json
@@ -95,7 +100,7 @@ Dans un **terminal** (la fenêtre où l'on tape des commandes), `node lire.js` l
 
 ## Le langage suit le moteur, les API restent à l'hôte
 
-Un même fichier peut donc marcher dans les deux hôtes, ou casser dans l'un d'eux. Tout dépend de ce qu'il utilise :
+Un même fichier peut donc marcher dans les deux hôtes, ou casser dans l'un d'eux. Tout dépend de ce qu'il utilise.
 
 ```scene
 lesson: assets/engine-host.scene.json

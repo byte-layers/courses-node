@@ -41,7 +41,7 @@ export function findBook(id) {
 }
 ```
 
-Regardez ce que donnent trois appels de suite, à `listBooks`, `findBook` et `lendBook` :
+Trois appels de suite, à `listBooks`, `findBook` et `lendBook`, ouvrent donc trois connexions.
 
 ```scene
 lesson: assets/access.scene.json
@@ -52,7 +52,7 @@ Les trois premières lignes se répètent dans chaque fonction, et une fermeture
 
 ## Une connexion unique : un module évalué une fois
 
-On ouvre la connexion dans un module à part, `db.js`, qui l'exporte :
+Pour ne payer l'ouverture qu'une fois, on ouvre la connexion dans un module à part, `db.js`, qui l'exporte :
 
 ```javascript
 // db.js
@@ -61,7 +61,7 @@ import { DatabaseSync } from "node:sqlite";
 export const db = new DatabaseSync("library.db");
 ```
 
-Les autres modules font `import { db } from "./db.js"`. Suivez deux imports :
+Les autres modules font `import { db } from "./db.js"`, par exemple `books.js` et `loans.js`.
 
 ```scene
 lesson: assets/access.scene.json
@@ -72,7 +72,7 @@ Node **évalue un module une seule fois**, au premier `import`, puis le garde en
 
 ## Un pool de connexions, pour un serveur de base
 
-Une seule connexion convient à SQLite, qui lit un fichier dans le même processus. Face à un **serveur** de base, une application web reçoit des requêtes en même temps, et une connexion ne traite qu'une requête SQL à la fois. On utilise alors un **pool** : des connexions gardées ouvertes et réutilisées. Le pool de `pg`, le driver PostgreSQL, part de zéro, ouvre une connexion à la demande, jusqu'à une limite, puis la garde après usage pour la prêter à la requête suivante.
+Une seule connexion convient à SQLite, qui lit un fichier dans le même processus. Face à un **serveur** de base, une application web reçoit des requêtes en même temps, et une connexion ne traite qu'une requête SQL à la fois. On utilise alors un **pool** : des connexions gardées ouvertes et réutilisées. Le pool de `pg`, le driver PostgreSQL, part de zéro. Il ouvre une connexion à la demande, jusqu'à une limite, puis la garde après usage pour la prêter à la requête suivante.
 
 ```scene
 lesson: assets/access.scene.json
@@ -93,18 +93,18 @@ export const bookRepository = {
 };
 ```
 
-Voici la différence, avant et après le repository :
+Sans repository, la route et l'import écrivent chacun leur SQL ; avec lui, ils appellent des opérations nommées.
 
 ```scene
 lesson: assets/access.scene.json
 step: repository
 ```
 
-Le reste du code appelle `bookRepository.findById(2)`, en mots du métier. Changer une requête, ou de base, ne touche plus qu'un fichier, et c'est aussi le seul endroit à relire pour la sécurité des requêtes.
+Le reste du code appelle par exemple `bookRepository.findById(2)`. Changer une requête, ou de base, ne touche plus qu'un fichier, et c'est aussi le seul endroit à relire pour la sécurité des requêtes.
 
 ## Query builder et ORM : un étage de plus
 
-Le repository écrit encore son SQL à la main. Deux sortes d'outils l'écrivent pour lui :
+Le repository écrit encore son SQL à la main. Deux sortes d'outils l'écrivent pour lui : le **query builder** et l'**ORM**. Le tableau les place au-dessus du driver :
 
 | Outil | Ce que vous écrivez | Ce qu'il cache | Exemples |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Le repository écrit encore son SQL à la main. Deux sortes d'outils l'écrivent
 | **query builder** | des appels de fonctions : `knex("books").where({ id: 2 })` | le texte SQL et ses différences d'une base à l'autre | Knex |
 | **ORM** (*Object-Relational Mapping*) | des objets et leurs relations : `books.findOneBy({ id: 2 })` | les tables, les jointures, souvent les migrations | TypeORM, Prisma, Sequelize |
 
-Suivez le même appel à travers les étages :
+Un même appel, `findById(2)`, descend ces étages jusqu'à la base.
 
 ```scene
 lesson: assets/access.scene.json

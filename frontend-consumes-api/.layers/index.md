@@ -35,7 +35,7 @@ const API = 'http://localhost:3052';
 
 ## Lire : tester `response.ok`, puis lire le JSON
 
-Lire une collection demande **deux attentes** : `await fetch(…)` rend la réponse dès que son statut et ses en-têtes sont arrivés, puis `await response.json()` lit le corps. Entre les deux, on teste le statut :
+Lire une collection demande **deux attentes** : `await fetch(…)` rend la réponse dès que son statut et ses en-têtes sont arrivés, puis `await response.json()` lit le corps. Entre les deux, on teste le statut.
 
 ```scene
 lesson: assets/front.scene.json
@@ -56,7 +56,7 @@ const loans = await response.json();
 
 ## Créer : POST, un en-tête et un corps en JSON
 
-Pour envoyer des données, `fetch` reçoit un second argument, un objet d'**options** :
+Pour envoyer des données, `fetch` reçoit un second argument, un objet d'**options**.
 
 ```scene
 lesson: assets/front.scene.json
@@ -84,7 +84,7 @@ Sans l'en-tête, le navigateur annonce un corps `text/plain` : l'API ne le lit p
 
 ## Modifier et supprimer : PUT, DELETE et le 204 sans corps
 
-`PUT` **remplace** l'emprunt : on envoie l'objet complet, pas seulement le champ changé. Et après la réponse, on garde ce que l'API a renvoyé, qui fait foi :
+`PUT` **remplace** l'emprunt : on envoie l'objet complet, pas seulement le champ changé. Après la réponse, on garde ce que l'API a renvoyé : c'est lui qui fait foi.
 
 ```scene
 lesson: assets/front.scene.json
@@ -110,7 +110,7 @@ Un **204 No Content** n'a pas de corps : `response.json()` y lèverait une erreu
 
 ## Chargement, erreur de l'API, API injoignable
 
-Une page honnête montre trois situations, qui ne se détectent pas au même endroit : la réponse **tarde** (afficher « Chargement… », désactiver le bouton pour éviter un double envoi), l'API **refuse** (`response.ok` faux, son corps explique pourquoi), la réponse **n'arrive pas** au script (serveur arrêté, réseau coupé, ou réponse retenue par le navigateur faute d'en-têtes CORS : `fetch` rejette avec un `TypeError`).
+Une page honnête montre trois situations, qui ne se détectent pas au même endroit. La réponse **tarde** : on affiche « Chargement… » et on désactive le bouton, pour éviter un double envoi. L'API **refuse** : `response.ok` est faux, et son corps explique pourquoi. La réponse **n'arrive pas** au script (serveur arrêté, réseau coupé, ou réponse retenue par le navigateur faute d'en-têtes CORS) : `fetch` rejette avec un `TypeError`.
 
 ```scene
 lesson: assets/front.scene.json

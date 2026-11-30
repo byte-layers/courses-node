@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "curl", "kind": "program", "at": G(-7, 6), "tone": "b", "title": "curl",
@@ -72,7 +72,7 @@ steps.append({
     "script": [
         wait(700),
         send(["curl", "srv", "fn"], tone="b", label="/livres?auteur=asimov"),
-        scene(say="`req.method` vaut `GET` et `req.url` vaut `/livres?auteur=asimov` : le chemin et la requête, collés.",
+        scene(say="`req.method` vaut `GET` et `req.url` vaut `/livres?auteur=asimov` : le chemin et les paramètres, collés.",
               set=[{"id": "fn", "label": "req.url"}], hud=[hud("req.method", "GET", "b")]),
         wait(900),
         scene(say="`new URL(req.url, …)` sépare le **chemin** (`pathname`)…",
@@ -179,4 +179,5 @@ lesson = {
     "legend": [{"tone": "b", "label": "requête"}, {"tone": "g", "label": "réponse"}, {"tone": "r", "label": "erreur, attente"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "server.scene.json", "node-http-server"))

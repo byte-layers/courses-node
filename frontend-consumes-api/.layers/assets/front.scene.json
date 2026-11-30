@@ -25,19 +25,17 @@
  "entities": [
   {
    "id": "page",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -3.5,
     3.5
    ],
    "size": [
     6.4,
-    6.4,
-    0.4
+    6.4
    ],
-   "tone": "b",
-   "title": "page",
-   "detail": "La page, servie sur `http://localhost:3053`."
+   "label": "page",
+   "tone": "b"
   },
   {
    "id": "table",
@@ -46,7 +44,7 @@
    "at": [
     -1.5,
     0.1,
-    0.4
+    0
    ],
    "size": [
     1.6,
@@ -63,7 +61,7 @@
    "at": [
     0.3,
     -1.5,
-    0.4
+    0
    ],
    "size": [
     1.4,
@@ -80,7 +78,7 @@
    "at": [
     0.9,
     0.9,
-    0.4
+    0
    ],
    "size": [
     1.4,
@@ -144,7 +142,7 @@
     },
     {
      "from": "js",
-     "to": "page"
+     "to": "state"
     }
    ],
    "script": [
@@ -245,7 +243,7 @@
     },
     {
      "from": "js",
-     "to": "page"
+     "to": "state"
     },
     {
      "from": "form",
@@ -385,7 +383,7 @@
     },
     {
      "from": "js",
-     "to": "page"
+     "to": "state"
     }
    ],
    "script": [
@@ -513,7 +511,7 @@
     },
     {
      "from": "js",
-     "to": "page"
+     "to": "state"
     }
    ],
    "script": [

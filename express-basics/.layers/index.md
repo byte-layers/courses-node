@@ -26,7 +26,7 @@ contract:
 
 # Express : routes, middlewares, vues et formulaires
 
-L'application se crée dans un dossier vide, en modules ES, avec deux paquets : `express` et `ejs`, le moteur de vues.
+L'application de livres de ce bit se crée dans un dossier vide, en modules ES, avec deux paquets : `express` et `ejs`, le moteur de vues.
 
 ```bash
 npm init -y
@@ -70,7 +70,7 @@ app.listen(3048, () => console.log("http://localhost:3048"));
 
 ## Les routes : une méthode, un chemin, une fonction
 
-`app.get(chemin, fonction)` et `app.post(chemin, fonction)` déclarent une **route**. Un segment qui commence par `:` est un **paramètre** : pour `/livres/2`, **`req.params.id`** vaut `"2"`, un **texte**, d'où le `Number(…)`. Les paramètres après le `?` arrivent dans **`req.query`** : `/livres?q=dun` donne `req.query.q === "dun"`. Pour répondre, **`res.send`** (texte ou HTML), **`res.json`** (pose `Content-Type: application/json`) et `res.status(404)` avant eux.
+Avec `node:http`, chaque route était un `if` sur la méthode et le chemin. Avec Express, `app.get(chemin, fonction)` et `app.post(chemin, fonction)` déclarent chacune une **route**. Un segment qui commence par `:` est un **paramètre** : pour `/livres/2`, **`req.params.id`** vaut `"2"`, un **texte**, d'où le `Number(…)`. Les paramètres après le `?` arrivent dans **`req.query`** : `/livres?q=dun` donne `req.query.q === "dun"`. Pour répondre, la fonction appelle **`res.send`** (texte ou HTML) ou **`res.json`**, qui pose `Content-Type: application/json`. Un `res.status(404)` placé avant change le statut.
 
 ```scene
 lesson: assets/express.scene.json
@@ -106,7 +106,7 @@ Deux middlewares livrés avec Express 5 lisent le **corps** d'une requête et le
 </ul>
 ```
 
-Regardez la vue se remplir, puis ce que devient un titre qui contient du HTML :
+Et si un titre saisi contient du HTML, que devient-il dans la page ?
 
 ```scene
 lesson: assets/express.scene.json
@@ -126,7 +126,7 @@ Un formulaire HTML `<form method="post" action="/livres">` envoie ses champs dan
 </form>
 ```
 
-Regardez ce que donne F5 selon la réponse au `POST` :
+Que se passe-t-il quand on appuie sur F5 juste après l'envoi du formulaire ?
 
 ```scene
 lesson: assets/express.scene.json

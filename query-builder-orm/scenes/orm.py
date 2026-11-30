@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "code", "kind": "program", "at": G(-6, 7), "tone": "v", "title": "repository"},
@@ -135,7 +135,7 @@ steps.append({
         {"do": "output", "text": LOG[2]},
         {"do": "output", "text": LOG[3]},
         {"do": "output", "text": LOG[4]},
-        scene(say="Avec le **journal des requêtes** (`logging`), chaque SQL envoyé s'affiche : ici, des alias que vous n'auriez pas écrits.",
+        scene(say="Avec le **journal des requêtes** (`logging`), chaque SQL envoyé s'affiche : ici, des alias que tu n'aurais pas écrits.",
               set=[{"id": "orm3", "label": "logging : query"}]),
         wait(900),
         scene(say="On le lit **avant** de mettre en production : nombre de requêtes, jointures, colonnes lues. C'est là que se voient les N+1.",
@@ -170,4 +170,5 @@ lesson = {
                {"tone": "y", "label": "valeur, objet"}, {"tone": "r", "label": "coût caché"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "orm.scene.json", "query-builder-orm-orm"))

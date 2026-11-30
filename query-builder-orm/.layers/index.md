@@ -30,7 +30,7 @@ L'exemple garde la bibliothèque : une table `books` (titre, auteur), une table 
 
 ## Le query builder : des appels de fonctions, du SQL à la fin
 
-Avec Knex, la recherche d'un livre par son titre s'écrit en **enchaînant** des appels :
+Le texte SQL change un peu d'une base à l'autre, et chaque valeur doit partir en paramètre. Un query builder s'en charge. Avec Knex, la recherche d'un livre par son titre s'écrit en **enchaînant** des appels :
 
 ```javascript
 const books = await knex("books")
@@ -39,14 +39,14 @@ const books = await knex("books")
   .orderBy("title");
 ```
 
-Suivez ce que Knex en fait, pour SQLite puis pour PostgreSQL :
+Le même code sert pour SQLite comme pour PostgreSQL.
 
 ```scene
 lesson: assets/orm.scene.json
 step: builder
 ```
 
-Knex ne fait que produire le **texte SQL** et la **liste des valeurs**, puis les passe au driver. La saisie part en paramètre : pas d'injection, même avec le `${text}` du gabarit, qui ne construit ici que la valeur. Le même code donne le SQL de chaque base, son **dialecte** :
+Knex ne fait que produire le **texte SQL** et la **liste des valeurs**, puis les passe au driver. La saisie part en paramètre : pas d'injection, même avec le `${text}` du gabarit, qui ne construit ici que la valeur. Chaque base reçoit le SQL de son **dialecte** :
 
 | Base | Ce que Knex envoie |
 |---|---|
@@ -57,7 +57,7 @@ Knex ne fait que produire le **texte SQL** et la **liste des valeurs**, puis les
 
 ## L'ORM : des objets à la place des lignes
 
-Un **ORM** (*Object-Relational Mapping*) va plus loin : vous décrivez des **entités**, `Book` et `Loan`, leurs champs et leurs **relations** (« un emprunt porte sur un livre »), et l'ORM en déduit les tables, les colonnes et les jointures. Avec TypeORM :
+Un **ORM** (*Object-Relational Mapping*) va plus loin. Vous décrivez des **entités**, `Book` et `Loan`, leurs champs et leurs **relations** (« un emprunt porte sur un livre »). L'ORM en déduit les tables, les colonnes et les jointures. Avec TypeORM :
 
 ```javascript
 const books = dataSource.getRepository("Book");
@@ -65,14 +65,14 @@ await books.save({ title: "Dune", author: "Frank Herbert" });
 const dune = await books.findOneBy({ id: 1 });
 ```
 
-Voici ce qui passe entre le code, l'ORM et la base :
+Entre le code et la base, l'ORM traduit dans les deux sens : des objets vers le SQL, des lignes vers des objets.
 
 ```scene
 lesson: assets/orm.scene.json
 step: orm
 ```
 
-Le code ne manipule plus que des **objets** : l'ORM écrit l'`INSERT` et le `SELECT`, avec les valeurs en paramètres, et remplit les objets à partir des lignes. TypeORM sait aussi **générer** les migrations en comparant les entités à la base. En échange, la requête réelle n'apparaît plus nulle part dans votre code.
+Le code ne manipule plus que des **objets** : l'ORM écrit l'`INSERT` et le `SELECT`, avec les valeurs en paramètres. TypeORM sait aussi **générer** les migrations en comparant les entités à la base. En échange, la requête réelle n'apparaît plus nulle part dans votre code.
 
 ## Le N+1 : une requête par ligne, sans la voir
 
@@ -85,7 +85,7 @@ for (const loan of loans) {
 }
 ```
 
-Comptez les requêtes que reçoit la base :
+Cette boucle de trois lignes envoie bien plus de requêtes qu'elle n'en a l'air.
 
 ```scene
 lesson: assets/orm.scene.json
@@ -113,12 +113,14 @@ Chaque SQL envoyé s'affiche, avec des alias que vous n'auriez pas choisis. Le r
 
 ## Prisma, Drizzle, TypeORM : où vit le schéma
 
-Trois ORM dominent l'écosystème Node et TypeScript. Ce qui les distingue d'abord, c'est **où s'écrit le schéma** :
+Trois ORM dominent l'écosystème Node et TypeScript. Ce qui les distingue d'abord, c'est **où s'écrit le schéma**.
 
 ```scene
 lesson: assets/orm.scene.json
 step: choose
 ```
+
+Le tableau compare aussi leurs requêtes et leurs migrations :
 
 | Outil | Le schéma | Les requêtes | Les migrations |
 |---|---|---|---|

@@ -316,7 +316,7 @@
        "tone": "b"
       }
      ],
-     "say": "`req.method` vaut `GET` et `req.url` vaut `/livres?auteur=asimov` : le chemin et la requête, collés."
+     "say": "`req.method` vaut `GET` et `req.url` vaut `/livres?auteur=asimov` : le chemin et les paramètres, collés."
     },
     {
      "do": "wait",

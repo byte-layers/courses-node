@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "prog", "kind": "program", "at": G(-4, 0), "tone": "v", "title": "import.mjs",
@@ -33,7 +33,7 @@ ents = [
     {"id": "csvp", "kind": "program", "at": G(5, -8), "tone": "b", "title": "csv-parse", "label": "1 paquet",
      "detail": "**csv-parse** suit le format CSV : guillemets, BOM, fins de ligne Windows, plusieurs séparateurs."},
     # étape 3 : terminal ou pas
-    {"id": "human", "kind": "actor", "at": G(-10, -6), "label": "vous, au clavier"},
+    {"id": "human", "kind": "actor", "at": G(-10, -6), "label": "toi, au clavier"},
     {"id": "pipe", "kind": "node", "at": G(6, 6), "tone": "n", "title": "fichier, autre script", "icon": ">_",
      "detail": "Quand la sortie part dans un fichier ou un autre programme, `process.stdout.isTTY` ne vaut pas `true`."},
     {"id": "colors", "kind": "program", "at": G(6, -7), "tone": "b", "title": "picocolors",
@@ -134,8 +134,9 @@ steps.append({
 lesson = {
     "format": "bl-scenes/0.3", "id": "cli-libraries-libs", "title": "Les bibliothèques d'un outil en ligne de commande",
     "lang": "fr", "kit": "feuillete",
-    "legend": [{"tone": "v", "label": "votre outil"}, {"tone": "b", "label": "bibliothèque npm"},
+    "legend": [{"tone": "v", "label": "ton outil"}, {"tone": "b", "label": "bibliothèque npm"},
                {"tone": "y", "label": "donnée"}, {"tone": "r", "label": "problème"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "libs.scene.json", "cli-libraries-libs"))

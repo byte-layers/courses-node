@@ -29,19 +29,17 @@
  "entities": [
   {
    "id": "proc",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     -1.0,
     5.0
    ],
    "size": [
     5,
-    5,
-    0.5
+    5
    ],
-   "tone": "n",
-   "title": "processus node",
-   "detail": "Le **processus** de votre programme : SQLite y tourne, comme une bibliothèque, sans programme à part."
+   "label": "processus node",
+   "tone": "n"
   },
   {
    "id": "app",
@@ -50,10 +48,10 @@
    "at": [
     0,
     0,
-    0.5
+    0
    ],
    "tone": "v",
-   "title": "votre script"
+   "title": "ton script"
   },
   {
    "id": "dbfile",
@@ -74,7 +72,7 @@
     -0.5
    ],
    "tone": "v",
-   "title": "votre script"
+   "title": "ton script"
   },
   {
    "id": "net",
@@ -142,18 +140,17 @@
   },
   {
    "id": "proc4",
-   "kind": "layer",
+   "kind": "zone",
    "at": [
     0.0,
     0.0
    ],
    "size": [
     6,
-    6,
-    0.5
+    6
    ],
-   "tone": "n",
-   "title": "processus node"
+   "label": "processus node",
+   "tone": "n"
   },
   {
    "id": "app4",
@@ -162,7 +159,7 @@
    "at": [
     -1.4,
     1.4,
-    0.5
+    0
    ],
    "tone": "v",
    "title": "test.js"
@@ -174,7 +171,7 @@
    "at": [
     1.4,
     -1.4,
-    0.5
+    0
    ],
    "size": [
     1.7,
@@ -408,7 +405,7 @@
        "label": "rien à installer"
       }
      ],
-     "say": "Avec **SQLite**, le code de la base tourne **dans votre processus** et lit directement un fichier."
+     "say": "Avec **SQLite**, le code de la base tourne **dans ton processus** et lit directement un fichier."
     },
     {
      "do": "wait",
@@ -804,8 +801,8 @@
      "set": [
       {
        "id": "proc4",
-       "label": "terminé",
-       "dim": true
+       "dim": true,
+       "label": "processus node · terminé"
       }
      ],
      "hud": [

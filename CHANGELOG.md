@@ -2,6 +2,26 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## v2 de 31 contenus et des 7 stacks — 2026-12-01
+
+Règles de style des bits (retours de Boris du 30/11, `feedbacks/2026-11-30-node-bun-deno/` hors dépôt ; règles dans
+`docs/REGLES_CONTENUS.md` du monorepo, PR byte-layers/layers-platform#303) passées sur les 30 bits, plus le lab
+node-first-steps-lab :
+
+- texte : titre et première phrase qui se lisent seuls, une idée par phrase, le pourquoi d'abord, l'histoire dans un
+  encart 📜, pas de détail avant d'en avoir besoin, la phrase avant une scène finit par un point ou une question
+  (lecture théâtre), puis une relecture de cohérence section par section (aucune redite après correction) ;
+- scènes : aucun lien ni paquet sous un plateau ; le plateau qui porte des blocs devient un socle plat
+  (`flat_hosts` dans `tools/scenes/scene_kit.py`), sinon le trajet est redirigé ;
+- node-bun-deno réécrit avec Boris (pourquoi Node.js, V8, API, libuv, npm, encart historique) ; Bun écrit en Rust
+  depuis sa 1.4 (2026), encart « de Zig à Rust » ; js-engine-runtime : la section navigateur réécrite ;
+- contrôles mécaniques ajoutés : `tools/checks/scene_lead_in.py` et `tools/checks/hidden_packets.py` (0 sur les 48
+  contenus).
+
+Contrôles : `layers-check --strict` sans erreur sur les 48 contenus ; scènes régénérées et validées. Non fait :
+relecture notée indépendante après ces changements, lecture théâtre sur byte-layers.com, rejeu des labs (aucun
+contrôle de lab modifié). Les stacks passent en v2 sans changement de `stack.yml`, pour marquer la version.
+
 ## v1 des 48 contenus et des 7 stacks — 2026-11-30
 
 Première version, tirée du plan validé par Boris (lake/silver/2026-11-29-javascript-node/02-plan-node-v2.md),

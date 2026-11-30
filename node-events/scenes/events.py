@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
     {"id": "reader", "kind": "program", "at": G(-9, 0), "tone": "v", "title": "reader.mjs",
@@ -125,4 +125,5 @@ lesson = {
                {"tone": "y", "label": "événement"}, {"tone": "r", "label": "erreur"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "events.scene.json", "node-events-events"))

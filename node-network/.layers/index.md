@@ -30,7 +30,7 @@ Deux programmes qui se parlent par le réseau ont chacun un rôle. Le **serveur*
 
 ## Client et serveur : deux rôles, un même langage
 
-Un serveur Node.js appelle **`listen(port)`** pour ouvrir son port ; un client Node.js appelle **`connect(port, adresse)`**, ou `fetch(adresse)` pour HTTP. Regardez les deux rôles se mettre en place :
+Un serveur Node.js appelle **`listen(port)`** pour ouvrir son port ; un client Node.js appelle **`connect(port, adresse)`**, ou `fetch(adresse)` pour HTTP.
 
 ```scene
 lesson: assets/network.scene.json
@@ -62,7 +62,7 @@ const server = createServer((socket) => {
 server.listen(3040, () => console.log("Serveur TCP sur le port 3040"));
 ```
 
-La fonction donnée à `createServer` est appelée à **chaque connexion**, avec un `socket`, l'extrémité de la connexion côté serveur. Lancez `node tcp-echo.js` dans un terminal, puis, dans un second, l'outil **`nc`** (*netcat*), qui ouvre une connexion TCP et y envoie ce que vous tapez :
+La fonction donnée à `createServer` est appelée à **chaque connexion**, avec un `socket`, l'extrémité de la connexion côté serveur. Lancez `node tcp-echo.js` dans un terminal. Dans un second terminal, lancez l'outil **`nc`** (*netcat*) : il ouvre une connexion TCP et y envoie ce que vous tapez.
 
 ```scene
 lesson: assets/network.scene.json
@@ -92,7 +92,7 @@ const socket = createSocket("udp4");
 socket.send("température 21.5", 3040, "127.0.0.1", () => socket.close());
 ```
 
-Le même port 3040 sert ici en UDP : un port TCP et un port UDP de même numéro sont deux portes différentes. Regardez la différence avec TCP quand personne n'écoute :
+Le même port 3040 sert ici en UDP : un port TCP et un port UDP de même numéro sont deux portes différentes. Et si personne n'écoute, que se passe-t-il ?
 
 ```scene
 lesson: assets/network.scene.json

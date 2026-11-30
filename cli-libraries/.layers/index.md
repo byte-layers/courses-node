@@ -30,7 +30,7 @@ L'exemple est le même partout : un outil qui fusionne des exports CSV d'emprunt
 
 ## Lire les arguments : `util.parseArgs`, commander, yargs
 
-Node sait découper les options seul, avec **`util.parseArgs`** : on lui décrit les options (`--sort` attend un texte, `--help` est un drapeau), il rend leurs valeurs et la liste des arguments positionnels, et lève une erreur sur une option inconnue. Le texte de l'aide, la liste des valeurs permises et les messages d'erreur restent à écrire.
+Un outil doit reconnaître ses options et leurs valeurs, et refuser une option qu'il ne connaît pas. Node sait le faire seul, avec **`util.parseArgs`**. On lui décrit les options : `--sort` attend un texte, `--help` est un drapeau. Il rend leurs valeurs et la liste des arguments positionnels, et lève une erreur sur une option inconnue. Le texte de l'aide, la liste des valeurs permises et les messages d'erreur restent à écrire.
 
 ```scene
 lesson: assets/libs.scene.json
@@ -63,14 +63,14 @@ Un CSV semble se lire avec `split(",")`. Mais le format prévoit les **guillemet
 "Le Seigneur des anneaux, tome 1",J. R. R. Tolkien,2026-11-04,C-1042
 ```
 
-La scène compare les deux lectures de cette ligne :
+Cette ligne se lit de deux façons : coupée à chaque virgule, ou en suivant le format.
 
 ```scene
 lesson: assets/libs.scene.json
 step: csv
 ```
 
-`split(",")` en tire cinq champs au lieu de quatre. **csv-parse** (1 paquet, 1,6 Mo) suit le format : guillemets, guillemets doublés à l'intérieur d'un champ, retours à la ligne dans un champ, fins de ligne Windows, et le **BOM**, trois octets invisibles qu'Excel place au début d'un fichier UTF-8 et qui collent au premier nom de colonne. **papaparse** (1 paquet, 336 Ko) fait le même travail, et tourne aussi dans le navigateur.
+`split(",")` en tire cinq champs au lieu de quatre. **csv-parse** (1 paquet, 1,6 Mo) suit le format : guillemets, guillemets doublés à l'intérieur d'un champ, retours à la ligne dans un champ, fins de ligne Windows, et **BOM**. Le BOM, ce sont trois octets invisibles qu'Excel place au début d'un fichier UTF-8 ; lus sans précaution, ils collent au premier nom de colonne. **papaparse** (1 paquet, 336 Ko) fait le même travail, et tourne aussi dans le navigateur.
 
 ## Des couleurs et des questions, seulement pour un humain
 
@@ -81,7 +81,7 @@ lesson: assets/libs.scene.json
 step: tty
 ```
 
-Les deux n'ont de sens que si un humain lit la sortie. Quand la sortie standard part dans un fichier ou dans un autre programme, **`process.stdout.isTTY`** ne vaut pas `true`. Sous macOS et Linux, picocolors le teste et n'écrit alors pas ses codes de couleur, qui pollueraient le fichier. Deux exceptions, lues dans son code source : il colore toujours sous Windows, et quand la variable d'environnement `CI` est définie, comme dans une intégration continue ; la variable `NO_COLOR` coupe les couleurs partout. Il ne regarde que la sortie standard : un message coloré écrit sur stderr suit la même règle. Une question, elle, bloquerait un script que personne ne surveille : un outil qui pose des questions accepte aussi les réponses en options, et ne demande que si elles manquent et qu'un terminal est là.
+Les deux n'ont de sens que si un humain lit la sortie. Quand la sortie standard part dans un fichier ou dans un autre programme, **`process.stdout.isTTY`** ne vaut pas `true`. Sous macOS et Linux, picocolors le teste et n'écrit alors pas ses codes de couleur, qui pollueraient le fichier. Deux exceptions, lues dans son code source : il colore toujours sous Windows, et quand la variable d'environnement `CI` est définie, comme dans une intégration continue. À l'inverse, la variable `NO_COLOR` coupe les couleurs partout. Il ne regarde que la sortie standard : un message coloré écrit sur stderr suit la même règle. Une question, elle, bloquerait un script que personne ne surveille. Un outil qui pose des questions accepte donc aussi les réponses en options, et ne demande que si elles manquent et qu'un terminal est là.
 
 ## Quand une dépendance vaut le coup
 

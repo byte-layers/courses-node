@@ -29,7 +29,7 @@ L'exemple : un programme qui traite des emprunts de bibliothèque. Un module `re
 
 ## Un module qui appelle les autres doit tous les connaître
 
-La façon directe : `reader` importe `logger` et appelle sa fonction pour chaque emprunt. Puis on veut des statistiques, et il faut rouvrir `reader` pour y ajouter un deuxième import et un deuxième appel :
+La façon directe : `reader` importe `logger` et appelle sa fonction pour chaque emprunt. Puis on veut des statistiques, et il faut rouvrir `reader` :
 
 ```javascript
 // reader.mjs, version directe
@@ -42,18 +42,18 @@ for (const loan of loans) {
 }
 ```
 
-La scène montre ce que devient `reader` à chaque besoin ajouté :
+Chaque besoin ajouté coûte un import et un appel de plus dans ce fichier.
 
 ```scene
 lesson: assets/events.scene.json
 step: coupling
 ```
 
-`reader` sait lire des emprunts, mais il connaît aussi tous ceux qui s'en servent : c'est un **couplage** fort. Chaque nouveau besoin le modifie, et on ne peut pas le réutiliser ailleurs sans emporter `logger` et `stats`.
+`reader` sait lire des emprunts, mais il connaît aussi tous ceux qui s'en servent : c'est un **couplage** fort. On ne peut pas le réutiliser ailleurs sans emporter `logger` et `stats`.
 
 ## Le bus : émettre un nom, appeler ceux qui écoutent
 
-Node fournit le bus : la classe **`EventEmitter`**, du module `node:events`. On y **écoute** un événement par son nom avec **`on(nom, fonction)`**, et on l'**émet** avec **`emit(nom, données)`** : le bus appelle chaque fonction inscrite sous ce nom, l'**écouteur**, avec les données.
+Node fournit le bus : la classe **`EventEmitter`**, du module `node:events`. On y **écoute** un événement par son nom avec **`on(nom, fonction)`**. On l'**émet** avec **`emit(nom, données)`** : le bus appelle alors chaque fonction inscrite sous ce nom, l'**écouteur**, avec les données.
 
 ```javascript
 import { EventEmitter } from "node:events";
@@ -76,7 +76,7 @@ statistiques : +1 pour Dune
 après
 ```
 
-La scène suit l'emprunt, du lecteur aux deux écouteurs :
+L'emprunt part du lecteur, passe par le bus et arrive aux deux écouteurs.
 
 ```scene
 lesson: assets/events.scene.json
@@ -96,7 +96,7 @@ bus.on("loan", (loan) => console.log("reçu :", loan.title));
 console.log("fin");
 ```
 
-La scène montre l'emprunt qui arrive sur un bus vide :
+L'écouteur s'inscrit une ligne trop tard, après le `emit`.
 
 ```scene
 lesson: assets/events.scene.json
@@ -121,14 +121,14 @@ Emitted 'error' event at:
     at file:///…/erreur.mjs:3:5
 ```
 
-La scène compare le bus sans écouteur `error`, puis avec :
+Avec un écouteur `error`, le même événement ne fait plus tomber le programme.
 
 ```scene
 lesson: assets/events.scene.json
 step: error
 ```
 
-Pour un programme qui doit continuer (un fichier illisible ne doit pas empêcher de lire le suivant), on inscrit toujours un écouteur `error`, qui écrit le message sur la sortie d'erreur : `bus.on("error", (error) => console.error("erreur :", error.message))`.
+Pour un programme qui doit continuer (un fichier illisible ne doit pas empêcher de lire le suivant), on l'inscrit donc toujours, et il écrit le message sur la sortie d'erreur : `bus.on("error", (error) => console.error("erreur :", error.message))`.
 
 > 📖 [Les événements de Node : `EventEmitter`](https://nodejs.org/api/events.html#class-eventemitter) · [`emitter.on`](https://nodejs.org/api/events.html#emitteroneventname-listener) · [`emitter.emit`](https://nodejs.org/api/events.html#emitteremiteventname-args) · [L'événement `error`](https://nodejs.org/api/events.html#error-events)
 

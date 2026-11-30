@@ -4,7 +4,7 @@ Exemple du bit : un premier script, bonjour.js, puis salut.js qui lit un prénom
 
 Dessin, une règle par sorte (le même pour toute la stack « Node.js : premiers pas ») :
 - vous = un acteur devant ; le terminal = un bloc encre (i, >_) devant, là où l'on tape ;
-- Node.js = un plateau vert (g) qui porte ce qui tourne dedans : le moteur JavaScript V8 (v, JS) et les API de Node
+- Node.js = un socle vert (g, plateau aplati par flat_hosts : on vise V8, jamais le socle) qui porte ce qui tourne dedans : le moteur JavaScript V8 (v, JS) et les API de Node
   (b) ; comme dans les schémas habituels : la machine = moteur JS + API de Node, sans DOM ;
 - un fichier de code = un bloc fichier jaune (y) ; une valeur reçue (un argument) = un bloc fichier bleu (b) ;
 - ce qui n'existe pas dans Node (window, document) = rose (r), estompé.
@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
-from scene_kit import G, L, scene, send, wait, write, hud
+from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 H = 0.55
 
@@ -49,7 +49,7 @@ ents = [
     {"id": "api", "kind": "node", "in": "node", "at": rel(2.4, -1.2), "tone": "b", "title": "API de Node",
      "sub": "process, fs, fetch…",
      "detail": "Les **API de Node** : lire les arguments (`process`), les fichiers (`fs`), le réseau (`fetch`). Pas de page, donc pas de `document`."},
-    {"id": "file", "kind": "file", "at": G(4, 8), "tone": "y", "title": "bonjour.js",
+    {"id": "file", "kind": "file", "at": G(9, 8), "tone": "y", "title": "bonjour.js",
      "detail": "Un **script** : un fichier de texte qui contient du JavaScript."},
     {"id": "dom", "kind": "program", "at": G(13, 9), "tone": "r", "title": "window, document",
      "detail": "`window` et `document` viennent du **navigateur** : ils représentent l'onglet et la page. Node n'a ni onglet ni page."},
@@ -100,13 +100,13 @@ steps.append({
     "id": "fichier", "label": "Un fichier", "title": "node bonjour.js : le fichier est lu, exécuté, puis Node s'arrête",
     "body": ["Avec un nom de fichier, Node exécute le script de la première à la dernière ligne, puis rend la main."],
     "labels": "left", "show": BASE + ["file"],
-    "links": [L("vous", "term"), L("term", "node"), L("file", "v8", dashed=True)],
+    "links": [L("vous", "term"), L("term", "v8"), L("file", "v8", dashed=True)],
     "widgets": [{"kind": "editor", "title": "bonjour.js", "lang": "js",
                  "lines": ["console.log(\"Bonjour depuis Node.js !\");",
                            "console.log(\"Version :\", process.version);"]}, TERM],
     "script": [
         wait(600), typ("node bonjour.js"),
-        send(["term", "node"], label="node bonjour.js",
+        send(["term", "v8"], label="node bonjour.js",
              explain=["Tu tapes `node bonjour.js` : le terminal lance le programme `node` avec ce fichier."]),
         {"do": "line", "n": 1},
         send(["file", "v8"], kind="read", tone="y", label="ligne 1",
@@ -156,11 +156,11 @@ steps.append({
     "id": "argv", "label": "process.argv", "title": "process.argv : les mots tapés après le nom du script",
     "body": ["`process.argv` est un tableau de textes : le chemin de `node`, celui du script, puis tes arguments."],
     "labels": "left", "show": ["vous", "term", "node", "v8", "api"],
-    "links": [L("vous", "term"), L("term", "node")],
+    "links": [L("vous", "term"), L("term", "v8")],
     "widgets": [TERM],
     "script": [
         wait(600), typ("node salut.js Léa Martin"),
-        send(["term", "node"], label="node salut.js Léa Martin",
+        send(["term", "v8"], label="node salut.js Léa Martin",
              explain=["Tu lances `salut.js` en tapant deux mots de plus : `Léa` et `Martin`."]),
         scene(say="Node range toute la ligne dans **`process.argv`** : d'abord le chemin de `node`, puis celui du script.",
               show=["a0", "a1"], link=[L("api", "a0"), L("api", "a1")], ms=800),
@@ -178,12 +178,12 @@ steps.append({
 steps.append({
     "id": "exit", "label": "Code de sortie", "title": "process.exit(1) : le script s'arrête et dit qu'il a échoué",
     "body": ["Un programme qui se termine rend un **code de sortie** : 0 si tout va bien, un autre nombre en cas d'erreur."],
-    "labels": "left", "show": BASE, "links": [L("vous", "term"), L("term", "node")],
+    "labels": "left", "show": BASE, "links": [L("vous", "term"), L("term", "v8")],
     "hud": [{"label": "code de sortie", "value": "—"}],
     "widgets": [TERM],
     "script": [
         wait(600), typ("node salut.js"),
-        send(["term", "node"], label="node salut.js", explain=["Tu lances `salut.js` sans arguments."]),
+        send(["term", "v8"], label="node salut.js", explain=["Tu lances `salut.js` sans arguments."]),
         out("Usage : node salut.js <prénom> <nom>"),
         scene(say="Le script voit qu'il manque deux mots : il affiche l'usage, puis appelle **`process.exit(1)`**.",
               set=[{"id": "node", "dim": True}, {"id": "v8", "dim": True}, {"id": "api", "dim": True}],
@@ -194,7 +194,7 @@ steps.append({
         PROMPT, typ("node salut.js Léa Martin"),
         scene(set=[{"id": "node", "dim": False}, {"id": "v8", "dim": False}, {"id": "api", "dim": False}],
               hud=[hud("code de sortie", "—", None)], ms=400),
-        send(["term", "node"], label="node salut.js Léa Martin", explain=["Avec ses deux arguments, cette fois."]),
+        send(["term", "v8"], label="node salut.js Léa Martin", explain=["Avec ses deux arguments, cette fois."]),
         out("Bonjour Léa Martin !"),
         scene(say="Le script va jusqu'au bout : Node s'arrête avec le code `0`, le succès.",
               hud=[hud("code de sortie", "0 : succès", "g")]),
@@ -209,4 +209,5 @@ lesson = {
                {"tone": "b", "label": "API de Node, valeurs"}, {"tone": "r", "label": "absent de Node"}],
     "entities": ents, "steps": steps,
 }
+flat_hosts(lesson)
 write(lesson, *outputs(HERE, "environment.scene.json", "node-environment"))
