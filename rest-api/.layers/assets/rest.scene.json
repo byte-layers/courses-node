@@ -1,0 +1,792 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "rest-api",
+ "title": "Une API REST",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "client"
+  },
+  {
+   "tone": "y",
+   "label": "ressource"
+  },
+  {
+   "tone": "g",
+   "label": "succès"
+  },
+  {
+   "tone": "r",
+   "label": "erreur serveur"
+  }
+ ],
+ "entities": [
+  {
+   "id": "client",
+   "kind": "program",
+   "at": [
+    -4.5,
+    4.5
+   ],
+   "tone": "v",
+   "title": "client",
+   "detail": "Le **client** : `curl`, une page web, une application mobile ou un autre serveur."
+  },
+  {
+   "id": "api",
+   "kind": "node",
+   "at": [
+    -0.5,
+    0.5
+   ],
+   "tone": "n",
+   "title": "API",
+   "sub": "localhost:3050",
+   "detail": "L'**API** reçoit des requêtes HTTP et répond en JSON."
+  },
+  {
+   "id": "coll",
+   "kind": "layer",
+   "at": [
+    4.0,
+    -4.0
+   ],
+   "size": [
+    5.2,
+    5.2,
+    0.55
+   ],
+   "tone": "n",
+   "title": "/loans",
+   "detail": "La **collection** : tous les emprunts. Son adresse est `/loans`."
+  },
+  {
+   "id": "l1",
+   "kind": "file",
+   "in": "coll",
+   "at": [
+    -1.4,
+    0.2,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "y",
+   "title": "/loans/1"
+  },
+  {
+   "id": "l2",
+   "kind": "file",
+   "in": "coll",
+   "at": [
+    0.2,
+    -1.4,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "y",
+   "title": "/loans/2"
+  },
+  {
+   "id": "l3",
+   "kind": "file",
+   "in": "coll",
+   "at": [
+    0.7,
+    0.7,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "y",
+   "title": "/loans/3",
+   "detail": "Un **élément** de la collection : l'emprunt n° 3, à l'adresse `/loans/3`."
+  },
+  {
+   "id": "l4",
+   "kind": "file",
+   "in": "coll",
+   "at": [
+    1.75,
+    -0.15,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "g",
+   "title": "/loans/4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "resources",
+   "label": "ressources",
+   "title": "Une ressource, une adresse",
+   "body": [
+    "La collection a une adresse, chaque élément a la sienne : l'URL nomme la chose, pas l'action."
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "api",
+    "coll",
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "coll"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "coll",
+       "label": "emprunts"
+      }
+     ],
+     "say": "Une API REST range ses données en **ressources** : ici, des emprunts de livres."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "coll",
+       "label": null
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "coll"
+     ],
+     "label": "GET /loans",
+     "reply": "[3 emprunts]",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "[…] 3 emprunts"
+      }
+     ],
+     "say": "`/loans` désigne la **collection** entière : `GET /loans` la renvoie, sous forme de tableau JSON."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l3"
+     ],
+     "label": "GET /loans/3",
+     "reply": "{ id: 3 }",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "{ id: 3, title: \"Dune\" }"
+      },
+      {
+       "id": "l3",
+       "tone": "g"
+      }
+     ],
+     "say": "`/loans/3` désigne **un élément** : l'emprunt dont l'identifiant vaut 3."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "l3",
+       "tone": "y"
+      },
+      {
+       "id": "client",
+       "label": null
+      }
+     ],
+     "say": "Le chemin ne contient que des noms : ce qu'on fait de la ressource, c'est le **verbe** HTTP qui le dit."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "verbs",
+   "label": "verbes",
+   "title": "Cinq verbes pour lire, créer, remplacer, modifier, supprimer",
+   "body": [
+    "La même adresse, `/loans/3`, change de sens selon le verbe."
+   ],
+   "hud": [
+    {
+     "label": "requête",
+     "value": "—"
+    },
+    {
+     "label": "CRUD",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "api",
+    "coll",
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "coll"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "coll"
+     ],
+     "label": "POST /loans",
+     "reply": "201",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "l4"
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "POST /loans",
+       "tone": "v"
+      },
+      {
+       "label": "CRUD",
+       "value": "Create",
+       "tone": "g"
+      }
+     ],
+     "say": "`POST /loans` avec un corps JSON **crée** un emprunt dans la collection ; l'API choisit son identifiant."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l3"
+     ],
+     "label": "GET /loans/3",
+     "reply": "200",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requête",
+       "value": "GET /loans/3",
+       "tone": "v"
+      },
+      {
+       "label": "CRUD",
+       "value": "Read",
+       "tone": "g"
+      }
+     ],
+     "say": "`GET` **lit**, sans rien changer : on peut le rejouer autant de fois qu'on veut."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l3"
+     ],
+     "label": "PUT /loans/3",
+     "reply": "200",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "l3",
+       "label": "returned: true",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "PUT /loans/3",
+       "tone": "v"
+      },
+      {
+       "label": "CRUD",
+       "value": "Update",
+       "tone": "g"
+      }
+     ],
+     "say": "`PUT` **remplace** l'emprunt entier par le corps envoyé ; `PATCH` n'en modifie que les champs envoyés."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l2"
+     ],
+     "label": "DELETE /loans/2",
+     "reply": "204",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "l2"
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "DELETE /loans/2",
+       "tone": "v"
+      },
+      {
+       "label": "CRUD",
+       "value": "Delete",
+       "tone": "g"
+      }
+     ],
+     "say": "`DELETE /loans/2` **supprime** l'emprunt n° 2. Rejouée, la même requête laisse le même état."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "codes",
+   "label": "codes",
+   "title": "Le code de statut dit comment ça s'est passé",
+   "body": [
+    "2xx : réussi ; 4xx : la requête du client est en cause ; 5xx : le serveur a échoué."
+   ],
+   "hud": [
+    {
+     "label": "statut",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "api",
+    "coll",
+    "l1",
+    "l3"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "coll"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "coll"
+     ],
+     "label": "POST /loans",
+     "reply": "201 Created",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "l4"
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "201 Created",
+       "tone": "g"
+      }
+     ],
+     "say": "Une création réussie répond **201 Created**, avec l'emprunt créé et son adresse dans l'en-tête `Location`."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l4"
+     ],
+     "label": "DELETE /loans/4",
+     "reply": "204 No Content",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "l4"
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "204 No Content",
+       "tone": "g"
+      }
+     ],
+     "say": "Une suppression réussie répond **204 No Content** : un succès, sans corps."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api"
+     ],
+     "label": "POST { title: \"\" }",
+     "reply": "400",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "400 : title vide"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "400 Bad Request",
+       "tone": "y"
+      }
+     ],
+     "say": "Un titre vide : **400 Bad Request**. C'est la requête qui est fausse, le client doit la corriger."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "coll"
+     ],
+     "label": "GET /loans/99",
+     "reply": "404",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "404 : introuvable"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "404 Not Found",
+       "tone": "y"
+      }
+     ],
+     "say": "Un emprunt qui n'existe pas : **404 Not Found**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "api",
+       "tone": "r",
+       "label": "écriture impossible"
+      },
+      {
+       "id": "client",
+       "label": "500"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "500 Server Error",
+       "tone": "r"
+      }
+     ],
+     "say": "Le disque est plein au moment d'écrire : **500 Internal Server Error**. Le client n'y peut rien."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "label": "pièges",
+   "title": "Deux pièges : le verbe dans l'adresse, l'erreur en 200",
+   "body": [
+    "Une action cachée dans l'URL, ou une erreur répondue 200 : le client ne peut plus se fier au protocole."
+   ],
+   "hud": [
+    {
+     "label": "statut",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "api",
+    "coll",
+    "l1",
+    "l3"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "coll"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l3"
+     ],
+     "label": "POST /supprimer?id=3",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "api",
+       "label": "/supprimer ?"
+      }
+     ],
+     "say": "`POST /supprimer?id=3` : le verbe est dans l'adresse. Un client, un cache ou un outil ne peut pas deviner ce que fait cette route."
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "l3"
+     ],
+     "label": "DELETE /loans/3",
+     "reply": "204",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "l3"
+     ],
+     "set": [
+      {
+       "id": "api",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "204",
+       "tone": "g"
+      }
+     ],
+     "say": "La forme REST : `DELETE /loans/3`. N'importe quel client HTTP sait ce qu'elle fait."
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "coll"
+     ],
+     "label": "GET /loans/99",
+     "reply": "200 { error }",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "ok ? 200…"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "200 (faux succès)",
+       "tone": "r"
+      }
+     ],
+     "say": "Second piège : répondre **200** avec `{ \"error\": \"introuvable\" }`. Pour `fetch` ou `curl`, c'est un succès."
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "api",
+      "coll"
+     ],
+     "label": "GET /loans/99",
+     "reply": "404 { error }",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "404 : introuvable"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "404 Not Found",
+       "tone": "y"
+      }
+     ],
+     "say": "Le bon code, **404**, plus un corps qui explique : le client teste le statut, l'humain lit le message."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

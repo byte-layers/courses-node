@@ -1,0 +1,1141 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "blocking-io",
+ "title": "Entrées-sorties bloquantes et non bloquantes",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "b",
+   "label": "req1"
+  },
+  {
+   "tone": "g",
+   "label": "req2"
+  },
+  {
+   "tone": "v",
+   "label": "serveur (JavaScript)"
+  },
+  {
+   "tone": "i",
+   "label": "libuv"
+  }
+ ],
+ "entities": [
+  {
+   "id": "c1",
+   "kind": "actor",
+   "at": [
+    0.0,
+    9.0
+   ],
+   "label": "client de req1"
+  },
+  {
+   "id": "c2",
+   "kind": "actor",
+   "at": [
+    5.0,
+    4.0
+   ],
+   "label": "client de req2"
+  },
+  {
+   "id": "srv",
+   "kind": "node",
+   "at": [
+    -1.5,
+    2.5
+   ],
+   "tone": "v",
+   "title": "serveur",
+   "icon": "JS",
+   "detail": "Le **serveur** : un programme qui reçoit des requêtes et y répond. Ici, pour répondre, il doit lire un fichier."
+  },
+  {
+   "id": "uv",
+   "kind": "program",
+   "at": [
+    -0.5,
+    -3.5
+   ],
+   "tone": "i",
+   "title": "libuv",
+   "detail": "**libuv** : une bibliothèque écrite en C, livrée avec Node.js. Node lui confie les attentes (fichiers, réseau) ; elle prévient quand le résultat est là."
+  },
+  {
+   "id": "disk",
+   "kind": "store",
+   "at": [
+    -1.5,
+    -9.5
+   ],
+   "tone": "n",
+   "title": "fichiers",
+   "sub": "disque",
+   "detail": "Le **disque** : lire un fichier y prend des millisecondes, une éternité pour un processeur."
+  },
+  {
+   "id": "calc",
+   "kind": "program",
+   "at": [
+    -8.0,
+    2.0
+   ],
+   "tone": "v",
+   "title": "calcul",
+   "label": "2 + 3"
+  },
+  {
+   "id": "script",
+   "kind": "file",
+   "at": [
+    2.5,
+    5.5
+   ],
+   "tone": "y",
+   "title": "lire.js"
+  },
+  {
+   "id": "v8",
+   "kind": "node",
+   "at": [
+    -1.5,
+    1.5
+   ],
+   "tone": "v",
+   "title": "Node.js",
+   "icon": "JS"
+  },
+  {
+   "id": "txt",
+   "kind": "store",
+   "at": [
+    -6.0,
+    -3.0
+   ],
+   "tone": "n",
+   "title": "livres.txt"
+  }
+ ],
+ "steps": [
+  {
+   "id": "io",
+   "label": "Une E/S",
+   "title": "Une entrée-sortie : le programme attend un autre que lui",
+   "body": [
+    "Calculer se compte en milliardièmes de seconde ; lire un fichier, de quelques microsecondes à des millisecondes ; le réseau, bien plus."
+   ],
+   "hud": [
+    {
+     "label": "calcul",
+     "value": "—"
+    },
+    {
+     "label": "lire un fichier",
+     "value": "—"
+    },
+    {
+     "label": "appel réseau",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "srv",
+    "calc",
+    "disk"
+   ],
+   "links": [
+    {
+     "from": "srv",
+     "to": "calc"
+    },
+    {
+     "from": "srv",
+     "to": "disk"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "calc"
+     ],
+     "label": "2 + 3",
+     "reply": "5",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "calcul",
+       "value": "≈ 0,000 001 ms",
+       "tone": "g"
+      }
+     ],
+     "say": "Un **calcul** se fait dans le processeur : quelques milliardièmes de seconde."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "disk"
+     ],
+     "label": "lire",
+     "reply": "contenu",
+     "kind": "read",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "lire un fichier",
+       "value": "µs à ms",
+       "tone": "r"
+      }
+     ],
+     "say": "Lire un fichier, interroger une base, appeler une API : c'est une **entrée-sortie** (E/S, en anglais *I/O*). Le programme attend le disque ou le réseau."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "appel réseau",
+       "value": "10 à 100+ ms",
+       "tone": "r"
+      }
+     ],
+     "say": "Quelques microsecondes si le fichier est déjà en mémoire (le *cache*), des millisecondes sinon ; sur le réseau, souvent des dizaines ou des centaines de millisecondes."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "attend…"
+      }
+     ],
+     "say": "Pendant cette attente, le processeur pourrait faire des millions de calculs. Que fait le serveur ?"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "blocking",
+   "label": "Bloquant",
+   "title": "Un serveur bloquant : req2 attend que req1 ait fini",
+   "body": [
+    "Le serveur lance la lecture et attend sans rien faire d'autre. Durées d'exemple : 100 ms par lecture."
+   ],
+   "hud": [
+    {
+     "label": "serveur",
+     "value": "libre"
+    },
+    {
+     "label": "req1",
+     "value": "—"
+    },
+    {
+     "label": "req2",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "c1",
+    "c2",
+    "srv",
+    "disk"
+   ],
+   "links": [
+    {
+     "from": "c1",
+     "to": "srv"
+    },
+    {
+     "from": "c2",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "disk"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "c1",
+      "srv"
+     ],
+     "label": "req1",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "traite req1"
+      }
+     ],
+     "say": "**req1** arrive : pour répondre, le serveur doit lire un fichier."
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "disk"
+     ],
+     "label": "lire",
+     "kind": "read",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "attend le disque…",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "serveur",
+       "value": "bloqué",
+       "tone": "r"
+      }
+     ],
+     "say": "Il lance la lecture, puis **attend** le disque, sans rien faire d'autre : il est **bloqué**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c2",
+      "srv"
+     ],
+     "label": "req2",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c2",
+       "label": "req2 patiente…"
+      }
+     ],
+     "say": "**req2** arrive pendant l'attente. Personne ne la prend : elle patiente."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "disk",
+      "srv",
+      "c1"
+     ],
+     "label": "réponse",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "traite req2",
+       "dim": false
+      },
+      {
+       "id": "c1",
+       "label": "servi"
+      }
+     ],
+     "hud": [
+      {
+       "label": "req1",
+       "value": "100 ms",
+       "tone": "b"
+      },
+      {
+       "label": "serveur",
+       "value": "occupé",
+       "tone": null
+      }
+     ],
+     "say": "Le fichier est lu : req1 reçoit sa réponse, **100 ms** après son arrivée."
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "disk"
+     ],
+     "label": "lire",
+     "kind": "read",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "attend le disque…",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "serveur",
+       "value": "bloqué",
+       "tone": "r"
+      }
+     ],
+     "say": "Alors seulement, req2 commence, et attend le disque à son tour."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "disk",
+      "srv",
+      "c2"
+     ],
+     "label": "réponse",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": null,
+       "dim": false
+      },
+      {
+       "id": "c2",
+       "label": "servi"
+      }
+     ],
+     "hud": [
+      {
+       "label": "req2",
+       "value": "200 ms",
+       "tone": "r"
+      },
+      {
+       "label": "serveur",
+       "value": "libre",
+       "tone": null
+      }
+     ],
+     "say": "req2 est servie après **200 ms** : 100 ms à patienter, puis sa propre lecture."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "nonblocking",
+   "label": "Non bloquant",
+   "title": "Un serveur non bloquant : il passe à la requête suivante",
+   "body": [
+    "Node.js confie la lecture à libuv, avec une fonction à rappeler, et reste libre pour la suite."
+   ],
+   "hud": [
+    {
+     "label": "serveur",
+     "value": "libre"
+    },
+    {
+     "label": "req1",
+     "value": "—"
+    },
+    {
+     "label": "req2",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "c1",
+    "c2",
+    "srv",
+    "uv",
+    "disk"
+   ],
+   "links": [
+    {
+     "from": "c1",
+     "to": "srv"
+    },
+    {
+     "from": "c2",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "uv"
+    },
+    {
+     "from": "uv",
+     "to": "disk"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "c1",
+      "srv"
+     ],
+     "label": "req1",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "uv"
+     ],
+     "label": "lire + rappel",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "uv",
+       "label": "lit pour req1"
+      }
+     ],
+     "hud": [
+      {
+       "label": "serveur",
+       "value": "libre",
+       "tone": "g"
+      }
+     ],
+     "say": "req1 arrive. Le serveur confie la lecture à **libuv**, avec une **fonction de rappel** (*callback*) : « préviens-moi quand c'est lu »."
+    },
+    {
+     "do": "send",
+     "path": [
+      "uv",
+      "disk"
+     ],
+     "label": "lire",
+     "kind": "read",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c2",
+      "srv"
+     ],
+     "label": "req2",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "prend req2"
+      }
+     ],
+     "say": "req2 arrive : le serveur est **libre**, il la prend tout de suite."
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "uv"
+     ],
+     "label": "lire + rappel",
+     "tone": "g"
+    },
+    {
+     "do": "send",
+     "path": [
+      "uv",
+      "disk"
+     ],
+     "label": "lire",
+     "kind": "read",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": null
+      },
+      {
+       "id": "uv",
+       "label": "lit pour req1 et req2"
+      }
+     ],
+     "say": "Sa lecture part aussi : les deux attentes ont lieu **en même temps**, pendant que le serveur reste disponible."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "disk",
+      "uv",
+      "srv",
+      "c1"
+     ],
+     "label": "réponse",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c1",
+       "label": "servi"
+      },
+      {
+       "id": "uv",
+       "label": "lit pour req2"
+      }
+     ],
+     "hud": [
+      {
+       "label": "req1",
+       "value": "100 ms",
+       "tone": "b"
+      }
+     ],
+     "say": "Le premier fichier est lu : libuv prévient, le rappel de req1 s'exécute, réponse à **100 ms**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "disk",
+      "uv",
+      "srv",
+      "c2"
+     ],
+     "label": "réponse",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c2",
+       "label": "servi"
+      },
+      {
+       "id": "uv",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "req2",
+       "value": "≈ 100 ms",
+       "tone": "g"
+      }
+     ],
+     "say": "Le second suit de près : req2 est servie vers **100 ms** elle aussi, au lieu de 200."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "label": "Dans le code",
+   "title": "readFileSync attend, readFile n'attend pas",
+   "body": [
+    "Le même fichier lu de deux façons : l'ordre des messages change."
+   ],
+   "hud": [
+    {
+     "label": "lecture",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "script",
+    "v8",
+    "txt"
+   ],
+   "links": [
+    {
+     "from": "script",
+     "to": "v8"
+    },
+    {
+     "from": "v8",
+     "to": "txt"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "lire.js",
+     "lang": "js",
+     "lines": [
+      "import { readFileSync } from \"node:fs\";",
+      "",
+      "const texte = readFileSync(\"livres.txt\", \"utf8\");",
+      "console.log(\"Fichier lu :\", texte.length);",
+      "",
+      "console.log(\"Fin du script\");"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "terminal",
+     "prompt": "$",
+     "cwd": "~/byte-layers/node"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node lire.js"
+    },
+    {
+     "do": "line",
+     "n": 3
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "txt"
+     ],
+     "label": "lire",
+     "kind": "read",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "attend le fichier",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "lecture",
+       "value": "bloquante",
+       "tone": "r"
+      }
+     ],
+     "say": "`readFileSync` : le programme s'arrête sur cette ligne tant que le fichier n'est pas lu. **Sync** : synchrone."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "txt",
+      "v8"
+     ],
+     "label": "contenu",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": null,
+       "dim": false
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "output",
+     "text": "Fichier lu : 24"
+    },
+    {
+     "do": "line",
+     "n": 6
+    },
+    {
+     "do": "output",
+     "text": "Fin du script"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "edit",
+     "n": 1,
+     "text": "import { readFile } from \"node:fs\";"
+    },
+    {
+     "do": "edit",
+     "n": 3,
+     "text": "readFile(\"livres.txt\", \"utf8\", (erreur, texte) => {"
+    },
+    {
+     "do": "edit",
+     "n": 4,
+     "text": "  console.log(\"Fichier lu :\", texte.length);"
+    },
+    {
+     "do": "edit",
+     "n": 5,
+     "text": "});"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "lecture",
+       "value": "non bloquante",
+       "tone": "g"
+      }
+     ],
+     "say": "`readFile` reçoit en plus une **fonction de rappel** : elle sera appelée quand le fichier sera lu."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "type",
+     "text": "node lire.js"
+    },
+    {
+     "do": "line",
+     "n": 3
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "txt"
+     ],
+     "label": "lire",
+     "kind": "read",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "continue"
+      }
+     ],
+     "say": "La lecture part, et le script **continue** sans attendre : `Fin du script` s'affiche d'abord."
+    },
+    {
+     "do": "line",
+     "n": 6
+    },
+    {
+     "do": "output",
+     "text": "Fin du script"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "txt",
+      "v8"
+     ],
+     "label": "contenu",
+     "tone": "b"
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "output",
+     "text": "Fichier lu : 24"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "exécute le rappel"
+      }
+     ],
+     "say": "Puis le fichier arrive, et le rappel s'exécute : son message vient **après**, alors que sa ligne est avant."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "cpu",
+   "label": "Le calcul",
+   "title": "Ce qui bloque quand même : un long calcul",
+   "body": [
+    "Node.js exécute votre JavaScript sur un seul fil : il sait confier une attente, pas un calcul."
+   ],
+   "hud": [
+    {
+     "label": "serveur",
+     "value": "libre"
+    },
+    {
+     "label": "req1",
+     "value": "—"
+    },
+    {
+     "label": "req2",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "c1",
+    "c2",
+    "srv",
+    "uv",
+    "disk"
+   ],
+   "links": [
+    {
+     "from": "c1",
+     "to": "srv"
+    },
+    {
+     "from": "c2",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "uv"
+    },
+    {
+     "from": "uv",
+     "to": "disk"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "c1",
+      "srv"
+     ],
+     "label": "req1",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "calcule pour req1…"
+      }
+     ],
+     "hud": [
+      {
+       "label": "serveur",
+       "value": "occupé à calculer",
+       "tone": "r"
+      }
+     ],
+     "say": "req1 ne lit rien : elle demande un **long calcul**, deux secondes de processeur."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c2",
+      "srv"
+     ],
+     "label": "req2",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c2",
+       "label": "req2 patiente…"
+      }
+     ],
+     "say": "req2 arrive. Le calcul tourne dans le serveur lui-même, sur son **unique fil** (*thread*) : req2 patiente."
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "c1"
+     ],
+     "label": "résultat",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c1",
+       "label": "servi"
+      },
+      {
+       "id": "srv",
+       "label": "prend req2"
+      }
+     ],
+     "hud": [
+      {
+       "label": "req1",
+       "value": "2 s",
+       "tone": "b"
+      },
+      {
+       "label": "serveur",
+       "value": "libre",
+       "tone": null
+      }
+     ],
+     "say": "req1 a son résultat après 2 s ; libuv n'y pouvait rien : il n'y avait rien à attendre, seulement à calculer."
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "uv",
+      "disk"
+     ],
+     "label": "lire",
+     "reply": "contenu",
+     "kind": "read",
+     "tone": "g"
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "c2"
+     ],
+     "label": "réponse",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c2",
+       "label": "servi"
+      },
+      {
+       "id": "srv",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "req2",
+       "value": "2,1 s",
+       "tone": "r"
+      }
+     ],
+     "say": "req2, une simple lecture, arrive après **2,1 s**. Un calcul lourd se confie à un autre fil ou à un autre programme."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

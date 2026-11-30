@@ -1,0 +1,630 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "server-sent-events",
+ "title": "Les Server-Sent Events",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "b",
+   "label": "page"
+  },
+  {
+   "tone": "v",
+   "label": "requête"
+  },
+  {
+   "tone": "g",
+   "label": "événement"
+  },
+  {
+   "tone": "r",
+   "label": "coupure"
+  }
+ ],
+ "entities": [
+  {
+   "id": "srv",
+   "kind": "node",
+   "at": [
+    -3.0,
+    -3.0
+   ],
+   "tone": "n",
+   "title": "serveur Node.js",
+   "icon": "⚙",
+   "detail": "Le **serveur** garde la réponse ouverte et y écrit un **événement** à chaque nouveau numéro."
+  },
+  {
+   "id": "page",
+   "kind": "node",
+   "at": [
+    3.0,
+    3.0
+   ],
+   "tone": "b",
+   "title": "page",
+   "icon": "▣",
+   "detail": "La **page** ouvre le flux avec `new EventSource('/events')` et reçoit chaque événement dans `onmessage`."
+  }
+ ],
+ "steps": [
+  {
+   "id": "stream",
+   "label": "un flux",
+   "title": "Une requête, une réponse qui ne se termine pas",
+   "body": [
+    "La page ouvre une requête ; le serveur garde la réponse ouverte et y écrit un événement à chaque changement."
+   ],
+   "labels": "left",
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": "0"
+    },
+    {
+     "label": "événements reçus",
+     "value": "0"
+    }
+   ],
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 7"
+    },
+    {
+     "id": "page",
+     "label": "affiche 7"
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /events",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "1"
+      }
+     ],
+     "say": "La page ouvre **une** requête, `GET /events`, avec `new EventSource('/events')`."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "flux ouvert"
+      },
+      {
+       "id": "page",
+       "label": "écoute le flux"
+      }
+     ],
+     "say": "Le serveur répond `200` avec `Content-Type: text/event-stream`… et **ne termine pas** la réponse."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "data: 8",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "événements reçus",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "Le numéro passe à 8 : le serveur **écrit** un événement dans la réponse toujours ouverte.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 9"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "data: 9",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 9"
+      }
+     ],
+     "hud": [
+      {
+       "label": "événements reçus",
+       "value": "2",
+       "tone": "g"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 10"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "data: 10",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 10"
+      }
+     ],
+     "hud": [
+      {
+       "label": "événements reçus",
+       "value": "3",
+       "tone": "g"
+      }
+     ],
+     "say": "Une requête, trois numéros nouveaux, et pas une réponse pour rien : c'est le serveur qui **pousse**.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ]
+  },
+  {
+   "id": "format",
+   "label": "le format",
+   "title": "Le format : des lignes de texte, une ligne vide entre deux événements",
+   "body": [
+    "Un flux SSE est du texte : `data:` puis la valeur, et une ligne vide qui ferme l'événement."
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 7"
+    },
+    {
+     "id": "page",
+     "title": "curl",
+     "icon": ">_",
+     "tone": "i",
+     "label": null
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "vous@poste — bash",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node/realtime"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "curl -N http://localhost:3060/events"
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /events",
+     "tone": "v"
+    },
+    {
+     "do": "output",
+     "text": "data: 7"
+    },
+    {
+     "do": "output",
+     "text": ""
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "flux ouvert"
+      }
+     ],
+     "say": "`curl -N` affiche la réponse au fil de l'eau : une ligne `data: 7`, puis une **ligne vide** qui termine l'événement."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "data: 8",
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "data: 8"
+    },
+    {
+     "do": "output",
+     "text": ""
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8, flux ouvert"
+      }
+     ],
+     "say": "Trois secondes plus tard, deux lignes de plus. curl n'a rien redemandé : c'est la **même** réponse qui continue."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "output",
+     "text": "^C"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "flux fermé",
+       "dim": true
+      }
+     ],
+     "say": "D'autres champs existent : `id:` numérote l'événement, `event:` lui donne un nom, `retry:` règle le délai de reconnexion."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "reconnect",
+   "label": "reconnexion",
+   "title": "Le flux coupé, EventSource se reconnecte seul",
+   "body": [
+    "Quand la connexion tombe, le navigateur rouvre le flux, en disant le dernier événement reçu."
+   ],
+   "labels": "left",
+   "hud": [
+    {
+     "label": "dernier id reçu",
+     "value": "9"
+    }
+   ],
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 9"
+    },
+    {
+     "id": "page",
+     "label": "affiche 9"
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "redémarre…",
+       "tone": "r",
+       "dim": true
+      },
+      {
+       "id": "page",
+       "label": "flux coupé",
+       "tone": "r"
+      }
+     ],
+     "unlink": [
+      {
+       "from": "page",
+       "to": "srv"
+      }
+     ],
+     "say": "Le serveur redémarre : la connexion tombe."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 10",
+       "tone": "n",
+       "dim": false
+      },
+      {
+       "id": "page",
+       "label": "se reconnecte…",
+       "tone": "b"
+      }
+     ],
+     "link": [
+      {
+       "from": "page",
+       "to": "srv"
+      }
+     ],
+     "say": "`EventSource` attend quelques secondes (`retry:`), puis **rouvre** le flux, sans une ligne de code de votre part."
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "Last-Event-ID: 9",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "dernier id reçu",
+       "value": "9 (envoyé)"
+      }
+     ],
+     "say": "Si les événements portaient un `id:`, il envoie l'en-tête `Last-Event-ID` : le serveur sait d'où reprendre."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "id: 10, data: 10",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 10"
+      }
+     ],
+     "hud": [
+      {
+       "label": "dernier id reçu",
+       "value": "10",
+       "tone": "g"
+      }
+     ],
+     "say": "Le serveur renvoie ce que la page a manqué, et le flux reprend."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "one-way",
+   "label": "un seul sens",
+   "title": "Du serveur vers la page, et c'est tout",
+   "body": [
+    "Le flux ne va que dans un sens. Pour parler au serveur, la page fait une requête ordinaire, à côté."
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 10"
+    },
+    {
+     "id": "page",
+     "label": "affiche 10"
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "veut « suivant »"
+      }
+     ],
+     "say": "Le flux est **à sens unique** : la page ne peut rien écrire dans la réponse qu'elle reçoit."
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "POST /number/next",
+     "reply": "204",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 11"
+      }
+     ],
+     "say": "Pour appeler le numéro suivant, elle envoie une **requête à part**, un `fetch` ordinaire."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "data: 11",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 11"
+      }
+     ],
+     "say": "Le nouveau numéro, lui, revient par le flux, comme les autres."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

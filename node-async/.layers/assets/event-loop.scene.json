@@ -1,0 +1,812 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-async",
+ "title": "La boucle d'événements",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "V8, ton code"
+  },
+  {
+   "tone": "b",
+   "label": "API de Node"
+  },
+  {
+   "tone": "y",
+   "label": "callback qui attend"
+  },
+  {
+   "tone": "r",
+   "label": "bloqué, en retard"
+  }
+ ],
+ "entities": [
+  {
+   "id": "v8",
+   "kind": "node",
+   "at": [
+    -4.0,
+    3.0
+   ],
+   "tone": "v",
+   "title": "V8",
+   "sub": "pile d'exécution",
+   "icon": "JS",
+   "detail": "**V8** exécute ton code, une instruction à la fois, sur **un seul fil** (*thread*). Tant qu'il est occupé, rien d'autre ne s'exécute."
+  },
+  {
+   "id": "api",
+   "kind": "node",
+   "at": [
+    1.0,
+    -2.0
+   ],
+   "tone": "b",
+   "title": "API de Node",
+   "sub": "libuv",
+   "detail": "Les **API de Node** confient le travail lent au système (lire le disque, attendre le réseau, compter le temps) grâce à la bibliothèque **libuv**, et préviennent quand c'est fini."
+  },
+  {
+   "id": "disk",
+   "kind": "store",
+   "at": [
+    -0.5,
+    -9.5
+   ],
+   "tone": "n",
+   "title": "disque",
+   "detail": "Le disque, ou le réseau : des opérations des milliers de fois plus lentes qu'un calcul."
+  },
+  {
+   "id": "queue",
+   "kind": "layer",
+   "at": [
+    3.0,
+    5.0
+   ],
+   "size": [
+    4.4,
+    4.4,
+    0.45
+   ],
+   "tone": "n",
+   "title": "file des callbacks",
+   "detail": "La **file d'attente** : les fonctions prêtes à s'exécuter. La **boucle d'événements** en donne une à V8 chaque fois que la pile est vide."
+  },
+  {
+   "id": "cb",
+   "kind": "file",
+   "in": "queue",
+   "at": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "size": [
+    1.4,
+    1.4,
+    0.4
+   ],
+   "tone": "y",
+   "title": "callback",
+   "detail": "La fonction donnée à `readFile` : elle attend son tour."
+  },
+  {
+   "id": "timer",
+   "kind": "file",
+   "in": "queue",
+   "at": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "size": [
+    1.4,
+    1.4,
+    0.4
+   ],
+   "tone": "y",
+   "title": "minuteur",
+   "detail": "La fonction du `setTimeout`, prête à 100 ms."
+  }
+ ],
+ "steps": [
+  {
+   "id": "callback",
+   "label": "Callback",
+   "title": "readFile délègue la lecture, et le code continue",
+   "body": [
+    "V8 ne lit pas le disque : il demande aux API de Node, passe à la ligne suivante, et le callback revient par la file."
+   ],
+   "labels": "left",
+   "show": [
+    "v8",
+    "api",
+    "disk",
+    "queue"
+   ],
+   "links": [
+    {
+     "from": "v8",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "disk"
+    },
+    {
+     "from": "api",
+     "to": "queue"
+    },
+    {
+     "from": "queue",
+     "to": "v8"
+    }
+   ],
+   "hud": [
+    {
+     "label": "pile",
+     "value": "cb.js"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "cb.js",
+     "lang": "js",
+     "lines": [
+      "import { readFile } from \"node:fs\";",
+      "console.log(\"1. avant\");",
+      "readFile(\"data/emprunts.csv\", \"utf8\",",
+      "  (err, texte) => {",
+      "    console.log(\"3. lu :\", texte.length);",
+      "  });",
+      "console.log(\"2. après\");"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "output",
+     "text": "1. avant"
+    },
+    {
+     "do": "line",
+     "n": 3
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "api",
+      "disk"
+     ],
+     "label": "readFile",
+     "explain": [
+      "Ligne 3 : V8 appelle `readFile` et lui donne une fonction, le **callback**.",
+      "Les API de Node confient la lecture au système. V8 n'attend pas."
+     ]
+    },
+    {
+     "do": "line",
+     "n": 7
+    },
+    {
+     "do": "output",
+     "text": "2. après"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "disk",
+       "label": "lecture en cours…"
+      }
+     ],
+     "say": "V8 passe déjà à la ligne 7 : `2. après` s'écrit **avant** que le fichier soit lu."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "pile",
+       "value": "vide",
+       "tone": "n"
+      }
+     ],
+     "say": "Le script est fini : la **pile est vide**. Node ne s'arrête pas, une lecture est en cours."
+    },
+    {
+     "do": "send",
+     "path": [
+      "disk",
+      "api"
+     ],
+     "label": "contenu",
+     "explain": [
+      "Le disque a fini : le contenu revient aux API de Node."
+     ],
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "cb"
+     ],
+     "set": [
+      {
+       "id": "disk",
+       "label": null
+      }
+     ],
+     "say": "Les API rangent le callback dans la **file**, avec le texte lu."
+    },
+    {
+     "do": "send",
+     "path": [
+      "queue",
+      "v8"
+     ],
+     "label": "callback",
+     "explain": [
+      "La **boucle d'événements** voit la pile vide : elle donne le callback à V8."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "cb"
+     ],
+     "set": [
+      {
+       "id": "v8",
+       "dim": false
+      }
+     ],
+     "hud": [
+      {
+       "label": "pile",
+       "value": "callback",
+       "tone": "y"
+      }
+     ],
+     "say": "V8 exécute le callback : `3. lu : 50`."
+    },
+    {
+     "do": "line",
+     "n": 5
+    },
+    {
+     "do": "output",
+     "text": "3. lu : 50"
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "await",
+   "label": "async, await",
+   "title": "await met la fonction en pause, pas Node",
+   "body": [
+    "`await` attend une promesse : la fonction s'arrête là et reprendra au retour ; le reste du programme continue."
+   ],
+   "labels": "left",
+   "show": [
+    "v8",
+    "api",
+    "disk",
+    "queue"
+   ],
+   "links": [
+    {
+     "from": "v8",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "disk"
+    },
+    {
+     "from": "api",
+     "to": "queue"
+    },
+    {
+     "from": "queue",
+     "to": "v8"
+    }
+   ],
+   "hud": [
+    {
+     "label": "charger()",
+     "value": "—"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "await.js",
+     "lang": "js",
+     "lines": [
+      "import { readFile } from \"node:fs/promises\";",
+      "",
+      "async function charger() {",
+      "  const texte = await readFile(\"data/emprunts.csv\", \"utf8\");",
+      "  console.log(\"lu :\", texte.length);",
+      "}",
+      "",
+      "charger();",
+      "console.log(\"chargement lancé\");"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "line",
+     "n": 8
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "api",
+      "disk"
+     ],
+     "label": "readFile",
+     "explain": [
+      "`charger()` démarre ; `readFile` de `node:fs/promises` rend une **promesse** et délègue la lecture.",
+      "Les API de Node confient la lecture au système."
+     ]
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "charger()",
+       "value": "en pause",
+       "tone": "y"
+      }
+     ],
+     "say": "`await` met **la fonction** `charger` en pause, à cette ligne. Pas tout Node."
+    },
+    {
+     "do": "line",
+     "n": 9
+    },
+    {
+     "do": "output",
+     "text": "chargement lancé"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "disk",
+       "label": "lecture en cours…"
+      }
+     ],
+     "say": "La ligne d'après l'appel s'exécute : `chargement lancé` s'écrit d'abord."
+    },
+    {
+     "do": "send",
+     "path": [
+      "disk",
+      "api",
+      "queue"
+     ],
+     "label": "contenu",
+     "explain": [
+      "Le fichier est lu.",
+      "La promesse est **tenue** : la suite de `charger` va dans la file."
+     ],
+     "tone": "n"
+    },
+    {
+     "do": "send",
+     "path": [
+      "queue",
+      "v8"
+     ],
+     "label": "reprise",
+     "explain": [
+      "Pile vide : la boucle rend la main à `charger`, juste après l'`await`."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "disk",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "charger()",
+       "value": "reprend",
+       "tone": "g"
+      }
+     ],
+     "say": "La fonction **reprend** avec le texte : c'est le même mécanisme que le callback, écrit de haut en bas."
+    },
+    {
+     "do": "line",
+     "n": 5
+    },
+    {
+     "do": "output",
+     "text": "lu : 50"
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "bloque",
+   "label": "Ce qui bloque",
+   "title": "Une boucle de calcul bloque tout, même un minuteur",
+   "body": [
+    "Le minuteur est prêt à 100 ms, mais V8 est occupé deux secondes : le callback attend dans la file."
+   ],
+   "labels": "left",
+   "show": [
+    "v8",
+    "api",
+    "queue"
+   ],
+   "links": [
+    {
+     "from": "v8",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "queue"
+    },
+    {
+     "from": "queue",
+     "to": "v8"
+    }
+   ],
+   "hud": [
+    {
+     "label": "temps",
+     "value": "0 ms"
+    },
+    {
+     "label": "minuteur",
+     "value": "prévu à 100 ms"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "bloque.js",
+     "lang": "js",
+     "lines": [
+      "const debut = Date.now();",
+      "setTimeout(() => console.log(\"appelé à\",",
+      "  Date.now() - debut, \"ms\"), 100);",
+      "while (Date.now() - debut < 2000) {}",
+      "console.log(\"boucle finie à\", Date.now() - debut, \"ms\");"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "api"
+     ],
+     "label": "setTimeout 100 ms",
+     "explain": [
+      "`setTimeout` confie un minuteur de 100 ms aux API de Node."
+     ]
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "occupé : while",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "temps",
+       "value": "50 ms"
+      }
+     ],
+     "say": "Ligne 4 : une boucle `while` qui calcule pendant **2 secondes**. V8 est occupé."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "timer"
+     ],
+     "hud": [
+      {
+       "label": "temps",
+       "value": "100 ms"
+      },
+      {
+       "label": "minuteur",
+       "value": "prêt, attend",
+       "tone": "y"
+      }
+     ],
+     "say": "À 100 ms, le minuteur est prêt : son callback entre dans la file…"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "timer",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "temps",
+       "value": "1 500 ms",
+       "tone": "r"
+      }
+     ],
+     "say": "… et il **attend** : la boucle d'événements ne donne rien à V8 tant que la pile n'est pas vide."
+    },
+    {
+     "do": "line",
+     "n": 5
+    },
+    {
+     "do": "output",
+     "text": "boucle finie à 2000 ms"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": null,
+       "tone": "v"
+      }
+     ],
+     "hud": [
+      {
+       "label": "temps",
+       "value": "2 000 ms",
+       "tone": null
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "queue",
+      "v8"
+     ],
+     "label": "minuteur",
+     "explain": [
+      "La pile se vide enfin : le minuteur passe, avec presque deux secondes de retard."
+     ],
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "timer"
+     ],
+     "hud": [
+      {
+       "label": "minuteur",
+       "value": "appelé à 2002 ms",
+       "tone": "r"
+      }
+     ],
+     "say": "`readFileSync` ou un gros calcul font pareil : **tant qu'ils tournent, rien d'autre ne répond**."
+    },
+    {
+     "do": "output",
+     "text": "appelé à 2002 ms"
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "oubli",
+   "label": "await oublié",
+   "title": "Sans await, on obtient la promesse, pas la valeur",
+   "body": [
+    "Une fonction asynchrone rend une promesse tout de suite ; sans `await`, la variable contient cette promesse."
+   ],
+   "labels": "left",
+   "show": [
+    "v8",
+    "api",
+    "disk",
+    "queue"
+   ],
+   "links": [
+    {
+     "from": "v8",
+     "to": "api"
+    },
+    {
+     "from": "api",
+     "to": "disk"
+    },
+    {
+     "from": "api",
+     "to": "queue"
+    },
+    {
+     "from": "queue",
+     "to": "v8"
+    }
+   ],
+   "hud": [
+    {
+     "label": "texte",
+     "value": "?"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "oubli.js",
+     "lang": "js",
+     "lines": [
+      "import { readFile } from \"node:fs/promises\";",
+      "",
+      "const texte = readFile(\"data/emprunts.csv\", \"utf8\");",
+      "console.log(texte);"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "line",
+     "n": 3
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "api",
+      "disk"
+     ],
+     "label": "readFile",
+     "explain": [
+      "`readFile` délègue la lecture et rend **tout de suite** une promesse.",
+      "Le disque commence à lire."
+     ]
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "texte",
+       "value": "promesse",
+       "tone": "r"
+      }
+     ],
+     "say": "Sans `await`, `texte` reçoit la promesse elle-même, pas encore le contenu."
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "output",
+     "text": "Promise { <pending> }"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "await manquant"
+      }
+     ],
+     "say": "`<pending>` : « en attente ». Le correctif : `const texte = await readFile(…)`, dans un module ES ou une fonction `async`."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

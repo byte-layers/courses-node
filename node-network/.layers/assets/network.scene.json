@@ -1,0 +1,632 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-network",
+ "title": "Node.js et le réseau",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "b",
+   "label": "TCP"
+  },
+  {
+   "tone": "y",
+   "label": "UDP"
+  },
+  {
+   "tone": "g",
+   "label": "HTTP"
+  }
+ ],
+ "entities": [
+  {
+   "id": "srv",
+   "kind": "node",
+   "at": [
+    -2.0,
+    -4.0
+   ],
+   "tone": "v",
+   "title": "serveur",
+   "sub": "port 3040",
+   "icon": "JS",
+   "detail": "Un **serveur** : un programme qui ouvre un **port** et attend qu'on lui parle. Ici, un programme Node.js."
+  },
+  {
+   "id": "cli",
+   "kind": "program",
+   "at": [
+    -0.5,
+    4.5
+   ],
+   "tone": "b",
+   "title": "client",
+   "detail": "Un **client** : le programme qui prend l'initiative de parler au serveur. `nc`, `curl`, un navigateur, ou un autre programme Node.js."
+  },
+  {
+   "id": "echo",
+   "kind": "node",
+   "at": [
+    -2.0,
+    -4.0
+   ],
+   "tone": "v",
+   "title": "tcp-echo.js",
+   "sub": "port 3040",
+   "icon": "JS",
+   "detail": "Le serveur TCP de dix lignes : il renvoie en majuscules chaque ligne reçue."
+  },
+  {
+   "id": "nc",
+   "kind": "program",
+   "at": [
+    -0.5,
+    4.5
+   ],
+   "tone": "b",
+   "title": "nc",
+   "detail": "`nc` (*netcat*) ouvre une connexion TCP et y envoie ce qu'on tape, ligne par ligne."
+  },
+  {
+   "id": "recv",
+   "kind": "node",
+   "at": [
+    -1.0,
+    -5.0
+   ],
+   "tone": "v",
+   "title": "udp-recepteur.js",
+   "sub": "port 3040",
+   "icon": "JS"
+  },
+  {
+   "id": "sensor",
+   "kind": "program",
+   "at": [
+    -1.0,
+    5.0
+   ],
+   "tone": "y",
+   "title": "udp-emetteur.js",
+   "detail": "Un émetteur : il envoie un **datagramme**, un message isolé, puis s'arrête, sans attendre de réponse."
+  },
+  {
+   "id": "nowhere",
+   "kind": "node",
+   "at": [
+    -7.0,
+    -1.0
+   ],
+   "tone": "n",
+   "title": "port 3041",
+   "sub": "personne n'écoute",
+   "dim": true
+  },
+  {
+   "id": "web",
+   "kind": "node",
+   "at": [
+    -2.0,
+    -4.0
+   ],
+   "tone": "v",
+   "title": "http-bonjour.js",
+   "sub": "port 3041",
+   "icon": "JS",
+   "detail": "Un serveur HTTP écrit avec le module `node:http` : sous le capot, il écoute en TCP comme les autres."
+  },
+  {
+   "id": "nc2",
+   "kind": "program",
+   "at": [
+    -0.5,
+    4.5
+   ],
+   "tone": "b",
+   "title": "nc",
+   "detail": "On tape la requête HTTP à la main : ce n'est que du texte envoyé sur une connexion TCP."
+  }
+ ],
+ "steps": [
+  {
+   "id": "roles",
+   "label": "Client, serveur",
+   "title": "Le serveur écoute, le client se connecte",
+   "body": [
+    "Node.js sait tenir les deux rôles : écouter sur un port, ou se connecter à un autre programme."
+   ],
+   "hud": [
+    {
+     "label": "serveur",
+     "value": "—"
+    },
+    {
+     "label": "connexion",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "srv",
+     "label": null
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "listen(3040)"
+      }
+     ],
+     "hud": [
+      {
+       "label": "serveur",
+       "value": "écoute",
+       "tone": "g"
+      }
+     ],
+     "say": "Le **serveur** démarre et ouvre un **port**, un numéro de porte sur la machine : `listen(3040)`."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "cli"
+     ],
+     "link": [
+      {
+       "from": "cli",
+       "to": "srv"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexion",
+       "value": "ouverte",
+       "tone": "b"
+      }
+     ],
+     "say": "Le **client** connaît l'adresse et le port du serveur : il prend l'initiative de se connecter."
+    },
+    {
+     "do": "send",
+     "path": [
+      "cli",
+      "srv"
+     ],
+     "label": "demande",
+     "reply": "réponse",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "cli",
+       "label": "connect(3040)"
+      }
+     ],
+     "say": "Le client parle, le serveur répond. Les deux sont de simples programmes, et Node.js sait écrire l'un et l'autre."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "tcp",
+   "label": "TCP",
+   "title": "TCP : une connexion, des octets dans l'ordre",
+   "body": [
+    "`nc localhost 3040` ouvre une connexion TCP vers le serveur de dix lignes ; chaque ligne tapée revient en majuscules."
+   ],
+   "hud": [
+    {
+     "label": "connexion",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "echo",
+     "label": "node tcp-echo.js"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "terminal 2",
+     "prompt": "léa@pc",
+     "cwd": "~"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "nc localhost 3040"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "nc"
+     ],
+     "link": [
+      {
+       "from": "nc",
+       "to": "echo"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexion",
+       "value": "ouverte",
+       "tone": "b"
+      }
+     ],
+     "say": "`nc` ouvre une **connexion** TCP vers le port 3040 : elle reste ouverte tant qu'aucun des deux ne la ferme."
+    },
+    {
+     "do": "send",
+     "path": [
+      "echo",
+      "nc"
+     ],
+     "label": "Bonjour !",
+     "tone": "b"
+    },
+    {
+     "do": "output",
+     "text": "Bonjour ! Tapez une ligne."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "echo",
+       "label": "socket.write(…)"
+      }
+     ],
+     "say": "À la connexion, le serveur écrit le premier : `socket.write(…)`."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "output",
+     "text": "bonjour node"
+    },
+    {
+     "do": "send",
+     "path": [
+      "nc",
+      "echo"
+     ],
+     "label": "bonjour node",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "echo",
+      "nc"
+     ],
+     "label": "BONJOUR NODE",
+     "tone": "b"
+    },
+    {
+     "do": "output",
+     "text": "BONJOUR NODE"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "echo",
+       "label": "data : toUpperCase()"
+      }
+     ],
+     "say": "Chaque ligne arrive **dans l'ordre** et sans perte : TCP renvoie ce qui se perd en route, et le programme n'en voit rien."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "nc",
+       "to": "echo"
+      }
+     ],
+     "set": [
+      {
+       "id": "nc",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexion",
+       "value": "fermée",
+       "tone": "n"
+      }
+     ],
+     "say": "Ctrl+C dans `nc` ferme la connexion ; le serveur reçoit l'événement `end` et continue d'écouter."
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  },
+  {
+   "id": "udp",
+   "label": "UDP",
+   "title": "UDP : des messages isolés, sans connexion",
+   "body": [
+    "Un datagramme part seul ; s'il n'arrive pas, personne n'est prévenu."
+   ],
+   "hud": [
+    {
+     "label": "connexion",
+     "value": "aucune",
+     "tone": "n"
+    },
+    {
+     "label": "reçus",
+     "value": "0"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "recv",
+     "label": "socket.bind(3040)"
+    },
+    "sensor"
+   ],
+   "links": [
+    {
+     "from": "sensor",
+     "to": "recv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "sensor",
+      "recv"
+     ],
+     "label": "température 21.5",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "recv",
+       "label": "reçu : température 21.5"
+      }
+     ],
+     "hud": [
+      {
+       "label": "reçus",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "L'émetteur envoie un **datagramme**, un message complet et isolé, sans ouvrir de connexion."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "nowhere"
+     ],
+     "link": [
+      {
+       "from": "sensor",
+       "to": "nowhere"
+      }
+     ],
+     "say": "Le même envoi vers un port où **personne n'écoute** : en UDP, rien ne prévient l'émetteur."
+    },
+    {
+     "do": "send",
+     "path": [
+      "sensor",
+      "nowhere"
+     ],
+     "label": "température 21.7",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "sensor",
+       "label": "terminé, sans erreur"
+      }
+     ],
+     "say": "Le message est perdu et l'émetteur finit sans erreur. En TCP, la même erreur aurait donné `ECONNREFUSED`."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "http",
+   "label": "HTTP",
+   "title": "HTTP : du texte sur une connexion TCP",
+   "body": [
+    "Une requête HTTP se tape à la main : une ligne de demande, des en-têtes, une ligne vide."
+   ],
+   "hud": [
+    {
+     "label": "transport",
+     "value": "TCP",
+     "tone": "b"
+    },
+    {
+     "label": "statut",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "web",
+     "label": "node http-bonjour.js"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "terminal 2",
+     "prompt": "léa@pc",
+     "cwd": "~"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "nc localhost 3041"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "nc2"
+     ],
+     "link": [
+      {
+       "from": "nc2",
+       "to": "web"
+      }
+     ],
+     "say": "Toujours `nc`, toujours une connexion TCP, mais vers un serveur écrit avec `node:http`."
+    },
+    {
+     "do": "output",
+     "text": "GET /livres HTTP/1.1"
+    },
+    {
+     "do": "output",
+     "text": "Host: localhost"
+    },
+    {
+     "do": "output",
+     "text": ""
+    },
+    {
+     "do": "send",
+     "path": [
+      "nc2",
+      "web"
+     ],
+     "label": "GET /livres",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "web",
+       "label": "lit : GET /livres"
+      }
+     ],
+     "say": "La **requête** : une méthode (`GET`), un chemin (`/livres`), la version, des **en-têtes**, puis une ligne vide."
+    },
+    {
+     "do": "send",
+     "path": [
+      "web",
+      "nc2"
+     ],
+     "label": "200 OK",
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "HTTP/1.1 200 OK"
+    },
+    {
+     "do": "output",
+     "text": "Content-Type: text/plain; charset=utf-8"
+    },
+    {
+     "do": "output",
+     "text": "Content-Length: 20"
+    },
+    {
+     "do": "output",
+     "text": ""
+    },
+    {
+     "do": "output",
+     "text": "Bonjour depuis Node"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "statut",
+       "value": "200 OK",
+       "tone": "g"
+      }
+     ],
+     "say": "La **réponse** : un statut (`200 OK`), des en-têtes, une ligne vide, puis le corps. Du texte, encore."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "nc2",
+       "title": "nc, curl, navigateur"
+      }
+     ],
+     "say": "`curl` et le navigateur écrivent ce texte pour toi : **HTTP est un protocole au-dessus de TCP**, rien de plus."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Perceuse",
+    "owner": "Karim",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Échelle 3 m",
+    "owner": "Inès",
+    "available": false
+  },
+  {
+    "id": 3,
+    "name": "Ponceuse",
+    "owner": "Tom",
+    "available": true
+  }
+]

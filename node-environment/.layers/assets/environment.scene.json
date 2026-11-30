@@ -1,0 +1,899 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-environment",
+ "title": "L'environnement Node.js",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "g",
+   "label": "Node.js"
+  },
+  {
+   "tone": "v",
+   "label": "moteur JavaScript"
+  },
+  {
+   "tone": "b",
+   "label": "API de Node, valeurs"
+  },
+  {
+   "tone": "r",
+   "label": "absent de Node"
+  }
+ ],
+ "entities": [
+  {
+   "id": "vous",
+   "kind": "actor",
+   "at": [
+    0.0,
+    9.0
+   ],
+   "label": "vous"
+  },
+  {
+   "id": "term",
+   "kind": "node",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "tone": "i",
+   "title": "terminal",
+   "icon": ">_",
+   "detail": "Le **terminal** : on y tape des commandes, comme `node`, et on y lit ce qu'elles affichent."
+  },
+  {
+   "id": "node",
+   "kind": "layer",
+   "at": [
+    1.0,
+    -3.0
+   ],
+   "size": [
+    5.4,
+    5.4,
+    0.55
+   ],
+   "tone": "g",
+   "title": "Node.js",
+   "detail": "**Node.js** est un programme : il contient un moteur JavaScript et des API pour parler au système."
+  },
+  {
+   "id": "v8",
+   "kind": "node",
+   "in": "node",
+   "at": [
+    -0.6,
+    1.8,
+    0.55
+   ],
+   "tone": "v",
+   "title": "V8",
+   "icon": "JS",
+   "detail": "**V8**, le moteur JavaScript de Chrome : il exécute le langage (variables, fonctions, tableaux)."
+  },
+  {
+   "id": "api",
+   "kind": "node",
+   "in": "node",
+   "at": [
+    0.6,
+    -1.8,
+    0.55
+   ],
+   "tone": "b",
+   "title": "API de Node",
+   "sub": "process, fs, fetch…",
+   "detail": "Les **API de Node** : lire les arguments (`process`), les fichiers (`fs`), le réseau (`fetch`). Pas de page, donc pas de `document`."
+  },
+  {
+   "id": "file",
+   "kind": "file",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "tone": "y",
+   "title": "bonjour.js",
+   "detail": "Un **script** : un fichier de texte qui contient du JavaScript."
+  },
+  {
+   "id": "dom",
+   "kind": "program",
+   "at": [
+    11.0,
+    -2.0
+   ],
+   "tone": "r",
+   "title": "window, document",
+   "detail": "`window` et `document` viennent du **navigateur** : ils représentent l'onglet et la page. Node n'a ni onglet ni page."
+  },
+  {
+   "id": "a0",
+   "kind": "file",
+   "at": [
+    -11.0,
+    -4.0
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "n",
+   "title": "argv[0]",
+   "label": "…/bin/node",
+   "detail": "Le premier élément : le chemin du programme `node` lui-même."
+  },
+  {
+   "id": "a1",
+   "kind": "file",
+   "at": [
+    -8.7,
+    -6.3
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "n",
+   "title": "argv[1]",
+   "label": "…/salut.js",
+   "detail": "Le deuxième : le chemin complet du script lancé."
+  },
+  {
+   "id": "a2",
+   "kind": "file",
+   "at": [
+    -6.4,
+    -8.6
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "b",
+   "title": "argv[2]",
+   "label": "\"Léa\"",
+   "detail": "Les suivants : ce que tu as tapé après le nom du script, toujours sous forme de **texte**."
+  },
+  {
+   "id": "a3",
+   "kind": "file",
+   "at": [
+    -4.1,
+    -10.9
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "b",
+   "title": "argv[3]",
+   "label": "\"Martin\""
+  }
+ ],
+ "steps": [
+  {
+   "id": "repl",
+   "label": "Le REPL",
+   "title": "node sans fichier : le REPL lit, évalue, affiche",
+   "body": [
+    "`node` tapé seul ouvre le **REPL** : chaque ligne est exécutée tout de suite par V8."
+   ],
+   "labels": "left",
+   "show": [
+    "vous",
+    "term",
+    "node",
+    "v8",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "vous",
+     "to": "term"
+    },
+    {
+     "from": "term",
+     "to": "v8"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "console",
+     "title": "node (REPL)"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "term",
+       "label": "Welcome to Node.js v24"
+      }
+     ],
+     "say": "Tu tapes `node`, sans nom de fichier : Node démarre et affiche son invite `>`."
+    },
+    {
+     "do": "type",
+     "text": "2 + 3"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "v8"
+     ],
+     "label": "2 + 3",
+     "reply": "5",
+     "explain": [
+      "La ligne part vers **V8**, le moteur JavaScript de Node.",
+      "V8 l'évalue et renvoie le résultat : `5`."
+     ],
+     "tone": "b"
+    },
+    {
+     "do": "output",
+     "text": "5",
+     "as": "result"
+    },
+    {
+     "do": "type",
+     "text": "\"Node \" + process.version"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "v8",
+      "api"
+     ],
+     "label": "process.version",
+     "reply": "'Node v24.18.0'",
+     "explain": [
+      "Une nouvelle ligne, qui demande `process.version`.",
+      "`process` vient des **API de Node** : il décrit le programme en cours.",
+      "La réponse revient : la version de Node."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "'Node v24.18.0'",
+     "as": "result"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "term",
+       "label": ".exit pour quitter"
+      }
+     ],
+     "say": "Lire, évaluer, afficher, recommencer : *Read, Eval, Print, Loop*. `.exit` ou Ctrl+D pour quitter."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "fichier",
+   "label": "Un fichier",
+   "title": "node bonjour.js : le fichier est lu, exécuté, puis Node s'arrête",
+   "body": [
+    "Avec un nom de fichier, Node exécute le script de la première à la dernière ligne, puis rend la main."
+   ],
+   "labels": "left",
+   "show": [
+    "vous",
+    "term",
+    "node",
+    "v8",
+    "api",
+    "file"
+   ],
+   "links": [
+    {
+     "from": "vous",
+     "to": "term"
+    },
+    {
+     "from": "term",
+     "to": "node"
+    },
+    {
+     "from": "file",
+     "to": "v8",
+     "dashed": true
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "bonjour.js",
+     "lang": "js",
+     "lines": [
+      "console.log(\"Bonjour depuis Node.js !\");",
+      "console.log(\"Version :\", process.version);"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node bonjour.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "node"
+     ],
+     "label": "node bonjour.js",
+     "explain": [
+      "Tu tapes `node bonjour.js` : le terminal lance le programme `node` avec ce fichier."
+     ]
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "file",
+      "v8"
+     ],
+     "label": "ligne 1",
+     "kind": "read",
+     "explain": [
+      "Node lit le fichier, et V8 exécute la ligne 1."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "Bonjour depuis Node.js !"
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "send",
+     "path": [
+      "file",
+      "v8",
+      "api"
+     ],
+     "label": "ligne 2",
+     "kind": "read",
+     "explain": [
+      "Puis la ligne 2…",
+      "… qui lit `process.version` dans les API de Node."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "Version : v24.18.0"
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "node",
+       "dim": true
+      },
+      {
+       "id": "v8",
+       "dim": true
+      },
+      {
+       "id": "api",
+       "dim": true
+      }
+     ],
+     "say": "Plus rien à exécuter : **Node s'arrête**, et le terminal affiche de nouveau son invite."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "globales",
+   "label": "Les globales",
+   "title": "Pas de window ni de document : process à la place",
+   "body": [
+    "Node a les globales du langage (`console`, `setTimeout`, `fetch`) et les siennes, comme `process`. Pas celles de la page."
+   ],
+   "labels": "left",
+   "show": [
+    "vous",
+    "term",
+    "node",
+    "v8",
+    "api",
+    {
+     "id": "dom",
+     "dim": true
+    }
+   ],
+   "links": [
+    {
+     "from": "vous",
+     "to": "term"
+    },
+    {
+     "from": "term",
+     "to": "v8"
+    },
+    {
+     "from": "v8",
+     "to": "api"
+    }
+   ],
+   "hud": [
+    {
+     "label": "window",
+     "value": "?"
+    },
+    {
+     "label": "process",
+     "value": "?"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "console",
+     "title": "node (REPL)"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "typeof window"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "v8"
+     ],
+     "label": "typeof window",
+     "reply": "'undefined'",
+     "explain": [
+      "Tu demandes le type de `window`.",
+      "V8 ne le trouve nulle part : `'undefined'`."
+     ],
+     "tone": "n"
+    },
+    {
+     "do": "output",
+     "text": "'undefined'",
+     "as": "result"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "window",
+       "value": "absent",
+       "tone": "r"
+      }
+     ],
+     "say": "`window` n'existe pas : il n'y a pas d'onglet à représenter."
+    },
+    {
+     "do": "type",
+     "text": "typeof process"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "v8",
+      "api"
+     ],
+     "label": "typeof process",
+     "reply": "'object'",
+     "explain": [
+      "Puis le type de `process`.",
+      "Il vient des API de Node.",
+      "C'est un objet : `'object'`."
+     ],
+     "tone": "b"
+    },
+    {
+     "do": "output",
+     "text": "'object'",
+     "as": "result"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "process",
+       "value": "objet",
+       "tone": "g"
+      }
+     ],
+     "say": "`process` décrit le programme en cours : sa version, son dossier, ses arguments."
+    },
+    {
+     "do": "type",
+     "text": "document.title"
+    },
+    {
+     "do": "output",
+     "text": "Uncaught ReferenceError: document is not defined",
+     "as": "error"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "dom",
+       "dim": false
+      }
+     ],
+     "say": "Le code qui touche à la page (`document`) échoue dans Node : il se teste dans un navigateur."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "argv",
+   "label": "process.argv",
+   "title": "process.argv : les mots tapés après le nom du script",
+   "body": [
+    "`process.argv` est un tableau de textes : le chemin de `node`, celui du script, puis tes arguments."
+   ],
+   "labels": "left",
+   "show": [
+    "vous",
+    "term",
+    "node",
+    "v8",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "vous",
+     "to": "term"
+    },
+    {
+     "from": "term",
+     "to": "node"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node salut.js Léa Martin"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "node"
+     ],
+     "label": "node salut.js Léa Martin",
+     "explain": [
+      "Tu lances `salut.js` en tapant deux mots de plus : `Léa` et `Martin`."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a0",
+      "a1"
+     ],
+     "link": [
+      {
+       "from": "api",
+       "to": "a0"
+      },
+      {
+       "from": "api",
+       "to": "a1"
+      }
+     ],
+     "say": "Node range toute la ligne dans **`process.argv`** : d'abord le chemin de `node`, puis celui du script.",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a2",
+      "a3"
+     ],
+     "link": [
+      {
+       "from": "api",
+       "to": "a2"
+      },
+      {
+       "from": "api",
+       "to": "a3"
+      }
+     ],
+     "say": "Ensuite tes arguments, dans l'ordre, **toujours en texte** : `\"Léa\"`, `\"Martin\"`.",
+     "ms": 800
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a0",
+       "dim": true
+      },
+      {
+       "id": "a1",
+       "dim": true
+      },
+      {
+       "id": "a2",
+       "tone": "g"
+      },
+      {
+       "id": "a3",
+       "tone": "g"
+      }
+     ],
+     "say": "`process.argv.slice(2)` garde ce qui t'intéresse : à partir de l'indice 2."
+    },
+    {
+     "do": "output",
+     "text": "Bonjour Léa Martin !"
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "exit",
+   "label": "Code de sortie",
+   "title": "process.exit(1) : le script s'arrête et dit qu'il a échoué",
+   "body": [
+    "Un programme qui se termine rend un **code de sortie** : 0 si tout va bien, un autre nombre en cas d'erreur."
+   ],
+   "labels": "left",
+   "show": [
+    "vous",
+    "term",
+    "node",
+    "v8",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "vous",
+     "to": "term"
+    },
+    {
+     "from": "term",
+     "to": "node"
+    }
+   ],
+   "hud": [
+    {
+     "label": "code de sortie",
+     "value": "—"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node salut.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "node"
+     ],
+     "label": "node salut.js",
+     "explain": [
+      "Tu lances `salut.js` sans arguments."
+     ]
+    },
+    {
+     "do": "output",
+     "text": "Usage : node salut.js <prénom> <nom>"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "node",
+       "dim": true
+      },
+      {
+       "id": "v8",
+       "dim": true
+      },
+      {
+       "id": "api",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "code de sortie",
+       "value": "1 : échec",
+       "tone": "r"
+      }
+     ],
+     "say": "Le script voit qu'il manque deux mots : il affiche l'usage, puis appelle **`process.exit(1)`**."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "echo $?"
+    },
+    {
+     "do": "output",
+     "text": "1"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "term",
+       "label": "$? vaut 1"
+      }
+     ],
+     "say": "`echo $?` affiche le code du dernier programme : `1`. Un script qui enchaîne les commandes le lit pour s'arrêter."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "node salut.js Léa Martin"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "node",
+       "dim": false
+      },
+      {
+       "id": "v8",
+       "dim": false
+      },
+      {
+       "id": "api",
+       "dim": false
+      }
+     ],
+     "hud": [
+      {
+       "label": "code de sortie",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "node"
+     ],
+     "label": "node salut.js Léa Martin",
+     "explain": [
+      "Avec ses deux arguments, cette fois."
+     ]
+    },
+    {
+     "do": "output",
+     "text": "Bonjour Léa Martin !"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "code de sortie",
+       "value": "0 : succès",
+       "tone": "g"
+      }
+     ],
+     "say": "Le script va jusqu'au bout : Node s'arrête avec le code `0`, le succès."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "echo $?"
+    },
+    {
+     "do": "output",
+     "text": "0"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-first-steps-lab-cwd",
+ "title": "Le dossier courant",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "projet, code"
+  },
+  {
+   "tone": "n",
+   "label": "données"
+  },
+  {
+   "tone": "b",
+   "label": "module de Node"
+  },
+  {
+   "tone": "r",
+   "label": "introuvable"
+  }
+ ],
+ "entities": [
+  {
+   "id": "term",
+   "kind": "node",
+   "at": [
+    1.0,
+    8.0
+   ],
+   "tone": "i",
+   "title": "terminal",
+   "icon": ">_",
+   "detail": "Le terminal est ouvert dans un **dossier courant** : c'est de là que partent les chemins relatifs."
+  },
+  {
+   "id": "proj",
+   "kind": "layer",
+   "at": [
+    0.0,
+    -1.0
+   ],
+   "size": [
+    6.4,
+    5.2,
+    0.5
+   ],
+   "tone": "y",
+   "title": "first-steps",
+   "detail": "Le dossier du projet, `~/byte-layers/node/first-steps`."
+  },
+  {
+   "id": "script",
+   "kind": "file",
+   "in": "proj",
+   "at": [
+    -0.65,
+    1.55,
+    0.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "y",
+   "title": "convertir.js",
+   "detail": "Le convertisseur, écrit ici avec le chemin relatif `\"data/emprunts.csv\"`."
+  },
+  {
+   "id": "csv",
+   "kind": "file",
+   "in": "proj",
+   "at": [
+    0.55,
+    -1.45,
+    0.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "n",
+   "title": "data/emprunts.csv",
+   "detail": "Le fichier d'emprunts, dans le sous-dossier `data` du projet."
+  },
+  {
+   "id": "ghost",
+   "kind": "file",
+   "at": [
+    -6.0,
+    3.0
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "r",
+   "title": "~/data/emprunts.csv",
+   "label": "n'existe pas",
+   "detail": "Là où Node cherche quand le terminal est dans `~` : ce fichier n'existe pas."
+  },
+  {
+   "id": "fs",
+   "kind": "program",
+   "at": [
+    6.0,
+    -5.0
+   ],
+   "tone": "b",
+   "title": "node:fs",
+   "detail": "Le module des fichiers de Node : `readFileSync`, `writeFileSync`…"
+  }
+ ],
+ "steps": [
+  {
+   "id": "cwd",
+   "label": "Dossier courant",
+   "title": "Un chemin relatif part du dossier courant, pas du script",
+   "body": [
+    "`\"data/emprunts.csv\"` se lit depuis le dossier où se trouve le terminal. Lancé d'ailleurs, le même script ne trouve plus son fichier."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "proj",
+    "script",
+    "csv",
+    "fs"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "script"
+    },
+    {
+     "from": "script",
+     "to": "fs"
+    },
+    {
+     "from": "fs",
+     "to": "csv"
+    }
+   ],
+   "hud": [
+    {
+     "label": "dossier courant",
+     "value": "first-steps"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/…/first-steps"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "node convertir.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "csv"
+     ],
+     "reply": "texte",
+     "kind": "read",
+     "explain": [
+      "Depuis le dossier du projet, tout va bien.",
+      "`data/emprunts.csv` + dossier courant = `first-steps/data/emprunts.csv`.",
+      "Le fichier est trouvé."
+     ],
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "5 emprunts écrits dans data/emprunts.json"
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "cd ~"
+    },
+    {
+     "do": "cwd",
+     "path": "~"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "dossier courant",
+       "value": "~",
+       "tone": "y"
+      }
+     ],
+     "say": "Tu changes de dossier : le terminal est maintenant dans `~`, ton dossier personnel."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "node byte-layers/node/first-steps/convertir.js"
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "ghost",
+       "dim": true
+      }
+     ],
+     "unlink": [
+      {
+       "from": "fs",
+       "to": "csv"
+      }
+     ],
+     "link": [
+      {
+       "from": "fs",
+       "to": "ghost"
+      }
+     ],
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "ghost"
+     ],
+     "reply": "ENOENT",
+     "kind": "read",
+     "explain": [
+      "Le même script, lancé depuis `~`.",
+      "Node colle le chemin au dossier courant : `~/data/emprunts.csv`.",
+      "Ce fichier n'existe pas : erreur **`ENOENT`** (*no such file*)."
+     ],
+     "tone": "r"
+    },
+    {
+     "do": "output",
+     "text": "Error: ENOENT: no such file or directory, open 'data/emprunts.csv'"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ghost",
+       "dim": false
+      }
+     ],
+     "say": "Le script n'a pas changé ; seul le dossier courant a changé. Avec `import.meta.dirname`, le chemin partirait du script."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

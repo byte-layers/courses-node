@@ -1,0 +1,23 @@
+title: "Node.js et les bases de données"
+description: "Ranger l'accès aux données d'une application Node : de la connexion ouverte à chaque requête au module de connexion unique et au repository, SQLite intégré à Node avec node:sqlite, les requêtes paramétrées contre l'injection SQL, les migrations écrites à la main puis avec un outil, et ce que cachent un query builder (Knex) et un ORM (TypeORM)."
+level: intermediate
+tags: [nodejs, database, sql, sqlite]
+prerequisites: "Savoir écrire et lancer un script Node.js, avec import / export, npm et async / await : la stack « Node.js : premiers pas » (node-first-steps). Lire une requête SQL simple (SELECT, INSERT, une jointure) aide, sans être exigé."
+layers:
+  - title: "Accéder aux données"
+    summary: "Organiser l'accès aux données, SQLite dans Node, les requêtes paramétrées, puis tout écrire avec node:sqlite"
+    contents:
+      - { slug: data-access-layer, role: read-first }
+      - { slug: node-sqlite }
+      - { slug: sql-parameters }
+      - { slug: node-sqlite-lab }
+  - title: "Faire évoluer le schéma"
+    summary: "Le principe des migrations, puis un petit outil de migrations écrit à la main"
+    contents:
+      - { slug: db-migrations }
+      - { slug: db-migrations-lab }
+  - title: "Query builder et ORM"
+    summary: "Ce que cachent Knex et un ORM, puis le même repository refait avec Knex et avec TypeORM"
+    contents:
+      - { slug: query-builder-orm }
+      - { slug: knex-typeorm-lab }

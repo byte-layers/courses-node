@@ -1,0 +1,541 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-events-events",
+ "title": "Les événements de Node",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "émet"
+  },
+  {
+   "tone": "b",
+   "label": "écoute"
+  },
+  {
+   "tone": "y",
+   "label": "événement"
+  },
+  {
+   "tone": "r",
+   "label": "erreur"
+  }
+ ],
+ "entities": [
+  {
+   "id": "reader",
+   "kind": "program",
+   "at": [
+    -4.5,
+    4.5
+   ],
+   "tone": "v",
+   "title": "reader.mjs",
+   "detail": "Lit un fichier d'emprunts et annonce chaque emprunt lu."
+  },
+  {
+   "id": "logger",
+   "kind": "program",
+   "at": [
+    1.0,
+    -7.0
+   ],
+   "tone": "b",
+   "title": "logger.mjs",
+   "detail": "Écrit chaque emprunt dans un journal."
+  },
+  {
+   "id": "stats",
+   "kind": "program",
+   "at": [
+    7.0,
+    -1.0
+   ],
+   "tone": "b",
+   "title": "stats.mjs",
+   "detail": "Compte les emprunts par titre."
+  },
+  {
+   "id": "bus",
+   "kind": "layer",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.4,
+    3.4,
+    0.45
+   ],
+   "tone": "n",
+   "title": "bus",
+   "sub": "EventEmitter",
+   "detail": "Un **EventEmitter** : on y **émet** un événement par son nom, il appelle chaque fonction qui **écoute** ce nom."
+  }
+ ],
+ "steps": [
+  {
+   "id": "coupling",
+   "label": "couplage",
+   "title": "Un module qui appelle les autres doit tous les connaître",
+   "body": [
+    "`reader` importe `logger`, puis `stats` : chaque nouveau besoin oblige à le modifier."
+   ],
+   "labels": "left",
+   "show": [
+    "reader",
+    "logger"
+   ],
+   "links": [
+    {
+     "from": "reader",
+     "to": "logger",
+     "label": "import"
+    }
+   ],
+   "hud": [
+    {
+     "label": "imports (reader)",
+     "value": "1"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "reader",
+      "logger"
+     ],
+     "label": "log(emprunt)",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "logger",
+       "label": "appelé"
+      }
+     ],
+     "say": "`reader` appelle directement `log()` : il importe `logger.mjs`."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "show": [
+      "stats"
+     ],
+     "link": [
+      {
+       "from": "reader",
+       "to": "stats",
+       "label": "import"
+      }
+     ],
+     "hud": [
+      {
+       "label": "imports (reader)",
+       "value": "2",
+       "tone": "r"
+      }
+     ],
+     "say": "On veut aussi des statistiques : il faut rouvrir `reader` et y ajouter un import et un appel."
+    },
+    {
+     "do": "send",
+     "path": [
+      "reader",
+      "stats"
+     ],
+     "label": "count(emprunt)",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "reader",
+       "label": "connaît tout le monde"
+      }
+     ],
+     "say": "`reader` lit des fichiers, mais il connaît aussi tous ceux qui s'en servent : c'est un **couplage** fort."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "emit",
+   "label": "émettre, écouter",
+   "title": "Le bus : on émet un nom, ceux qui écoutent sont appelés",
+   "body": [
+    "`bus.on(\"loan\", f)` inscrit une fonction ; `bus.emit(\"loan\", données)` l'appelle, tout de suite."
+   ],
+   "labels": "left",
+   "show": [
+    "reader",
+    "bus",
+    "logger",
+    "stats"
+   ],
+   "links": [
+    {
+     "from": "reader",
+     "to": "bus"
+    },
+    {
+     "from": "bus",
+     "to": "logger"
+    },
+    {
+     "from": "bus",
+     "to": "stats"
+    }
+   ],
+   "hud": [
+    {
+     "label": "écoute « loan »",
+     "value": "0"
+    },
+    {
+     "label": "imports (reader)",
+     "value": "0"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "logger",
+       "label": "on(\"loan\")"
+      },
+      {
+       "id": "stats",
+       "label": "on(\"loan\")"
+      }
+     ],
+     "hud": [
+      {
+       "label": "écoute « loan »",
+       "value": "2",
+       "tone": "g"
+      },
+      {
+       "label": "imports (reader)",
+       "value": "0",
+       "tone": "g"
+      }
+     ],
+     "say": "`logger` et `stats` s'inscrivent sur le bus avec `bus.on(\"loan\", …)` ; `reader` ne les connaît pas."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "reader",
+      "bus"
+     ],
+     "label": "emit(\"loan\")",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "bus",
+       "label": "appelle 2 fonctions"
+      }
+     ],
+     "say": "`reader` émet `\"loan\"` avec l'emprunt : le bus appelle les deux écouteurs, dans l'ordre d'inscription."
+    },
+    {
+     "do": "send",
+     "path": [
+      "bus",
+      "logger"
+     ],
+     "label": "Dune",
+     "tone": "g"
+    },
+    {
+     "do": "send",
+     "path": [
+      "bus",
+      "stats"
+     ],
+     "label": "Dune",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "logger",
+       "label": "journal : Dune"
+      },
+      {
+       "id": "stats",
+       "label": "+1 pour Dune"
+      }
+     ],
+     "say": "L'appel est **synchrone** : les deux écouteurs ont fini avant la ligne qui suit `emit`."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "label": "trop tard",
+   "title": "Un écouteur inscrit après l'émission ne reçoit rien",
+   "body": [
+    "Un événement n'est pas gardé : s'il n'y a personne à l'écoute au moment de `emit`, il est perdu."
+   ],
+   "labels": "left",
+   "show": [
+    "reader",
+    "bus",
+    {
+     "id": "logger",
+     "dim": true,
+     "label": "pas encore inscrit"
+    }
+   ],
+   "links": [
+    {
+     "from": "reader",
+     "to": "bus"
+    },
+    {
+     "from": "bus",
+     "to": "logger",
+     "dashed": true
+    }
+   ],
+   "hud": [
+    {
+     "label": "écoute « loan »",
+     "value": "0"
+    },
+    {
+     "label": "reçu",
+     "value": "—"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "reader",
+      "bus"
+     ],
+     "label": "emit(\"loan\")",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "bus",
+       "label": "personne : perdu"
+      }
+     ],
+     "hud": [
+      {
+       "label": "reçu",
+       "value": "rien",
+       "tone": "r"
+      }
+     ],
+     "say": "`emit` arrive sur un bus sans écouteur : il rend `false`, et rien ne se passe."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "logger",
+       "dim": false,
+       "label": "inscrit trop tard"
+      }
+     ],
+     "hud": [
+      {
+       "label": "écoute « loan »",
+       "value": "1"
+      }
+     ],
+     "say": "La ligne suivante inscrit l'écouteur : trop tard, l'emprunt est passé. Le programme affiche seulement `fin`."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "reader",
+       "label": "démarré en dernier"
+      }
+     ],
+     "say": "D'où la règle : on branche les écouteurs **avant** de démarrer ce qui émet."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "error",
+   "label": "error",
+   "title": "L'événement error sans écouteur arrête le programme",
+   "body": [
+    "`emit(\"error\", e)` sans écouteur lève l'erreur : le programme s'arrête avec le code 1."
+   ],
+   "labels": "left",
+   "show": [
+    "reader",
+    "bus"
+   ],
+   "links": [
+    {
+     "from": "reader",
+     "to": "bus"
+    }
+   ],
+   "hud": [
+    {
+     "label": "écoute « error »",
+     "value": "0"
+    },
+    {
+     "label": "programme",
+     "value": "en marche"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "reader",
+      "bus"
+     ],
+     "label": "emit(\"error\")",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "bus",
+       "label": "Error: fichier illisible"
+      }
+     ],
+     "hud": [
+      {
+       "label": "programme",
+       "value": "arrêté, code 1",
+       "tone": "r"
+      }
+     ],
+     "say": "Le nom `\"error\"` est spécial : sans écouteur, le bus **lève** l'erreur, comme un `throw`."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "logger",
+       "label": "on(\"error\")"
+      }
+     ],
+     "link": [
+      {
+       "from": "bus",
+       "to": "logger"
+      }
+     ],
+     "set": [
+      {
+       "id": "bus",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "écoute « error »",
+       "value": "1",
+       "tone": "g"
+      },
+      {
+       "label": "programme",
+       "value": "en marche",
+       "tone": "g"
+      }
+     ],
+     "say": "Avec un écouteur, `bus.on(\"error\", …)`, l'erreur devient un message, et le programme continue."
+    },
+    {
+     "do": "send",
+     "path": [
+      "reader",
+      "bus",
+      "logger"
+     ],
+     "label": "erreur",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "logger",
+       "label": "erreur : fichier illisible"
+      }
+     ],
+     "say": "Le message part sur la sortie d'erreur, et le fichier suivant sera lu."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

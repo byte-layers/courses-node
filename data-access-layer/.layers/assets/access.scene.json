@@ -1,0 +1,1244 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-data-access",
+ "title": "Organiser l'accès aux données",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "code, requête"
+  },
+  {
+   "tone": "y",
+   "label": "module partagé"
+  },
+  {
+   "tone": "b",
+   "label": "base de données"
+  },
+  {
+   "tone": "r",
+   "label": "repository"
+  },
+  {
+   "tone": "g",
+   "label": "résultat, prêtée"
+  }
+ ],
+ "entities": [
+  {
+   "id": "db",
+   "kind": "store",
+   "at": [
+    -4.0,
+    -4.0
+   ],
+   "tone": "b",
+   "title": "base",
+   "sub": "library.db",
+   "detail": "La **base de données** : ici un fichier SQLite, ailleurs un serveur PostgreSQL ou MySQL."
+  },
+  {
+   "id": "f1",
+   "kind": "program",
+   "at": [
+    -0.5,
+    6.5
+   ],
+   "tone": "v",
+   "title": "listBooks()",
+   "detail": "Chaque fonction ouvre **sa** connexion, lance sa requête, puis la ferme."
+  },
+  {
+   "id": "f2",
+   "kind": "program",
+   "at": [
+    3.0,
+    3.0
+   ],
+   "tone": "v",
+   "title": "findBook(2)"
+  },
+  {
+   "id": "f3",
+   "kind": "program",
+   "at": [
+    6.5,
+    -0.5
+   ],
+   "tone": "v",
+   "title": "lendBook(2)"
+  },
+  {
+   "id": "dbjs",
+   "kind": "file",
+   "at": [
+    -0.5,
+    -0.5
+   ],
+   "tone": "y",
+   "title": "db.js",
+   "detail": "Le module qui ouvre la connexion. Node l'évalue **une seule fois**, au premier `import`, puis rend le même module à chaque `import` suivant."
+  },
+  {
+   "id": "books",
+   "kind": "program",
+   "at": [
+    0.5,
+    6.5
+   ],
+   "tone": "v",
+   "title": "books.js"
+  },
+  {
+   "id": "loans",
+   "kind": "program",
+   "at": [
+    6.5,
+    0.5
+   ],
+   "tone": "v",
+   "title": "loans.js"
+  },
+  {
+   "id": "pg",
+   "kind": "store",
+   "at": [
+    -5.0,
+    -5.0
+   ],
+   "tone": "b",
+   "title": "serveur PostgreSQL",
+   "detail": "Un **serveur** de base : chaque connexion est une connexion réseau authentifiée, et un processus côté serveur."
+  },
+  {
+   "id": "pool",
+   "kind": "layer",
+   "at": [
+    -0.5,
+    -0.5
+   ],
+   "size": [
+    6.4,
+    3.2,
+    0.5
+   ],
+   "tone": "n",
+   "title": "pool",
+   "sub": "jusqu'à 3 connexions, gardées ouvertes",
+   "detail": "Le **pool** ouvre ses connexions à la demande, les garde ouvertes après usage et les prête aux requêtes, une à la fois."
+  },
+  {
+   "id": "c1",
+   "kind": "file",
+   "in": "pool",
+   "at": [
+    -1.9,
+    0,
+    0.5
+   ],
+   "size": [
+    1.2,
+    1.2,
+    0.35
+   ],
+   "tone": "n"
+  },
+  {
+   "id": "c2",
+   "kind": "file",
+   "in": "pool",
+   "at": [
+    0,
+    0,
+    0.5
+   ],
+   "size": [
+    1.2,
+    1.2,
+    0.35
+   ],
+   "tone": "n"
+  },
+  {
+   "id": "c3",
+   "kind": "file",
+   "in": "pool",
+   "at": [
+    1.9,
+    0,
+    0.5
+   ],
+   "size": [
+    1.2,
+    1.2,
+    0.35
+   ],
+   "tone": "n"
+  },
+  {
+   "id": "r1",
+   "kind": "program",
+   "at": [
+    0.0,
+    8.0
+   ],
+   "tone": "v",
+   "title": "requête",
+   "detail": "Cinq requêtes arrivent en même temps, par exemple cinq visiteurs d'un site."
+  },
+  {
+   "id": "r2",
+   "kind": "program",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "tone": "v"
+  },
+  {
+   "id": "r3",
+   "kind": "program",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "tone": "v"
+  },
+  {
+   "id": "r4",
+   "kind": "program",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "tone": "v"
+  },
+  {
+   "id": "r5",
+   "kind": "program",
+   "at": [
+    8.0,
+    0.0
+   ],
+   "tone": "v"
+  },
+  {
+   "id": "route",
+   "kind": "program",
+   "at": [
+    1.0,
+    7.0
+   ],
+   "tone": "v",
+   "title": "route GET /books"
+  },
+  {
+   "id": "import",
+   "kind": "program",
+   "at": [
+    7.0,
+    1.0
+   ],
+   "tone": "v",
+   "title": "import d'un CSV"
+  },
+  {
+   "id": "repo",
+   "kind": "node",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "tone": "r",
+   "title": "bookRepository",
+   "sub": "findAll, findById, create",
+   "detail": "Le **repository** : un objet qui offre des opérations sur les livres, et le seul endroit où s'écrit leur SQL."
+  },
+  {
+   "id": "db4",
+   "kind": "store",
+   "at": [
+    -4.5,
+    -4.5
+   ],
+   "tone": "b",
+   "title": "base"
+  },
+  {
+   "id": "app5",
+   "kind": "program",
+   "at": [
+    -2.5,
+    9.5
+   ],
+   "tone": "v",
+   "title": "votre code"
+  },
+  {
+   "id": "repo5",
+   "kind": "node",
+   "at": [
+    -1.5,
+    5.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    0.9
+   ],
+   "tone": "r",
+   "title": "repository"
+  },
+  {
+   "id": "orm",
+   "kind": "node",
+   "at": [
+    -0.5,
+    1.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    0.9
+   ],
+   "tone": "n",
+   "title": "ORM",
+   "sub": "TypeORM",
+   "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à votre place."
+  },
+  {
+   "id": "qb",
+   "kind": "node",
+   "at": [
+    0.5,
+    -2.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    0.9
+   ],
+   "tone": "n",
+   "title": "query builder",
+   "detail": "Le **query builder** fabrique le texte SQL à partir d'appels de fonctions. Knex en est un ; TypeORM a le sien, dessous."
+  },
+  {
+   "id": "drv",
+   "kind": "node",
+   "at": [
+    1.5,
+    -6.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    0.9
+   ],
+   "tone": "n",
+   "title": "driver",
+   "sub": "node:sqlite, better-sqlite3, pg",
+   "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que vous écrivez vous-même."
+  },
+  {
+   "id": "db5",
+   "kind": "store",
+   "at": [
+    2.5,
+    -10.5
+   ],
+   "tone": "b",
+   "title": "base"
+  }
+ ],
+ "steps": [
+  {
+   "id": "per-call",
+   "label": "par requête",
+   "title": "Chaque fonction ouvre sa connexion",
+   "body": [
+    "Trois fonctions, trois connexions : la même ouverture répétée à chaque appel."
+   ],
+   "hud": [
+    {
+     "label": "connexions",
+     "value": "0"
+    },
+    {
+     "label": "ouvertures",
+     "value": "0"
+    }
+   ],
+   "show": [
+    "db",
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "f1",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexions",
+       "value": "1",
+       "tone": "y"
+      },
+      {
+       "label": "ouvertures",
+       "value": "1"
+      }
+     ],
+     "say": "`listBooks()` **ouvre une connexion** à la base.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "f1",
+      "db"
+     ],
+     "label": "SELECT …",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "f1",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexions",
+       "value": "0",
+       "tone": null
+      }
+     ],
+     "say": "Sa requête faite, elle **ferme** la connexion.",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "f2",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexions",
+       "value": "1",
+       "tone": "y"
+      },
+      {
+       "label": "ouvertures",
+       "value": "2"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "f2",
+      "db"
+     ],
+     "label": "SELECT … WHERE id = 2",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "f2",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexions",
+       "value": "0",
+       "tone": null
+      }
+     ],
+     "say": "`findBook(2)` refait les mêmes gestes : ouvrir, demander, fermer.",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "f3",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexions",
+       "value": "1",
+       "tone": "y"
+      },
+      {
+       "label": "ouvertures",
+       "value": "3"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "f3",
+      "db"
+     ],
+     "label": "INSERT INTO loans …",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "f3",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "connexions",
+       "value": "0",
+       "tone": null
+      }
+     ],
+     "say": "Trois appels, **trois ouvertures**. Le code se répète, et chaque ouverture a un coût.",
+     "ms": 500
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "label": "module unique",
+   "title": "Un module évalué une fois : une connexion pour tous",
+   "body": [
+    "Le premier `import` évalue `db.js` et ouvre la connexion ; les suivants reçoivent le même module."
+   ],
+   "hud": [
+    {
+     "label": "db.js évalué",
+     "value": "0"
+    },
+    {
+     "label": "connexions",
+     "value": "0"
+    }
+   ],
+   "show": [
+    "db",
+    "books",
+    "loans"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "dbjs"
+     ],
+     "link": [
+      {
+       "from": "books",
+       "to": "dbjs"
+      }
+     ],
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "books",
+      "dbjs"
+     ],
+     "label": "import { db }",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "dbjs",
+       "to": "db"
+      }
+     ],
+     "hud": [
+      {
+       "label": "db.js évalué",
+       "value": "1",
+       "tone": "y"
+      },
+      {
+       "label": "connexions",
+       "value": "1",
+       "tone": "y"
+      }
+     ],
+     "say": "`books.js` importe `db.js` : Node **évalue** le module, qui ouvre la connexion."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "loans",
+       "to": "dbjs"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "loans",
+      "dbjs"
+     ],
+     "label": "import { db }",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "db.js évalué",
+       "value": "1",
+       "tone": "g"
+      },
+      {
+       "label": "connexions",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "`loans.js` l'importe aussi : le module est **déjà évalué**, Node rend le même objet `db`."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "books",
+      "dbjs",
+      "db"
+     ],
+     "label": "SELECT …",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "loans",
+      "dbjs",
+      "db"
+     ],
+     "label": "INSERT …",
+     "reply": "ok",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "dbjs",
+       "label": "un seul objet db"
+      }
+     ],
+     "say": "Les deux modules passent par **la même connexion** : un singleton, sans classe ni mot-clé."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "pool",
+   "label": "pool",
+   "title": "Un pool garde les connexions ouvertes, et les réutilise",
+   "body": [
+    "Avec un serveur de base, l'application ouvre ses connexions à la demande, puis les garde ouvertes et les prête."
+   ],
+   "hud": [
+    {
+     "label": "occupées",
+     "value": "0 / 3"
+    },
+    {
+     "label": "en attente",
+     "value": "0"
+    }
+   ],
+   "show": [
+    "pg",
+    "pool",
+    "c1",
+    "c2",
+    "c3",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5"
+   ],
+   "links": [
+    {
+     "from": "pool",
+     "to": "pg"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pool",
+       "label": "0 ouverte"
+      },
+      {
+       "id": "c1",
+       "dim": true
+      },
+      {
+       "id": "c2",
+       "dim": true
+      },
+      {
+       "id": "c3",
+       "dim": true
+      }
+     ],
+     "say": "Le **pool** démarre vide : il n'ouvre une connexion qu'à la première demande, jusqu'à trois.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "r1",
+       "to": "c1"
+      },
+      {
+       "from": "r2",
+       "to": "c2"
+      },
+      {
+       "from": "r3",
+       "to": "c3"
+      }
+     ],
+     "set": [
+      {
+       "id": "c1",
+       "tone": "g",
+       "dim": false
+      },
+      {
+       "id": "c2",
+       "tone": "g",
+       "dim": false
+      },
+      {
+       "id": "c3",
+       "tone": "g",
+       "dim": false
+      },
+      {
+       "id": "pool",
+       "label": "3 ouvertes, prêtées"
+      }
+     ],
+     "hud": [
+      {
+       "label": "occupées",
+       "value": "3 / 3",
+       "tone": "y"
+      }
+     ],
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "r1",
+      "c1",
+      "pg"
+     ],
+     "label": "SELECT",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r4",
+       "dim": true,
+       "label": "attend"
+      },
+      {
+       "id": "r5",
+       "dim": true,
+       "label": "attend"
+      }
+     ],
+     "hud": [
+      {
+       "label": "en attente",
+       "value": "2",
+       "tone": "r"
+      }
+     ],
+     "say": "Trois requêtes arrivent ensemble : le pool ouvre trois connexions et en **prête** une à chacune ; les suivantes attendent."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "c1",
+      "r1"
+     ],
+     "label": "lignes",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "r1",
+       "to": "c1"
+      }
+     ],
+     "link": [
+      {
+       "from": "r4",
+       "to": "c1"
+      }
+     ],
+     "hide": [
+      "r1"
+     ],
+     "set": [
+      {
+       "id": "r4",
+       "dim": false,
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "en attente",
+       "value": "1",
+       "tone": "r"
+      }
+     ],
+     "say": "Une requête a fini : elle **rend** sa connexion, que le pool **garde ouverte** et prête à la suivante, sans la rouvrir."
+    },
+    {
+     "do": "send",
+     "path": [
+      "r4",
+      "c1",
+      "pg"
+     ],
+     "label": "SELECT",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pool",
+       "label": "jamais plus de 3"
+      }
+     ],
+     "say": "Le nombre de connexions reste **borné** : le serveur n'en voit jamais plus de trois venues de cette application."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "repository",
+   "label": "repository",
+   "title": "Le repository : le SQL des livres à un seul endroit",
+   "body": [
+    "La route et l'import n'écrivent plus de SQL : ils appellent des opérations nommées."
+   ],
+   "hud": [
+    {
+     "label": "fichiers à SQL",
+     "value": "2"
+    }
+   ],
+   "show": [
+    "route",
+    "import",
+    "db4"
+   ],
+   "links": [
+    {
+     "from": "route",
+     "to": "db4"
+    },
+    {
+     "from": "import",
+     "to": "db4"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "route",
+      "db4"
+     ],
+     "label": "SELECT … FROM books",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "import",
+      "db4"
+     ],
+     "label": "INSERT INTO books …",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "route",
+       "label": "son SQL"
+      },
+      {
+       "id": "import",
+       "label": "son SQL"
+      }
+     ],
+     "say": "Sans repository, chaque partie du code écrit **son propre SQL** : la même table, deux façons de la lire."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "repo"
+     ],
+     "unlink": [
+      {
+       "from": "route",
+       "to": "db4"
+      },
+      {
+       "from": "import",
+       "to": "db4"
+      }
+     ],
+     "link": [
+      {
+       "from": "route",
+       "to": "repo"
+      },
+      {
+       "from": "import",
+       "to": "repo"
+      },
+      {
+       "from": "repo",
+       "to": "db4"
+      }
+     ],
+     "hud": [
+      {
+       "label": "fichiers à SQL",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "route",
+      "repo"
+     ],
+     "label": "findAll()",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "repo",
+      "db4"
+     ],
+     "label": "SELECT …",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "route",
+       "label": "findAll()"
+      },
+      {
+       "id": "import",
+       "label": "create()"
+      }
+     ],
+     "say": "Le **repository** offre `findAll()`, `create()`… : le SQL des livres n'est plus écrit que là."
+    },
+    {
+     "do": "send",
+     "path": [
+      "import",
+      "repo",
+      "db4"
+     ],
+     "label": "create(livre)",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "repo",
+       "label": "seul à écrire du SQL"
+      }
+     ],
+     "say": "Changer de base ou de requête ne touche plus qu'**un fichier**, et le reste du code se lit en mots du métier."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "label": "étages",
+   "title": "Query builder et ORM : chacun cache un étage de plus",
+   "body": [
+    "Le même appel descend les étages ; chacun traduit pour celui du dessous."
+   ],
+   "labels": "left",
+   "show": [
+    "app5",
+    "repo5",
+    "db5",
+    {
+     "id": "drv",
+     "dim": true
+    },
+    {
+     "id": "qb",
+     "dim": true
+    },
+    {
+     "id": "orm",
+     "dim": true
+    }
+   ],
+   "links": [
+    {
+     "from": "app5",
+     "to": "repo5"
+    },
+    {
+     "from": "repo5",
+     "to": "orm"
+    },
+    {
+     "from": "orm",
+     "to": "qb"
+    },
+    {
+     "from": "qb",
+     "to": "drv"
+    },
+    {
+     "from": "drv",
+     "to": "db5"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "app5",
+      "repo5"
+     ],
+     "label": "findById(2)",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "app5",
+       "label": "aucun SQL"
+      }
+     ],
+     "say": "Votre code appelle le repository : **aucun SQL** à cet étage.",
+     "ms": 300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "orm",
+       "dim": false
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "repo5",
+      "orm"
+     ],
+     "label": "findOneBy({ id: 2 })",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "orm",
+       "label": "Book = table books"
+      }
+     ],
+     "say": "Avec un **ORM**, le repository demande un objet `Book` ; l'ORM sait quelle table et quelles colonnes."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "qb",
+       "dim": false
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "orm",
+      "qb"
+     ],
+     "label": "where id = :id",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "qb",
+       "label": "SQL + [2]"
+      }
+     ],
+     "say": "Le **query builder** assemble le texte SQL et met la valeur à part, en paramètre."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "drv",
+       "dim": false
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "qb",
+      "drv",
+      "db5"
+     ],
+     "label": "SELECT … WHERE id = ?",
+     "reply": "une ligne",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "drv",
+       "label": "envoie le SQL"
+      }
+     ],
+     "say": "Le **driver** envoie ce SQL à la base. Plus on monte, moins on écrit, et **moins on voit** la requête."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

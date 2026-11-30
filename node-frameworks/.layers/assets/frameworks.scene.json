@@ -1,0 +1,710 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-frameworks",
+ "title": "Les frameworks web de Node",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "r",
+   "label": "à écrire"
+  },
+  {
+   "tone": "g",
+   "label": "pris en charge"
+  },
+  {
+   "tone": "y",
+   "label": "middleware"
+  }
+ ],
+ "entities": [
+  {
+   "id": "client",
+   "kind": "program",
+   "at": [
+    1.0,
+    7.0
+   ],
+   "tone": "b",
+   "title": "curl / navigateur"
+  },
+  {
+   "id": "http",
+   "kind": "node",
+   "at": [
+    0.0,
+    -2.0
+   ],
+   "tone": "n",
+   "title": "node:http",
+   "sub": "livré avec Node",
+   "detail": "L'API de Node : `createServer`, `req`, `res`. Tous les frameworks de ce bit sont écrits au-dessus."
+  },
+  {
+   "id": "fw",
+   "kind": "node",
+   "at": [
+    0.5,
+    2.5
+   ],
+   "tone": "v",
+   "title": "framework"
+  },
+  {
+   "id": "nest",
+   "kind": "node",
+   "at": [
+    0.5,
+    4.5
+   ],
+   "tone": "v",
+   "title": "Nest",
+   "sub": "2017"
+  },
+  {
+   "id": "m1",
+   "kind": "program",
+   "at": [
+    -4.5,
+    2.5
+   ],
+   "tone": "y",
+   "title": "journal"
+  },
+  {
+   "id": "m2",
+   "kind": "program",
+   "at": [
+    -3.5,
+    -1.5
+   ],
+   "tone": "y",
+   "title": "lire le corps"
+  },
+  {
+   "id": "m3",
+   "kind": "program",
+   "at": [
+    -2.5,
+    -5.5
+   ],
+   "tone": "y",
+   "title": "route POST /livres"
+  },
+  {
+   "id": "t-routes",
+   "kind": "program",
+   "at": [
+    -6.0,
+    2.0
+   ],
+   "tone": "r",
+   "title": "routes"
+  },
+  {
+   "id": "t-body",
+   "kind": "program",
+   "at": [
+    -5.0,
+    -1.0
+   ],
+   "tone": "r",
+   "title": "lire le corps"
+  },
+  {
+   "id": "t-static",
+   "kind": "program",
+   "at": [
+    -4.0,
+    -4.0
+   ],
+   "tone": "r",
+   "title": "fichiers statiques"
+  },
+  {
+   "id": "t-views",
+   "kind": "program",
+   "at": [
+    -3.0,
+    -7.0
+   ],
+   "tone": "r",
+   "title": "pages HTML"
+  },
+  {
+   "id": "t-valid",
+   "kind": "program",
+   "at": [
+    -2.0,
+    -10.0
+   ],
+   "tone": "r",
+   "title": "validation"
+  }
+ ],
+ "steps": [
+  {
+   "id": "native",
+   "label": "À la main",
+   "title": "Avec node:http seul, tout est à écrire",
+   "body": [
+    "Chaque tâche rose, c'est du code à écrire, et à réécrire dans le projet suivant."
+   ],
+   "hud": [
+    {
+     "label": "à écrire",
+     "value": "0"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "http",
+    "t-routes",
+    "t-body",
+    "t-static",
+    "t-views",
+    "t-valid"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "http"
+    },
+    {
+     "from": "http",
+     "to": "t-routes"
+    },
+    {
+     "from": "http",
+     "to": "t-body"
+    },
+    {
+     "from": "http",
+     "to": "t-static"
+    },
+    {
+     "from": "http",
+     "to": "t-views"
+    },
+    {
+     "from": "http",
+     "to": "t-valid"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "http"
+     ],
+     "label": "POST /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-routes",
+       "label": "if… else if…"
+      }
+     ],
+     "hud": [
+      {
+       "label": "à écrire",
+       "value": "1",
+       "tone": "r"
+      }
+     ],
+     "say": "`node:http` donne la requête et la réponse. Choisir la branche selon la méthode et le chemin : à écrire."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-body",
+       "label": "data, end"
+      }
+     ],
+     "hud": [
+      {
+       "label": "à écrire",
+       "value": "2",
+       "tone": "r"
+      }
+     ],
+     "say": "Lire le corps par morceaux, puis le `JSON.parse` : à écrire."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-static",
+       "label": "readFile"
+      },
+      {
+       "id": "t-views",
+       "label": "gabarits"
+      },
+      {
+       "id": "t-valid",
+       "label": "if"
+      }
+     ],
+     "hud": [
+      {
+       "label": "à écrire",
+       "value": "5",
+       "tone": "r"
+      }
+     ],
+     "say": "Servir le CSS et les images, avec le bon `Content-Type` : à écrire. Des pages HTML, une validation : à écrire aussi."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "middleware",
+   "label": "Connect, Express",
+   "title": "Connect puis Express : une chaîne de middlewares",
+   "body": [
+    "Un middleware reçoit `req`, `res` et `next` : il fait sa part, puis passe la main au suivant."
+   ],
+   "hud": [
+    {
+     "label": "middleware",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    {
+     "id": "fw",
+     "title": "Express",
+     "sub": "2009"
+    },
+    "http",
+    "m1",
+    "m2",
+    "m3"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "fw"
+    },
+    {
+     "from": "fw",
+     "to": "http"
+    },
+    {
+     "from": "fw",
+     "to": "m1"
+    },
+    {
+     "from": "m1",
+     "to": "m2"
+    },
+    {
+     "from": "m2",
+     "to": "m3"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "fw",
+      "m1"
+     ],
+     "label": "POST /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m1",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "middleware",
+       "value": "1 : journal",
+       "tone": "y"
+      }
+     ],
+     "say": "La requête entre dans le premier middleware : il écrit une ligne de journal, puis appelle `next()`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m1",
+      "m2"
+     ],
+     "label": "next()",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m2",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "middleware",
+       "value": "2 : corps",
+       "tone": "y"
+      }
+     ],
+     "say": "Le deuxième lit le corps et le range dans `req.body`. Tu ne l'écris plus : il est fourni."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m2",
+      "m3"
+     ],
+     "label": "next()",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m3",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "middleware",
+       "value": "3 : route",
+       "tone": "g"
+      }
+     ],
+     "say": "La route répond avec `res.json(…)`, qui pose le `Content-Type` et termine la réponse."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m3",
+      "m2",
+      "m1",
+      "fw",
+      "client"
+     ],
+     "label": "201",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  },
+  {
+   "id": "families",
+   "label": "Familles",
+   "title": "Micro-frameworks ou frameworks complets",
+   "body": [
+    "Un micro-framework prend en charge les routes et les middlewares ; un framework complet, presque tout le projet."
+   ],
+   "hud": [
+    {
+     "label": "pris en charge",
+     "value": "0 / 5"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    {
+     "id": "fw",
+     "title": "Express, Koa, Fastify",
+     "sub": "micro"
+    },
+    "http",
+    "t-routes",
+    "t-body",
+    "t-static",
+    "t-views",
+    "t-valid"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "fw"
+    },
+    {
+     "from": "fw",
+     "to": "http"
+    },
+    {
+     "from": "fw",
+     "to": "t-routes"
+    },
+    {
+     "from": "fw",
+     "to": "t-body"
+    },
+    {
+     "from": "fw",
+     "to": "t-static"
+    },
+    {
+     "from": "fw",
+     "to": "t-views"
+    },
+    {
+     "from": "fw",
+     "to": "t-valid"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-routes",
+       "tone": "g",
+       "label": "app.get(…)"
+      },
+      {
+       "id": "t-body",
+       "tone": "g",
+       "label": "req.body"
+      }
+     ],
+     "hud": [
+      {
+       "label": "pris en charge",
+       "value": "2 / 5",
+       "tone": "g"
+      }
+     ],
+     "say": "Express, Koa, Fastify : des **micro-frameworks**. Les routes et la lecture du corps sont prises en charge."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-static",
+       "tone": "g",
+       "label": "un middleware"
+      },
+      {
+       "id": "t-views",
+       "tone": "y",
+       "label": "un moteur à brancher"
+      }
+     ],
+     "hud": [
+      {
+       "label": "pris en charge",
+       "value": "3 / 5",
+       "tone": "g"
+      }
+     ],
+     "say": "Les fichiers statiques et les vues s'ajoutent par un middleware ou un module. La validation reste souvent à choisir."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fw",
+       "title": "LoopBack, AdonisJS",
+       "sub": "complets"
+      },
+      {
+       "id": "t-views",
+       "tone": "g",
+       "label": "inclus"
+      },
+      {
+       "id": "t-valid",
+       "tone": "g",
+       "label": "inclus"
+      }
+     ],
+     "hud": [
+      {
+       "label": "pris en charge",
+       "value": "5 / 5",
+       "tone": "g"
+      }
+     ],
+     "say": "LoopBack, AdonisJS : des frameworks **complets**. Base de données, validation, authentification sont dans la boîte, avec leurs conventions."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "nest",
+   "label": "Nest",
+   "title": "Nest : une structure posée sur Express ou Fastify",
+   "body": [
+    "Nest ne remplace pas Express : il s'en sert, et ajoute modules, contrôleurs et injection de dépendances."
+   ],
+   "hud": [
+    {
+     "label": "sous Nest",
+     "value": "Express"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "nest",
+    {
+     "id": "fw",
+     "title": "Express",
+     "sub": "par défaut"
+    },
+    "http"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "nest"
+    },
+    {
+     "from": "nest",
+     "to": "fw"
+    },
+    {
+     "from": "fw",
+     "to": "http"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "nest",
+      "fw",
+      "http"
+     ],
+     "label": "GET /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "nest",
+       "label": "contrôleur"
+      }
+     ],
+     "say": "La requête traverse Nest, puis Express, puis `node:http`. Nest range ton code en **modules** et **contrôleurs**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "http",
+      "fw",
+      "nest",
+      "client"
+     ],
+     "label": "200",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fw",
+       "title": "Fastify",
+       "sub": "au choix"
+      }
+     ],
+     "hud": [
+      {
+       "label": "sous Nest",
+       "value": "Fastify",
+       "tone": "v"
+      }
+     ],
+     "say": "On peut changer la couche du dessous pour Fastify, sans réécrire les contrôleurs."
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "nest",
+      "fw",
+      "http"
+     ],
+     "label": "GET /livres",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "http",
+      "fw",
+      "nest",
+      "client"
+     ],
+     "label": "200",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  }
+ ]
+}

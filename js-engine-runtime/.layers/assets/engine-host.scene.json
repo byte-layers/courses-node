@@ -1,0 +1,990 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "js-engine-runtime",
+ "title": "Le moteur JavaScript et son hôte",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "moteur JavaScript"
+  },
+  {
+   "tone": "b",
+   "label": "la page, ses API"
+  },
+  {
+   "tone": "i",
+   "label": "API du système"
+  },
+  {
+   "tone": "y",
+   "label": "fichier de code"
+  }
+ ],
+ "entities": [
+  {
+   "id": "code",
+   "kind": "file",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "tone": "y",
+   "title": "bonjour.js",
+   "label": "2 + 3",
+   "detail": "Un fichier de code JavaScript : du **texte**, que personne n'exécute tant qu'un moteur ne le lit pas."
+  },
+  {
+   "id": "moteur",
+   "kind": "node",
+   "at": [
+    -1.0,
+    -1.0
+   ],
+   "tone": "v",
+   "title": "moteur JavaScript",
+   "icon": "JS",
+   "detail": "Le **moteur JavaScript** lit le code et l'exécute. Chaque navigateur a le sien : **V8** (Chrome, Edge), **SpiderMonkey** (Firefox), **JavaScriptCore** (Safari)."
+  },
+  {
+   "id": "m-sm",
+   "kind": "node",
+   "at": [
+    -4.75,
+    2.75
+   ],
+   "tone": "v",
+   "icon": "JS",
+   "label": "SpiderMonkey",
+   "sub": "Firefox"
+  },
+  {
+   "id": "m-jsc",
+   "kind": "node",
+   "at": [
+    2.75,
+    -4.75
+   ],
+   "tone": "v",
+   "icon": "JS",
+   "label": "JavaScriptCore",
+   "sub": "Safari"
+  },
+  {
+   "id": "ecma",
+   "kind": "file",
+   "at": [
+    -6.5,
+    -6.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    0.5
+   ],
+   "tone": "n",
+   "title": "ECMAScript",
+   "detail": "**ECMAScript** : la norme qui décrit le langage. Tous les moteurs la suivent, d'où le même résultat partout."
+  },
+  {
+   "id": "nav",
+   "kind": "layer",
+   "at": [
+    -1.0,
+    -1.0
+   ],
+   "size": [
+    9,
+    9,
+    0.55
+   ],
+   "tone": "n",
+   "title": "navigateur",
+   "detail": "Le **navigateur** est l'hôte du moteur JavaScript : il lui fournit une page à modifier et des outils."
+  },
+  {
+   "id": "rendu",
+   "kind": "node",
+   "in": "nav",
+   "at": [
+    -2.8,
+    2.2,
+    0.55
+   ],
+   "tone": "b",
+   "title": "moteur de rendu",
+   "sub": "HTML + CSS",
+   "detail": "Le **moteur de rendu** lit le HTML et le CSS, et dessine la page à l'écran."
+  },
+  {
+   "id": "jsnav",
+   "kind": "node",
+   "in": "nav",
+   "at": [
+    2.2,
+    -2.8,
+    0.55
+   ],
+   "tone": "v",
+   "title": "moteur JavaScript",
+   "icon": "JS"
+  },
+  {
+   "id": "apinav",
+   "kind": "program",
+   "in": "nav",
+   "at": [
+    -2.6,
+    -2.6,
+    0.55
+   ],
+   "tone": "b",
+   "title": "API du navigateur",
+   "label": "document, window",
+   "detail": "Les **API du navigateur** : des objets que le navigateur donne au script. `document` (la page, le **DOM**), `window` (la fenêtre), `fetch` (le réseau), `console`…"
+  },
+  {
+   "id": "html",
+   "kind": "file",
+   "at": [
+    -11.0,
+    -2.0
+   ],
+   "tone": "y",
+   "title": "index.html"
+  },
+  {
+   "id": "js",
+   "kind": "file",
+   "at": [
+    -2.0,
+    -11.0
+   ],
+   "tone": "y",
+   "title": "script.js"
+  },
+  {
+   "id": "page",
+   "kind": "layer",
+   "at": [
+    6.0,
+    6.0
+   ],
+   "size": [
+    4.2,
+    4.2,
+    0.35
+   ],
+   "tone": "b",
+   "title": "page affichée",
+   "label": "Bonjour"
+  },
+  {
+   "id": "machine",
+   "kind": "layer",
+   "at": [
+    -2.0,
+    -1.0
+   ],
+   "size": [
+    7.4,
+    7.4,
+    0.55
+   ],
+   "tone": "n",
+   "title": "Node.js",
+   "detail": "**Node.js** est un autre hôte pour le même langage : un programme qui tourne sur la machine, sans fenêtre."
+  },
+  {
+   "id": "v8",
+   "kind": "node",
+   "in": "machine",
+   "at": [
+    -1.0,
+    2.4,
+    0.55
+   ],
+   "tone": "v",
+   "title": "moteur JavaScript",
+   "icon": "JS",
+   "label": "V8",
+   "detail": "**V8**, le moteur de Chrome, sorti du navigateur."
+  },
+  {
+   "id": "apinode",
+   "kind": "program",
+   "in": "machine",
+   "at": [
+    -1.7,
+    -1.7,
+    0.55
+   ],
+   "tone": "i",
+   "title": "API de Node.js",
+   "label": "fs, http, process",
+   "detail": "Les **API de Node.js**, des modules JavaScript qui s'appuient sur du C et du C++ : lire et écrire des fichiers (`fs`), parler au réseau (`http`), connaître le programme lancé (`process`)."
+  },
+  {
+   "id": "dom",
+   "kind": "program",
+   "at": [
+    -1.5,
+    7.5
+   ],
+   "tone": "n",
+   "title": "document",
+   "label": "absent",
+   "dim": true,
+   "detail": "Pas de page dans Node.js, donc pas de `document` ni de `window` : le **DOM** n'existe que dans le navigateur."
+  },
+  {
+   "id": "disque",
+   "kind": "store",
+   "at": [
+    -1.5,
+    -10.5
+   ],
+   "tone": "n",
+   "title": "fichiers",
+   "sub": "disque"
+  },
+  {
+   "id": "fichier",
+   "kind": "file",
+   "at": [
+    3.5,
+    4.5
+   ],
+   "tone": "y",
+   "title": "lire.js"
+  },
+  {
+   "id": "hnav",
+   "kind": "layer",
+   "at": [
+    -4.75,
+    1.75
+   ],
+   "size": [
+    5.2,
+    5.2,
+    0.55
+   ],
+   "tone": "n",
+   "title": "navigateur"
+  },
+  {
+   "id": "hnav-js",
+   "kind": "node",
+   "in": "hnav",
+   "at": [
+    -0.4,
+    1.4,
+    0.55
+   ],
+   "tone": "v",
+   "title": "moteur JavaScript",
+   "icon": "JS"
+  },
+  {
+   "id": "hnav-api",
+   "kind": "program",
+   "in": "hnav",
+   "at": [
+    -0.3,
+    -1.5,
+    0.55
+   ],
+   "tone": "b",
+   "title": "API du navigateur"
+  },
+  {
+   "id": "hnode",
+   "kind": "layer",
+   "at": [
+    1.75,
+    -4.75
+   ],
+   "size": [
+    5.2,
+    5.2,
+    0.55
+   ],
+   "tone": "n",
+   "title": "Node.js"
+  },
+  {
+   "id": "hnode-js",
+   "kind": "node",
+   "in": "hnode",
+   "at": [
+    -0.4,
+    1.4,
+    0.55
+   ],
+   "tone": "v",
+   "icon": "JS"
+  },
+  {
+   "id": "hnode-api",
+   "kind": "program",
+   "in": "hnode",
+   "at": [
+    -0.3,
+    -1.5,
+    0.55
+   ],
+   "tone": "i",
+   "title": "API de Node.js"
+  },
+  {
+   "id": "partout",
+   "kind": "file",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "tone": "y",
+   "title": "bonjour.js",
+   "label": "let, function, JSON…"
+  }
+ ],
+ "steps": [
+  {
+   "id": "engine",
+   "label": "Le moteur",
+   "title": "Un moteur JavaScript lit le code et l'exécute",
+   "body": [
+    "Le moteur comprend le langage. Pour le reste, il dépend de celui qui l'héberge."
+   ],
+   "hud": [
+    {
+     "label": "langage",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "code",
+    "moteur"
+   ],
+   "links": [
+    {
+     "from": "code",
+     "to": "moteur"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "moteur"
+     ],
+     "label": "2 + 3",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "moteur",
+       "label": "5"
+      }
+     ],
+     "hud": [
+      {
+       "label": "langage",
+       "value": "compris",
+       "tone": "v"
+      }
+     ],
+     "say": "Le **moteur JavaScript** lit le code et l'exécute : `2 + 3` donne `5`."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "moteur",
+       "note": "pas d'écran, pas de disque"
+      }
+     ],
+     "say": "Seul, il ne sait ni afficher une page, ni lire un fichier : il lui faut un **hôte** qui le lui offre."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "moteur",
+       "label": "V8",
+       "sub": "Chrome, Edge",
+       "note": null
+      }
+     ],
+     "show": [
+      "m-sm",
+      "m-jsc"
+     ],
+     "link": [
+      {
+       "from": "code",
+       "to": "m-sm"
+      },
+      {
+       "from": "code",
+       "to": "m-jsc"
+      }
+     ],
+     "say": "Chaque navigateur a son moteur : **V8** dans Chrome, **SpiderMonkey** dans Firefox, **JavaScriptCore** dans Safari.",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "m-sm"
+     ],
+     "label": "2 + 3",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-sm",
+       "label": "5"
+      },
+      {
+       "id": "moteur",
+       "label": "5"
+      },
+      {
+       "id": "m-jsc",
+       "label": "5"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "scene",
+     "show": [
+      "ecma"
+     ],
+     "link": [
+      {
+       "from": "moteur",
+       "to": "ecma",
+       "dashed": true
+      },
+      {
+       "from": "m-sm",
+       "to": "ecma",
+       "dashed": true
+      },
+      {
+       "from": "m-jsc",
+       "to": "ecma",
+       "dashed": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "langage",
+       "value": "le même partout",
+       "tone": "g"
+      }
+     ],
+     "say": "Le même code donne le même résultat partout : tous suivent la norme du langage, **ECMAScript**."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "browser",
+   "label": "Le navigateur",
+   "title": "Le navigateur : un moteur de rendu, un moteur JavaScript, des API",
+   "body": [
+    "Le script ne dessine rien lui-même : il demande, par les API du navigateur, et le moteur de rendu redessine."
+   ],
+   "hud": [
+    {
+     "label": "page",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "nav",
+    "rendu",
+    "jsnav",
+    "apinav",
+    "html",
+    "js"
+   ],
+   "links": [
+    {
+     "from": "html",
+     "to": "rendu"
+    },
+    {
+     "from": "js",
+     "to": "jsnav"
+    },
+    {
+     "from": "jsnav",
+     "to": "apinav"
+    },
+    {
+     "from": "apinav",
+     "to": "rendu"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "html",
+      "rendu"
+     ],
+     "label": "HTML, CSS",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "page"
+     ],
+     "link": [
+      {
+       "from": "rendu",
+       "to": "page"
+      }
+     ],
+     "hud": [
+      {
+       "label": "page",
+       "value": "« Bonjour »",
+       "tone": "b"
+      }
+     ],
+     "say": "Le **moteur de rendu** lit le HTML et le CSS, et dessine la page."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "jsnav"
+     ],
+     "label": "script.js",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "jsnav",
+       "label": "veut changer le titre"
+      }
+     ],
+     "say": "Le **moteur JavaScript** exécute le script. Il veut changer le titre, mais la page n'est pas à lui."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "jsnav",
+      "apinav"
+     ],
+     "label": "document",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "jsnav",
+       "label": null
+      }
+     ],
+     "say": "Il passe par les **API du navigateur** : `document`, c'est la page vue par le script, le **DOM**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "apinav",
+      "rendu"
+     ],
+     "label": "nouveau titre",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "rendu",
+      "page"
+     ],
+     "label": "redessine",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "Bonjour, Ada"
+      }
+     ],
+     "hud": [
+      {
+       "label": "page",
+       "value": "« Bonjour, Ada »",
+       "tone": "g"
+      }
+     ],
+     "say": "Le navigateur transmet au moteur de rendu, qui **redessine** la page."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "node",
+   "label": "Node.js",
+   "title": "Node.js : le moteur JavaScript et les API du système",
+   "body": [
+    "Même langage, autre hôte : plus de page, mais des fichiers, le réseau et le programme lui-même."
+   ],
+   "hud": [
+    {
+     "label": "fichiers",
+     "value": "—"
+    },
+    {
+     "label": "page",
+     "value": "aucune"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "machine",
+    "v8",
+    "apinode",
+    "disque",
+    "fichier"
+   ],
+   "links": [
+    {
+     "from": "fichier",
+     "to": "v8"
+    },
+    {
+     "from": "v8",
+     "to": "apinode"
+    },
+    {
+     "from": "apinode",
+     "to": "disque"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "terminal",
+     "prompt": "$",
+     "cwd": "~/byte-layers/node/runtimes"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node lire.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "fichier",
+      "v8"
+     ],
+     "label": "lire.js",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "note": "exécute lire.js"
+      }
+     ],
+     "say": "Dans un terminal, la commande `node` lance **Node.js**, avec le moteur **V8** : le même que dans Chrome."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "v8",
+      "apinode",
+      "disque"
+     ],
+     "label": "fs",
+     "reply": "contenu",
+     "tone": "i"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "fichiers",
+       "value": "accessibles",
+       "tone": "g"
+      }
+     ],
+     "say": "Le script appelle les **API de Node.js** : lire un fichier avec `fs`, sur le disque de la machine."
+    },
+    {
+     "do": "output",
+     "text": "notes.txt : Bonjour depuis le disque"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "dom"
+     ],
+     "link": [
+      {
+       "from": "v8",
+       "to": "dom",
+       "dashed": true
+      }
+     ],
+     "say": "Ce que Node.js n'a pas : une page. `document` et `window` n'existent pas ici."
+    },
+    {
+     "do": "type",
+     "text": "node page.js"
+    },
+    {
+     "do": "output",
+     "text": "ReferenceError: document is not defined"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "dom",
+       "label": "is not defined"
+      }
+     ],
+     "say": "Un script qui parle à la page s'arrête net : **ReferenceError**, le nom `document` est inconnu."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "everywhere",
+   "label": "Partout ?",
+   "title": "Le langage suit le moteur, les API restent à l'hôte",
+   "body": [
+    "Un script qui n'utilise que le langage, `console` et `fetch` tourne dans les deux hôtes."
+   ],
+   "hud": [
+    {
+     "label": "langage",
+     "value": "—"
+    },
+    {
+     "label": "console, fetch",
+     "value": "—"
+    },
+    {
+     "label": "document, window",
+     "value": "—"
+    },
+    {
+     "label": "fs, process",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "hnav",
+    "hnav-js",
+    "hnav-api",
+    "hnode",
+    "hnode-js",
+    "hnode-api",
+    "partout"
+   ],
+   "links": [
+    {
+     "from": "partout",
+     "to": "hnav-js"
+    },
+    {
+     "from": "partout",
+     "to": "hnode-js"
+    },
+    {
+     "from": "hnav-js",
+     "to": "hnav-api"
+    },
+    {
+     "from": "hnode-js",
+     "to": "hnode-api"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "partout",
+      "hnav-js"
+     ],
+     "label": "bonjour.js",
+     "tone": "y"
+    },
+    {
+     "do": "send",
+     "path": [
+      "partout",
+      "hnode-js"
+     ],
+     "label": "bonjour.js",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "langage",
+       "value": "partout",
+       "tone": "g"
+      }
+     ],
+     "say": "Variables, fonctions, tableaux, JSON : c'est **le langage**, compris par les deux moteurs."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "hnav-api",
+       "label": "console, fetch"
+      },
+      {
+       "id": "hnode-api",
+       "label": "console, fetch"
+      }
+     ],
+     "hud": [
+      {
+       "label": "console, fetch",
+       "value": "les deux hôtes",
+       "tone": "g"
+      }
+     ],
+     "say": "`console` et `fetch` existent des deux côtés : chaque hôte fournit les siens, **sous le même nom**."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "hnav-api",
+       "note": "document, window"
+      }
+     ],
+     "hud": [
+      {
+       "label": "document, window",
+       "value": "navigateur",
+       "tone": "b"
+      }
+     ],
+     "say": "La page n'existe que dans le navigateur : `document`, `window`."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "hnode-api",
+       "note": "fs, process"
+      }
+     ],
+     "hud": [
+      {
+       "label": "fs, process",
+       "value": "Node.js",
+       "tone": "i"
+      }
+     ],
+     "say": "Les fichiers et le programme, seulement dans Node.js : `fs`, `process`."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

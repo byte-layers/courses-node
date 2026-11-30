@@ -1,0 +1,581 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "nestjs-intro",
+ "title": "NestJS",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "votre classe"
+  },
+  {
+   "tone": "v",
+   "label": "fourni par Nest"
+  },
+  {
+   "tone": "b",
+   "label": "module"
+  },
+  {
+   "tone": "g",
+   "label": "succès"
+  }
+ ],
+ "entities": [
+  {
+   "id": "client",
+   "kind": "program",
+   "at": [
+    -5.5,
+    5.5
+   ],
+   "tone": "v",
+   "title": "client"
+  },
+  {
+   "id": "pipe",
+   "kind": "program",
+   "at": [
+    -3.0,
+    2.0
+   ],
+   "tone": "v",
+   "title": "pipe",
+   "detail": "Un **pipe** valide ou transforme un paramètre avant l'appel de la méthode."
+  },
+  {
+   "id": "mod",
+   "kind": "layer",
+   "at": [
+    2.0,
+    -2.0
+   ],
+   "size": [
+    6.2,
+    6.2,
+    0.55
+   ],
+   "tone": "b",
+   "title": "LoansModule",
+   "detail": "Un **module** regroupe ce qui va ensemble : ici, tout ce qui concerne les emprunts. Le module racine, `AppModule`, l'importe."
+  },
+  {
+   "id": "ctrl",
+   "kind": "file",
+   "in": "mod",
+   "at": [
+    -1.4,
+    0.4,
+    0.55
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "y",
+   "title": "LoansController",
+   "detail": "Le **contrôleur** reçoit les requêtes HTTP : une méthode par route."
+  },
+  {
+   "id": "svc",
+   "kind": "file",
+   "in": "mod",
+   "at": [
+    1.4,
+    -0.4,
+    0.55
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "y",
+   "title": "LoansService",
+   "detail": "Le **service** porte le métier et l'accès aux données ; il ne connaît pas HTTP."
+  },
+  {
+   "id": "inj",
+   "kind": "program",
+   "at": [
+    7.0,
+    3.0
+   ],
+   "tone": "v",
+   "title": "injecteur",
+   "detail": "L'**injecteur** de Nest crée les services et les passe à ceux qui les demandent."
+  }
+ ],
+ "steps": [
+  {
+   "id": "structure",
+   "label": "structure",
+   "title": "Une structure imposée : modules, contrôleurs, services",
+   "body": [
+    "Chaque chose a sa place, et la même place dans tous les projets Nest."
+   ],
+   "labels": "left",
+   "show": [
+    "client"
+   ],
+   "links": [],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "mod"
+     ],
+     "say": "Une application Nest est faite de **modules** : un module racine, et un module par partie du métier."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "show": [
+      "ctrl"
+     ],
+     "link": [
+      {
+       "from": "client",
+       "to": "ctrl"
+      }
+     ],
+     "say": "Dans le module des emprunts, un **contrôleur** reçoit les requêtes HTTP…"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "show": [
+      "svc"
+     ],
+     "link": [
+      {
+       "from": "ctrl",
+       "to": "svc"
+      }
+     ],
+     "say": "… et un **service** fait le travail : lire, créer, modifier les emprunts."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "ctrl",
+      "svc"
+     ],
+     "label": "GET /loans",
+     "reply": "200 [ … ]",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "client",
+       "label": "servi par Express"
+      }
+     ],
+     "say": "Dessous, Nest utilise Express (ou Fastify, au choix) : le serveur HTTP est le même, l'organisation est imposée."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "controller",
+   "label": "contrôleur",
+   "title": "Le contrôleur : des routes écrites en décorateurs",
+   "body": [
+    "`@Controller('loans')` donne le préfixe, `@Get(':id')` la route, `@Param` et `@Body` les données."
+   ],
+   "hud": [
+    {
+     "label": "route",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "mod",
+    "ctrl",
+    "svc"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "ctrl"
+    },
+    {
+     "from": "ctrl",
+     "to": "svc"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "ctrl"
+     ],
+     "label": "GET /loans/3",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "route",
+       "value": "@Controller('loans')",
+       "tone": "v"
+      }
+     ],
+     "say": "La requête `GET /loans/3` arrive : Nest cherche le contrôleur dont le préfixe est `loans`…"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ctrl",
+       "label": "findOne(\"3\")"
+      }
+     ],
+     "hud": [
+      {
+       "label": "route",
+       "value": "@Get(':id')",
+       "tone": "v"
+      }
+     ],
+     "say": "… puis la méthode décorée par `@Get(':id')`. `@Param('id')` lui passe `\"3\"`, une chaîne."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "send",
+     "path": [
+      "ctrl",
+      "svc"
+     ],
+     "label": "findOne(3)",
+     "reply": "{ id: 3 }",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ctrl",
+       "label": "return loan"
+      }
+     ],
+     "say": "La méthode **renvoie** l'objet ; Nest l'écrit en JSON, avec le statut 200 (201 pour un `@Post`)."
+    },
+    {
+     "do": "send",
+     "path": [
+      "ctrl",
+      "client"
+     ],
+     "label": "200 { id: 3 }",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "injection",
+   "label": "injection",
+   "title": "Le service et l'injection de dépendances",
+   "body": [
+    "Le contrôleur demande un `LoansService` dans son constructeur ; Nest en crée un et le lui donne."
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "mod",
+    "ctrl",
+    "svc"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "ctrl"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "inj"
+     ],
+     "set": [
+      {
+       "id": "svc",
+       "label": "@Injectable()"
+      }
+     ],
+     "say": "`@Injectable()` sur `LoansService`, et `providers: [LoansService]` dans le module : Nest sait le créer."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ctrl",
+       "label": "constructor(loansService)"
+      }
+     ],
+     "link": [
+      {
+       "from": "inj",
+       "to": "svc"
+      },
+      {
+       "from": "inj",
+       "to": "ctrl",
+       "dashed": true
+      }
+     ],
+     "say": "Le contrôleur écrit `constructor(private readonly loansService: LoansService)` : il **demande**, il ne crée pas."
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "send",
+     "path": [
+      "inj",
+      "ctrl"
+     ],
+     "label": "une instance",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "ctrl",
+       "to": "svc"
+      }
+     ],
+     "say": "Au démarrage, l'injecteur crée **une seule** instance du service et la passe au contrôleur : c'est l'**injection de dépendances**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "svc",
+       "label": "faux service (test)"
+      }
+     ],
+     "say": "Dans un test, on peut lui passer un faux service à la place : le contrôleur ne voit pas la différence."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "pipes",
+   "label": "pipes",
+   "title": "Les pipes valident avant, les exceptions répondent après",
+   "body": [
+    "Un paramètre invalide n'atteint jamais votre méthode ; une exception lancée devient une réponse HTTP."
+   ],
+   "hud": [
+    {
+     "label": "réponse",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "client",
+    "mod",
+    "ctrl",
+    "svc",
+    "pipe"
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "pipe"
+    },
+    {
+     "from": "pipe",
+     "to": "ctrl"
+    },
+    {
+     "from": "ctrl",
+     "to": "svc"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "pipe"
+     ],
+     "label": "GET /loans/abc",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pipe",
+       "label": "ParseIntPipe : refus"
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "400 Bad Request",
+       "tone": "y"
+      }
+     ],
+     "say": "`@Param('id', ParseIntPipe)` : le **pipe** convertit `\"abc\"` en nombre, échoue, et répond 400 tout seul."
+    },
+    {
+     "do": "send",
+     "path": [
+      "pipe",
+      "client"
+     ],
+     "label": "400",
+     "tone": "y"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "pipe"
+     ],
+     "label": "POST { title: \"\" }",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pipe",
+       "label": "ValidationPipe : refus"
+      }
+     ],
+     "say": "Le `ValidationPipe` lit les décorateurs de la classe `CreateLoanDto` (`@IsNotEmpty()`…) et refuse le corps : 400, avec la liste des erreurs."
+    },
+    {
+     "do": "send",
+     "path": [
+      "pipe",
+      "client"
+     ],
+     "label": "400 + messages",
+     "tone": "y"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "send",
+     "path": [
+      "client",
+      "pipe",
+      "ctrl",
+      "svc"
+     ],
+     "label": "GET /loans/99",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pipe",
+       "label": null
+      },
+      {
+       "id": "svc",
+       "label": "NotFoundException"
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "404 Not Found",
+       "tone": "y"
+      }
+     ],
+     "say": "Le service ne trouve pas l'emprunt et lance `new NotFoundException()` : Nest la transforme en réponse **404**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "ctrl",
+      "client"
+     ],
+     "label": "404",
+     "tone": "y"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

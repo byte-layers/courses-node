@@ -1,0 +1,27 @@
+title: "Un backend API et son frontend"
+description: "Concevoir une API REST, la tester sans interface, l'écrire avec Express en assemblant une brique par besoin, puis la refaire avec NestJS ; écrire ensuite le front en JavaScript sans framework qui la consomme depuis une autre origine, avec ses chargements, ses erreurs et CORS ; et prouver le tout sur un sujet au choix."
+level: intermediate
+tags: [nodejs, api, rest, express, nestjs, cors, fetch]
+prerequisites: "Savoir écrire un serveur web avec Node et Express : la stack « Une application web avec Node » (node-web-app), en particulier les bits node-http-server et express-basics. Savoir appeler fetch depuis une page : le bit « Données JSON et fetch » de la stack javascript."
+layers:
+  - title: "L'API"
+    summary: "Les ressources, les verbes et les codes d'une API REST, et les outils pour la tester sans front"
+    contents:
+      - { slug: rest-api, role: read-first }
+      - { slug: api-clients }
+      - { slug: express-api-lab }
+  - title: "Le framework"
+    summary: "Ce que NestJS organise pour vous, et la même API refaite avec lui"
+    contents:
+      - { slug: nestjs-intro, role: read-first }
+      - { slug: nestjs-api-lab }
+  - title: "Le front"
+    summary: "Une page sur une autre origine qui crée, modifie et supprime par l'API"
+    contents:
+      - { slug: cors, role: read-first }
+      - { slug: frontend-consumes-api }
+      - { slug: vanilla-front-lab }
+  - title: "Prouver"
+    summary: "Une API et son front, sur un sujet au choix"
+    contents:
+      - { slug: api-front-challenge, role: proof }

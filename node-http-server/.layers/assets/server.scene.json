@@ -1,0 +1,935 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-http-server",
+ "title": "Un serveur HTTP avec l'API de Node",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "b",
+   "label": "requête"
+  },
+  {
+   "tone": "g",
+   "label": "réponse"
+  },
+  {
+   "tone": "r",
+   "label": "erreur, attente"
+  }
+ ],
+ "entities": [
+  {
+   "id": "curl",
+   "kind": "program",
+   "at": [
+    -0.5,
+    6.5
+   ],
+   "tone": "b",
+   "title": "curl",
+   "detail": "Le **client** : ici `curl`, dans un terminal. Un navigateur ferait la même requête."
+  },
+  {
+   "id": "nav",
+   "kind": "program",
+   "at": [
+    4.5,
+    3.5
+   ],
+   "tone": "b",
+   "title": "navigateur"
+  },
+  {
+   "id": "srv",
+   "kind": "node",
+   "at": [
+    -2.0,
+    0.0
+   ],
+   "tone": "v",
+   "title": "server.js",
+   "sub": "port 3045",
+   "icon": "JS",
+   "detail": "Le serveur Node.js : `createServer` a créé l'objet serveur, `listen(3045)` l'a mis à l'écoute."
+  },
+  {
+   "id": "fn",
+   "kind": "program",
+   "at": [
+    -2.0,
+    -7.0
+   ],
+   "tone": "v",
+   "title": "(req, res) => { … }",
+   "detail": "La **fonction de rappel** donnée à `createServer` : Node l'appelle une fois **par requête**, avec `req` (ce qui arrive) et `res` (ce qu'on renvoie)."
+  },
+  {
+   "id": "r-home",
+   "kind": "program",
+   "at": [
+    -8.5,
+    -2.5
+   ],
+   "tone": "n",
+   "title": "GET /"
+  },
+  {
+   "id": "r-books",
+   "kind": "program",
+   "at": [
+    -6.5,
+    -6.5
+   ],
+   "tone": "n",
+   "title": "GET /livres"
+  },
+  {
+   "id": "r-404",
+   "kind": "program",
+   "at": [
+    -2.0,
+    -9.0
+   ],
+   "tone": "n",
+   "title": "sinon : 404"
+  },
+  {
+   "id": "data",
+   "kind": "file",
+   "at": [
+    -2.0,
+    -8.0
+   ],
+   "tone": "y",
+   "title": "corps",
+   "label": "\"\""
+  }
+ ],
+ "steps": [
+  {
+   "id": "handler",
+   "label": "createServer",
+   "title": "createServer : une fonction appelée à chaque requête",
+   "body": [
+    "Le serveur tourne sans s'arrêter ; la fonction, elle, est rappelée à chaque requête qui arrive."
+   ],
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": "0"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "srv",
+     "label": "listen(3045)"
+    },
+    "fn",
+    "curl",
+    "nav"
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "srv"
+    },
+    {
+     "from": "nav",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "fn"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "GET /",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "appel n° 1"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "1",
+       "tone": "b"
+      }
+     ],
+     "say": "Une requête arrive : Node appelle la **fonction de rappel** avec `req` et `res`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "fn",
+      "srv",
+      "curl"
+     ],
+     "label": "Bonjour",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "écoute toujours"
+      }
+     ],
+     "say": "La fonction écrit la réponse avec `res.end(…)`, puis rend la main. Le serveur continue d'écouter."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "srv",
+      "fn"
+     ],
+     "label": "GET /favicon.ico",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "appel n° 2"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "2",
+       "tone": "b"
+      }
+     ],
+     "say": "Une autre requête, ici celle de l'icône que tout navigateur demande : la même fonction, **un appel de plus**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "fn",
+      "srv",
+      "nav"
+     ],
+     "label": "Bonjour",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  },
+  {
+   "id": "request",
+   "label": "req",
+   "title": "La requête : une méthode, une adresse, des en-têtes",
+   "body": [
+    "`req.url` n'est qu'un texte : `new URL` le découpe en chemin et en paramètres."
+   ],
+   "hud": [
+    {
+     "label": "req.method",
+     "value": "—"
+    },
+    {
+     "label": "pathname",
+     "value": "—"
+    },
+    {
+     "label": "auteur",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "curl",
+    {
+     "id": "srv",
+     "label": null
+    },
+    {
+     "id": "fn",
+     "label": null
+    }
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "fn"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "/livres?auteur=asimov",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "req.url"
+      }
+     ],
+     "hud": [
+      {
+       "label": "req.method",
+       "value": "GET",
+       "tone": "b"
+      }
+     ],
+     "say": "`req.method` vaut `GET` et `req.url` vaut `/livres?auteur=asimov` : le chemin et la requête, collés."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "url.pathname"
+      }
+     ],
+     "hud": [
+      {
+       "label": "pathname",
+       "value": "/livres",
+       "tone": "b"
+      }
+     ],
+     "say": "`new URL(req.url, …)` sépare le **chemin** (`pathname`)…"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "url.searchParams"
+      }
+     ],
+     "hud": [
+      {
+       "label": "auteur",
+       "value": "asimov",
+       "tone": "b"
+      }
+     ],
+     "say": "…et les **paramètres** de la requête : `url.searchParams.get(\"auteur\")` rend `asimov`."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "req.headers.accept"
+      }
+     ],
+     "say": "Les **en-têtes** sont dans `req.headers`, en minuscules : `req.headers.accept` dit ce que le client veut recevoir."
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  },
+  {
+   "id": "response",
+   "label": "res",
+   "title": "La réponse : un statut, des en-têtes, un corps, puis res.end",
+   "body": [
+    "Sans `res.end`, la réponse n'est jamais terminée : le client attend."
+   ],
+   "hud": [
+    {
+     "label": "statut",
+     "value": "—"
+    },
+    {
+     "label": "Content-Type",
+     "value": "—"
+    },
+    {
+     "label": "curl",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "curl",
+    {
+     "id": "srv",
+     "label": null
+    },
+    {
+     "id": "fn",
+     "label": null
+    }
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "fn"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "GET /",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "writeHead(200, …)"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "200",
+       "tone": "g"
+      },
+      {
+       "label": "Content-Type",
+       "value": "text/html",
+       "tone": "g"
+      }
+     ],
+     "say": "`res.writeHead(200, {…})` fixe le **statut** et les **en-têtes**, dont `Content-Type`, qui dit au client comment lire le corps."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "fn",
+      "srv",
+      "curl"
+     ],
+     "label": "<h1>Bibliothèque</h1>",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "res.end(corps)"
+      }
+     ],
+     "hud": [
+      {
+       "label": "curl",
+       "value": "terminé",
+       "tone": "g"
+      }
+     ],
+     "say": "`res.end(corps)` envoie le dernier morceau et **termine** la réponse : `curl` affiche la page et rend la main."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "res.write(…) seulement",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "curl",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Même requête, mais la fonction n'appelle que `res.write(\"Bonjour\")` et **oublie** `res.end`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "GET /",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "fn",
+      "srv",
+      "curl"
+     ],
+     "label": "Bonjour…",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "curl",
+       "label": "attend…"
+      }
+     ],
+     "hud": [
+      {
+       "label": "curl",
+       "value": "attend la fin",
+       "tone": "r"
+      }
+     ],
+     "say": "`curl` reçoit `Bonjour` et attend la suite, qui ne vient jamais : au bout du délai, `Operation timed out`."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "routes",
+   "label": "Routes",
+   "title": "Des routes à la main : une condition par méthode et par chemin",
+   "body": [
+    "Chaque requête descend les `if` jusqu'à la première branche qui lui correspond ; la dernière répond 404."
+   ],
+   "hud": [
+    {
+     "label": "requête",
+     "value": "—"
+    },
+    {
+     "label": "statut",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "curl",
+    {
+     "id": "srv",
+     "label": null
+    },
+    {
+     "id": "fn",
+     "label": "if… else if… else",
+     "at": [
+      -3.0,
+      -3.0
+     ]
+    },
+    "r-home",
+    "r-books",
+    "r-404"
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "fn"
+    },
+    {
+     "from": "fn",
+     "to": "r-home"
+    },
+    {
+     "from": "fn",
+     "to": "r-books"
+    },
+    {
+     "from": "fn",
+     "to": "r-404"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn",
+      "r-books"
+     ],
+     "label": "GET /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r-books",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "GET /livres",
+       "tone": "b"
+      },
+      {
+       "label": "statut",
+       "value": "200",
+       "tone": "g"
+      }
+     ],
+     "say": "`GET /livres` : la première condition échoue, la deuxième correspond. Sa branche écrit la réponse."
+    },
+    {
+     "do": "send",
+     "path": [
+      "r-books",
+      "fn",
+      "srv",
+      "curl"
+     ],
+     "label": "200",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn",
+      "r-404"
+     ],
+     "label": "GET /livre",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r-books",
+       "tone": "n"
+      },
+      {
+       "id": "r-404",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "GET /livre",
+       "tone": "b"
+      },
+      {
+       "label": "statut",
+       "value": "404",
+       "tone": "r"
+      }
+     ],
+     "say": "Une faute de frappe, `/livre` : aucune condition ne correspond, la branche `else` répond **404**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "r-404",
+      "fn",
+      "srv",
+      "curl"
+     ],
+     "label": "404",
+     "tone": "r"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn",
+      "r-404"
+     ],
+     "label": "POST /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requête",
+       "value": "POST /livres",
+       "tone": "b"
+      },
+      {
+       "label": "statut",
+       "value": "404",
+       "tone": "r"
+      }
+     ],
+     "say": "`POST /livres` : le chemin existe, mais pas pour cette **méthode**. Chaque condition teste les deux."
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "label": "Corps",
+   "title": "Le corps d'une requête arrive par morceaux",
+   "body": [
+    "`data` à chaque morceau, `end` quand tout est arrivé : on ne lit le corps qu'à `end`."
+   ],
+   "hud": [
+    {
+     "label": "reçu",
+     "value": "0 octet"
+    },
+    {
+     "label": "événement",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "curl",
+    {
+     "id": "srv",
+     "label": null
+    },
+    {
+     "id": "fn",
+     "label": null
+    },
+    "data"
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "srv"
+    },
+    {
+     "from": "srv",
+     "to": "fn"
+    },
+    {
+     "from": "fn",
+     "to": "data"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "req.on(\"data\", …)"
+      }
+     ],
+     "say": "`curl` envoie un `POST` avec un corps de 200 000 caractères. La fonction est appelée **avant** que tout soit arrivé."
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "65 385 octets",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "data",
+       "label": "65 385 octets"
+      }
+     ],
+     "hud": [
+      {
+       "label": "reçu",
+       "value": "65 385",
+       "tone": "b"
+      },
+      {
+       "label": "événement",
+       "value": "data",
+       "tone": "b"
+      }
+     ],
+     "say": "Premier événement `data` : un morceau (*chunk*), qu'on ajoute au corps."
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "65 536 octets",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "65 536 octets",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "srv",
+      "fn"
+     ],
+     "label": "3 543 octets",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "data",
+       "label": "200 000 octets"
+      }
+     ],
+     "hud": [
+      {
+       "label": "reçu",
+       "value": "200 000",
+       "tone": "b"
+      }
+     ],
+     "say": "Trois autres morceaux suivent. Lire le corps maintenant, ce serait lire un texte incomplet."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "req.on(\"end\", …)"
+      },
+      {
+       "id": "data",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "événement",
+       "value": "end",
+       "tone": "g"
+      }
+     ],
+     "say": "L'événement `end` dit que tout est là : c'est seulement maintenant qu'on fait `JSON.parse(corps)` et qu'on répond."
+    },
+    {
+     "do": "send",
+     "path": [
+      "fn",
+      "srv",
+      "curl"
+     ],
+     "label": "reçu",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  }
+ ]
+}

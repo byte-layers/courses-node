@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Créneaux du jour</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
+    ul { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+    li { border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.5rem 0.75rem; }
+    li.pris { background: #f1f5f9; color: #64748b; }
+    .erreur { color: #b91c1c; font-weight: 600; }
+    button { background: #4f46e5; color: white; border: 0; border-radius: 6px; padding: 0.5rem 0.9rem; font: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Créneaux du jour</h1>
+  <% if (erreur) { %>
+    <p class="erreur"><%= erreur %></p>
+  <% } %>
+  <form method="post" action="/reservations">
+    <ul>
+      <% for (const c of creneaux) { %>
+        <% if (c.libre) { %>
+          <li><label><input type="checkbox" name="creneau" value="<%= c.heure %>"> <%= c.heure %> : libre</label></li>
+        <% } else { %>
+          <li class="pris"><%= c.heure %> : réservé</li>
+        <% } %>
+      <% } %>
+    </ul>
+    <p><label>Votre nom <input name="nom"></label></p>
+    <button>Réserver</button>
+  </form>
+</body>
+</html>

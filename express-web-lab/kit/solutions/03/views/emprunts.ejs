@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Emprunts</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Emprunts en cours</h1>
+  <table>
+    <tr><th>Livre</th><th>Lecteur</th><th>Retour prévu</th></tr>
+    <% for (const e of emprunts) { %>
+      <tr><td><%= e.livre %></td><td><%= e.lecteur %></td><td><%= e.retour %></td></tr>
+    <% } %>
+  </table>
+  <p><%= emprunts.length %> emprunt(s)</p>
+</body>
+</html>

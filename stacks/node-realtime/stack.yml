@@ -1,0 +1,17 @@
+title: "Node.js et le temps réel"
+description: "Faire apprendre à une page, sans qu'elle recharge, ce qui change sur le serveur : redemander à intervalle fixe (polling), laisser le serveur garder la requête ouverte (long polling), un flux du serveur vers la page (Server-Sent Events), un canal dans les deux sens (WebSocket). Puis le même compteur écrit des quatre façons, les requêtes comptées dans l'onglet Réseau, et un chat Socket.io avec salons et reconnexion."
+level: intermediate
+tags: [nodejs, realtime, http, sse, websocket, socketio]
+prerequisites: "Savoir écrire un serveur web avec Node.js, avec node:http puis Express : la stack « Une application web avec Node » (node-web-app), en particulier les bits node-http-server et express-basics. Savoir appeler fetch depuis une page et lire l'onglet Réseau des outils de développement. La stack « Un backend API et son frontend » (node-api-frontend) aide, sans être exigée."
+layers:
+  - title: "Comprendre"
+    summary: "Le polling et le long polling, les Server-Sent Events, la poignée de main et les trames de WebSocket"
+    contents:
+      - { slug: http-polling, role: read-first }
+      - { slug: server-sent-events }
+      - { slug: websocket-protocol }
+  - title: "Écrire"
+    summary: "Le même compteur en polling, long polling, SSE et WebSocket, mesuré ; puis un chat Socket.io avec salons et reconnexion"
+    contents:
+      - { slug: realtime-native-lab }
+      - { slug: socketio-lab }

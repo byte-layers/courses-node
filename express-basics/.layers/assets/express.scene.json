@@ -1,0 +1,857 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "express-basics",
+ "title": "Express : routes, middlewares, vues",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "b",
+   "label": "requête"
+  },
+  {
+   "tone": "g",
+   "label": "réponse"
+  },
+  {
+   "tone": "y",
+   "label": "redirection"
+  },
+  {
+   "tone": "r",
+   "label": "piège"
+  }
+ ],
+ "entities": [
+  {
+   "id": "nav",
+   "kind": "program",
+   "at": [
+    0.0,
+    7.0
+   ],
+   "tone": "b",
+   "title": "navigateur"
+  },
+  {
+   "id": "app",
+   "kind": "node",
+   "at": [
+    -1.0,
+    2.0
+   ],
+   "tone": "v",
+   "title": "app.js",
+   "sub": "Express 5",
+   "icon": "JS"
+  },
+  {
+   "id": "r1",
+   "kind": "program",
+   "at": [
+    -5.0,
+    -1.0
+   ],
+   "tone": "n",
+   "title": "GET /livres/:id"
+  },
+  {
+   "id": "r2",
+   "kind": "program",
+   "at": [
+    -2.5,
+    -5.5
+   ],
+   "tone": "n",
+   "title": "GET /livres/nouveau"
+  },
+  {
+   "id": "m-log",
+   "kind": "program",
+   "at": [
+    -6.0,
+    0.0
+   ],
+   "tone": "n",
+   "title": "journal"
+  },
+  {
+   "id": "m-static",
+   "kind": "program",
+   "at": [
+    -4.0,
+    -4.0
+   ],
+   "tone": "n",
+   "title": "express.static"
+  },
+  {
+   "id": "m-route",
+   "kind": "program",
+   "at": [
+    -2.0,
+    -8.0
+   ],
+   "tone": "n",
+   "title": "GET /livres"
+  },
+  {
+   "id": "view",
+   "kind": "file",
+   "at": [
+    -3.0,
+    -5.0
+   ],
+   "tone": "y",
+   "title": "livres.ejs"
+  },
+  {
+   "id": "data",
+   "kind": "file",
+   "at": [
+    -6.0,
+    -2.0
+   ],
+   "tone": "n",
+   "title": "livres",
+   "label": "2 livres"
+  },
+  {
+   "id": "post",
+   "kind": "program",
+   "at": [
+    -5.0,
+    -1.0
+   ],
+   "tone": "n",
+   "title": "POST /livres"
+  },
+  {
+   "id": "list",
+   "kind": "program",
+   "at": [
+    -2.0,
+    -6.0
+   ],
+   "tone": "n",
+   "title": "GET /livres"
+  }
+ ],
+ "steps": [
+  {
+   "id": "routes",
+   "label": "Routes",
+   "title": "Les routes, dans l'ordre où elles sont déclarées",
+   "body": [
+    "Express essaie les routes de haut en bas : la première qui correspond répond."
+   ],
+   "hud": [
+    {
+     "label": "requête",
+     "value": "—"
+    },
+    {
+     "label": "req.params.id",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "nav",
+    "app",
+    {
+     "id": "r1",
+     "label": "1re déclarée"
+    },
+    {
+     "id": "r2",
+     "label": "2e déclarée"
+    }
+   ],
+   "links": [
+    {
+     "from": "nav",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "r1"
+    },
+    {
+     "from": "app",
+     "to": "r2"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "r1"
+     ],
+     "label": "GET /livres/2",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r1",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "/livres/2",
+       "tone": "b"
+      },
+      {
+       "label": "req.params.id",
+       "value": "\"2\"",
+       "tone": "b"
+      }
+     ],
+     "say": "`/livres/2` correspond à `/livres/:id` : Express range `2` dans `req.params.id`, **un texte**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "r1",
+      "app",
+      "nav"
+     ],
+     "label": "Fondation",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "r1"
+     ],
+     "label": "GET /livres/nouveau",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r1",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "/livres/nouveau",
+       "tone": "b"
+      },
+      {
+       "label": "req.params.id",
+       "value": "\"nouveau\"",
+       "tone": "r"
+      }
+     ],
+     "say": "Mais `/livres/nouveau` correspond **aussi** à `/livres/:id`, déclarée avant : `id` vaut `nouveau`, aucun livre, 404."
+    },
+    {
+     "do": "send",
+     "path": [
+      "r1",
+      "app",
+      "nav"
+     ],
+     "label": "404",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r1",
+       "tone": "n",
+       "label": "2e déclarée"
+      },
+      {
+       "id": "r2",
+       "tone": "g",
+       "label": "1re déclarée"
+      }
+     ],
+     "say": "La route précise doit venir **avant** la route à paramètre. Une fois déplacée, elle répond."
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "r2"
+     ],
+     "label": "GET /livres/nouveau",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "r2",
+      "app",
+      "nav"
+     ],
+     "label": "le formulaire",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ]
+  },
+  {
+   "id": "middlewares",
+   "label": "Middlewares",
+   "title": "Les middlewares : une chaîne que chaque requête traverse",
+   "body": [
+    "`app.use` ajoute un middleware ; il répond, ou appelle `next()` pour passer au suivant."
+   ],
+   "hud": [
+    {
+     "label": "requête",
+     "value": "—"
+    },
+    {
+     "label": "répond",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "nav",
+    "app",
+    "m-log",
+    "m-static",
+    "m-route"
+   ],
+   "links": [
+    {
+     "from": "nav",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "m-log"
+    },
+    {
+     "from": "m-log",
+     "to": "m-static"
+    },
+    {
+     "from": "m-static",
+     "to": "m-route"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "m-log"
+     ],
+     "label": "GET /style.css",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-log",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "/style.css",
+       "tone": "b"
+      }
+     ],
+     "say": "Le journal écrit `GET /style.css` dans le terminal, puis appelle `next()`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m-log",
+      "m-static"
+     ],
+     "label": "next()",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-static",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "répond",
+       "value": "express.static",
+       "tone": "g"
+      }
+     ],
+     "say": "`express.static` trouve `public/style.css` : il **répond** avec le fichier et le bon `Content-Type`. La chaîne s'arrête là."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m-static",
+      "m-log",
+      "app",
+      "nav"
+     ],
+     "label": "text/css",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "m-log",
+      "m-static",
+      "m-route"
+     ],
+     "label": "GET /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-static",
+       "tone": "n"
+      },
+      {
+       "id": "m-route",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "/livres",
+       "tone": "b"
+      },
+      {
+       "label": "répond",
+       "value": "la route",
+       "tone": "g"
+      }
+     ],
+     "say": "Pour `/livres`, aucun fichier ne correspond : `express.static` passe la main, et c'est la route qui répond."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m-route",
+      "m-static",
+      "m-log",
+      "app",
+      "nav"
+     ],
+     "label": "200",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ]
+  },
+  {
+   "id": "views",
+   "label": "Vues",
+   "title": "Les vues EJS : une page HTML remplie avec des données",
+   "body": [
+    "`res.render(\"livres\", { livres })` remplit `views/livres.ejs` ; `<%= %>` échappe le HTML."
+   ],
+   "hud": [
+    {
+     "label": "titre reçu",
+     "value": "—"
+    },
+    {
+     "label": "affiché",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "nav",
+    "app",
+    "data",
+    "view"
+   ],
+   "links": [
+    {
+     "from": "nav",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "data"
+    },
+    {
+     "from": "app",
+     "to": "view"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app"
+     ],
+     "label": "GET /livres",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "view",
+       "label": "res.render"
+      }
+     ],
+     "say": "La route appelle `res.render` avec le nom de la vue et un objet de données."
+    },
+    {
+     "do": "send",
+     "path": [
+      "data",
+      "view"
+     ],
+     "label": "{ livres }",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "view",
+       "label": "<li>Dune</li> …"
+      }
+     ],
+     "say": "EJS exécute la boucle `<% for … %>` et remplace chaque `<%= livre.titre %>` par sa valeur. La page part en `text/html`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "view",
+      "app",
+      "nav"
+     ],
+     "label": "page HTML",
+     "tone": "g"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "data",
+       "label": "3 livres"
+      },
+      {
+       "id": "view",
+       "label": "&lt;b&gt;Kindred…"
+      }
+     ],
+     "hud": [
+      {
+       "label": "titre reçu",
+       "value": "<b>Kindred</b>",
+       "tone": "y"
+      },
+      {
+       "label": "affiché",
+       "value": "tel quel",
+       "tone": "g"
+      }
+     ],
+     "say": "Un lecteur a saisi le titre `<b>Kindred</b>`. Avec `<%= %>`, EJS l'**échappe** : le navigateur affiche les chevrons, il ne les interprète pas."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "view",
+       "label": "<%- … %> : brut",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "affiché",
+       "value": "en gras",
+       "tone": "r"
+      }
+     ],
+     "say": "Avec `<%- %>`, rien n'est échappé : le texte saisi devient du HTML de la page. À réserver à du HTML que tu as écrit toi-même."
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  },
+  {
+   "id": "forms",
+   "label": "Formulaires",
+   "title": "Un formulaire, puis une redirection après le POST",
+   "body": [
+    "Répondre au `POST` par une page, c'est laisser F5 renvoyer le formulaire ; répondre par une redirection, non."
+   ],
+   "hud": [
+    {
+     "label": "livres",
+     "value": "2"
+    },
+    {
+     "label": "F5 renvoie",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "nav",
+    "app",
+    "post",
+    "list"
+   ],
+   "links": [
+    {
+     "from": "nav",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "post"
+    },
+    {
+     "from": "app",
+     "to": "list"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "post"
+     ],
+     "label": "POST titre=Kindred",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "post",
+       "tone": "g",
+       "label": "res.render(…)"
+      }
+     ],
+     "hud": [
+      {
+       "label": "livres",
+       "value": "3",
+       "tone": "b"
+      }
+     ],
+     "say": "`express.urlencoded()` a rangé les champs du formulaire dans `req.body`. La route ajoute le livre et **répond par la page** de la liste."
+    },
+    {
+     "do": "send",
+     "path": [
+      "post",
+      "app",
+      "nav"
+     ],
+     "label": "page 200",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "post",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "F5 renvoie",
+       "value": "le POST",
+       "tone": "r"
+      }
+     ],
+     "say": "Le lecteur appuie sur F5 : le navigateur demande de **renvoyer le formulaire**, et le livre est ajouté deux fois."
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "post"
+     ],
+     "label": "POST titre=Kindred",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "post",
+       "label": "ajouté 2 fois"
+      }
+     ],
+     "hud": [
+      {
+       "label": "livres",
+       "value": "4",
+       "tone": "r"
+      }
+     ],
+     "say": "Deux Kindred dans la liste."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "post",
+       "tone": "g",
+       "label": "res.redirect(…)"
+      }
+     ],
+     "hud": [
+      {
+       "label": "livres",
+       "value": "3",
+       "tone": "b"
+      },
+      {
+       "label": "F5 renvoie",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "La correction : répondre au `POST` par **`res.redirect(\"/livres\")`**. Le navigateur suit la redirection avec un `GET`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "post"
+     ],
+     "label": "POST titre=Kindred",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "post",
+      "app",
+      "nav"
+     ],
+     "label": "302 Location /livres",
+     "tone": "y"
+    },
+    {
+     "do": "send",
+     "path": [
+      "nav",
+      "app",
+      "list"
+     ],
+     "label": "GET /livres",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "list",
+      "app",
+      "nav"
+     ],
+     "label": "page 200",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "list",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "F5 renvoie",
+       "value": "le GET",
+       "tone": "g"
+      }
+     ],
+     "say": "La dernière requête de l'onglet est maintenant un `GET` : F5 recharge la liste, sans rien ajouter."
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ]
+  }
+ ]
+}

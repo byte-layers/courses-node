@@ -1,0 +1,5 @@
+[
+  { "id": 1, "livre": "Dune", "lecteur": "Karim", "retour": "2026-12-14" },
+  { "id": 2, "livre": "Fondation", "lecteur": "Léa", "retour": "2026-12-03" },
+  { "id": 3, "livre": "Les Fourmis", "lecteur": "Tomas", "retour": "2026-12-10" }
+]

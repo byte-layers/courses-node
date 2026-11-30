@@ -1,0 +1,29 @@
+title: "Node.js : des outils en ligne de commande"
+description: "Écrire avec Node.js des outils qu'on lance depuis un terminal ou un script : arguments et options, sortie standard et sortie d'erreur, code de sortie ; les bibliothèques qui aident (commander, csv-parse) et ce qu'elles coûtent ; les événements pour faire communiquer des modules ; surveiller un dossier et lire un gros fichier. Puis trois outils réels, qui préparent des données pour une autre application : fusionner des exports CSV à la main, puis avec des bibliothèques, et enrichir une liste de livres avec une API publique, poliment."
+level: beginner
+tags: [nodejs, cli, csv, events, api]
+prerequisites: "Savoir lancer un script avec Node.js, utiliser npm, lire et écrire des fichiers et écrire du code asynchrone avec async et await : la stack « Node.js : premiers pas » (node-first-steps), https://byte-layers.com/fr/stacks/node-first-steps."
+layers:
+  - title: "Comprendre"
+    summary: "Ce qui fait un outil en ligne de commande fiable, et les bibliothèques qui l'aident"
+    contents:
+      - { slug: cli-anatomy, role: read-first }
+      - { slug: cli-libraries }
+  - title: "Écrire un outil"
+    summary: "Fusionner des exports CSV avec Node seul, puis avec commander et csv-parse, et comparer"
+    contents:
+      - { slug: csv-import-cli }
+      - { slug: csv-import-cli-libs }
+  - title: "Parler à une API publique"
+    summary: "Enrichir une liste de livres avec Open Library : User-Agent, une requête à la fois, un cache, les cas vides"
+    contents:
+      - { slug: openlibrary-cli }
+  - title: "Assembler par événements"
+    summary: "Faire communiquer des modules sans qu'ils se connaissent, surveiller un dossier, lire un gros fichier"
+    contents:
+      - { slug: node-events, role: read-first }
+      - { slug: fs-watch-streams }
+  - title: "Le défi"
+    summary: "Un programme qui surveille un dossier et enrichit chaque liste qui y arrive, en trois modules découplés"
+    contents:
+      - { slug: book-inbox-watcher, role: proof }

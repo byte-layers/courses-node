@@ -1,0 +1,790 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-sql-injection",
+ "title": "Requêtes paramétrées et injection SQL",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "saisie, valeur"
+  },
+  {
+   "tone": "v",
+   "label": "code, requête"
+  },
+  {
+   "tone": "b",
+   "label": "table"
+  },
+  {
+   "tone": "g",
+   "label": "résultat sûr"
+  },
+  {
+   "tone": "r",
+   "label": "cassé, fuite"
+  }
+ ],
+ "entities": [
+  {
+   "id": "user",
+   "kind": "actor",
+   "at": [
+    0.0,
+    9.0
+   ],
+   "label": "visiteur"
+  },
+  {
+   "id": "input",
+   "kind": "file",
+   "at": [
+    -4.0,
+    5.0
+   ],
+   "size": [
+    2.4,
+    2.4,
+    0.5
+   ],
+   "tone": "y",
+   "title": "saisie",
+   "detail": "Ce que le visiteur tape dans le champ de recherche : du texte, qui peut contenir n'importe quoi."
+  },
+  {
+   "id": "code",
+   "kind": "program",
+   "at": [
+    2.0,
+    2.0
+   ],
+   "tone": "v",
+   "title": "search.js",
+   "detail": "Le code qui construit la requête et l'envoie à la base."
+  },
+  {
+   "id": "books",
+   "kind": "store",
+   "at": [
+    -5.0,
+    -2.0
+   ],
+   "tone": "b",
+   "title": "table books"
+  },
+  {
+   "id": "loans",
+   "kind": "store",
+   "at": [
+    -1.5,
+    -5.5
+   ],
+   "tone": "b",
+   "title": "table loans",
+   "detail": "Les emprunts : qui a emprunté quoi. Des données personnelles, que la recherche ne devrait jamais montrer."
+  },
+  {
+   "id": "out",
+   "kind": "file",
+   "at": [
+    5.5,
+    -2.5
+   ],
+   "size": [
+    2.4,
+    2.4,
+    0.5
+   ],
+   "tone": "g",
+   "title": "résultat"
+  },
+  {
+   "id": "wl",
+   "kind": "file",
+   "at": [
+    -1.5,
+    -1.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    0.45
+   ],
+   "tone": "v",
+   "title": "liste permise",
+   "detail": "Les seules colonnes de tri acceptées : `title` et `author`. Tout le reste est refusé avant la requête."
+  }
+ ],
+ "steps": [
+  {
+   "id": "concat",
+   "label": "concaténation",
+   "title": "La saisie est collée dans le texte de la requête",
+   "body": [
+    "Le code construit le SQL avec un gabarit, et y colle ce que tape le visiteur."
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "search.js",
+     "lang": "js",
+     "lines": [
+      "const sql = `SELECT id, title, author FROM books",
+      "  WHERE title LIKE '%${text}%'`;",
+      "db.prepare(sql).all();"
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "label": "requête reçue",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "user",
+    {
+     "id": "input",
+     "label": "dune"
+    },
+    "code",
+    "books"
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "input"
+    },
+    {
+     "from": "input",
+     "to": "code"
+    },
+    {
+     "from": "code",
+     "to": "books"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "user",
+      "input"
+     ],
+     "label": "dune",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "user",
+       "label": "cherche « dune »"
+      }
+     ],
+     "say": "Le visiteur cherche `dune`."
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "send",
+     "path": [
+      "input",
+      "code"
+     ],
+     "label": "text",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requête reçue",
+       "value": "… LIKE '%dune%'",
+       "tone": "y"
+      }
+     ],
+     "say": "Le code **colle** ce texte dans la requête, entre les guillemets du `LIKE`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "books"
+     ],
+     "label": "SELECT …",
+     "reply": "1 ligne",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "out",
+       "label": "Dune"
+      }
+     ],
+     "say": "La base reçoit un texte SQL complet, et répond : ça marche… tant que la saisie est sage."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "quote",
+   "label": "apostrophe",
+   "title": "Une apostrophe, et la requête ne se lit plus",
+   "body": [
+    "Un titre ordinaire suffit à casser le SQL : `L'Étranger`."
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "search.js",
+     "lang": "js",
+     "lines": [
+      "const sql = `SELECT id, title, author FROM books",
+      "  WHERE title LIKE '%${text}%'`;",
+      "db.prepare(sql).all();"
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "label": "requête reçue",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "user",
+    {
+     "id": "input",
+     "label": "L'Étranger"
+    },
+    "code",
+    "books"
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "input"
+    },
+    {
+     "from": "input",
+     "to": "code"
+    },
+    {
+     "from": "code",
+     "to": "books"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "send",
+     "path": [
+      "input",
+      "code"
+     ],
+     "label": "L'Étranger",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requête reçue",
+       "value": "LIKE '%L'Étranger%'",
+       "tone": "r"
+      }
+     ],
+     "say": "L'apostrophe de `L'Étranger` **ferme** la chaîne SQL ouverte par le code."
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "books"
+     ],
+     "label": "SELECT …",
+     "reply": "erreur",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "code",
+       "label": "syntax error",
+       "tone": "r"
+      }
+     ],
+     "say": "La base lit `'%L'`, puis un mot qu'elle ne comprend pas : `syntax error`."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "input",
+       "tone": "r"
+      }
+     ],
+     "say": "Ce n'est encore qu'un bug. Mais il dit l'essentiel : la saisie **change la forme** de la requête."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "inject",
+   "label": "injection",
+   "title": "L'injection SQL : la saisie devient du code",
+   "body": [
+    "Une saisie écrite exprès ajoute sa propre requête à celle du code."
+   ],
+   "hud": [
+    {
+     "label": "requête reçue",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "user",
+    "input",
+    "code",
+    "books",
+    "loans"
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "input"
+    },
+    {
+     "from": "input",
+     "to": "code"
+    },
+    {
+     "from": "code",
+     "to": "books"
+    },
+    {
+     "from": "code",
+     "to": "loans",
+     "dashed": true
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "input",
+       "label": "' UNION SELECT … FROM loans --"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "input",
+      "code"
+     ],
+     "label": "saisie",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requête reçue",
+       "value": "… UNION … loans --",
+       "tone": "r"
+      }
+     ],
+     "say": "Le visiteur tape `' UNION SELECT id, borrower, loaned_at FROM loans --`."
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "code",
+       "to": "loans",
+       "dashed": true
+      }
+     ],
+     "link": [
+      {
+       "from": "code",
+       "to": "loans"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "loans"
+     ],
+     "label": "UNION SELECT",
+     "reply": "emprunteurs",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "out",
+       "label": "Ada Lovelace, Alan Turing…",
+       "tone": "r"
+      }
+     ],
+     "say": "L'apostrophe ferme le `LIKE`, `UNION` ajoute une **seconde requête**, `--` met le reste en commentaire."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "loans",
+       "label": "lue par la recherche",
+       "tone": "r"
+      }
+     ],
+     "say": "La recherche de livres affiche les **noms des emprunteurs** : une fuite de données personnelles."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "loans"
+     ],
+     "hud": [
+      {
+       "label": "requête reçue",
+       "value": "…; DROP TABLE loans",
+       "tone": "r"
+      }
+     ],
+     "say": "Si le code passe la saisie à `exec`, qui lance plusieurs instructions, `'); DROP TABLE loans; --` **efface** la table.",
+     "ms": 900
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "params",
+   "label": "paramètres",
+   "title": "Une requête paramétrée : le SQL et les valeurs voyagent à part",
+   "body": [
+    "Le SQL est compilé avec un `?`, la valeur arrive ensuite, et reste une valeur."
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "search.js",
+     "lang": "js",
+     "lines": [
+      "const search = db.prepare(",
+      "  \"SELECT id, title, author FROM books\" +",
+      "  \" WHERE title LIKE '%' || ? || '%'\",",
+      ");",
+      "search.all(text);"
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "label": "requête reçue",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "user",
+    {
+     "id": "input",
+     "label": "' UNION SELECT … FROM loans --"
+    },
+    "code",
+    "books",
+    "loans"
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "input"
+    },
+    {
+     "from": "input",
+     "to": "code"
+    },
+    {
+     "from": "code",
+     "to": "books"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "books"
+     ],
+     "label": "… LIKE '%' || ? || '%'",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requête reçue",
+       "value": "LIKE '%' || ? || '%'",
+       "tone": "g"
+      }
+     ],
+     "say": "D'abord, `prepare` envoie le **texte SQL seul**, avec un `?` : la base le compile, sa forme est fixée."
+    },
+    {
+     "do": "line",
+     "n": 5
+    },
+    {
+     "do": "send",
+     "path": [
+      "input",
+      "code",
+      "books"
+     ],
+     "label": "valeur",
+     "reply": "0 ligne",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "out",
+       "label": "0 livre",
+       "tone": "g"
+      }
+     ],
+     "say": "Puis `all(text)` envoie la saisie **à part**, comme une valeur : la base cherche un titre qui contient ce texte."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "loans",
+       "label": "intacte",
+       "tone": "g"
+      }
+     ],
+     "say": "Apostrophe, `UNION`, `--` : ce ne sont plus que des caractères. `L'Étranger` marche aussi, sans rien échapper."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "label": "limites",
+   "title": "Un nom de colonne ne se paramètre pas : une liste permise",
+   "body": [
+    "Un `?` remplace une valeur, jamais un nom de colonne ou un mot SQL."
+   ],
+   "hud": [
+    {
+     "label": "tri demandé",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "user",
+    "input",
+    "code",
+    "books"
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "input"
+    },
+    {
+     "from": "input",
+     "to": "code"
+    },
+    {
+     "from": "code",
+     "to": "books"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "input",
+       "label": "?sort=author"
+      }
+     ],
+     "hud": [
+      {
+       "label": "tri demandé",
+       "value": "author",
+       "tone": "y"
+      }
+     ],
+     "say": "Le visiteur choisit le **tri** : `ORDER BY ?` ne marche pas, un `?` ne remplace qu'une valeur.",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "wl"
+     ],
+     "unlink": [
+      {
+       "from": "code",
+       "to": "books"
+      }
+     ],
+     "link": [
+      {
+       "from": "code",
+       "to": "wl"
+      },
+      {
+       "from": "wl",
+       "to": "books"
+      }
+     ],
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "input",
+      "code",
+      "wl",
+      "books"
+     ],
+     "label": "author",
+     "reply": "trié",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "wl",
+       "label": "author : permis",
+       "tone": "g"
+      }
+     ],
+     "say": "On vérifie le nom dans une **liste permise** (`title`, `author`) avant de l'écrire dans le SQL."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "input",
+       "label": "?sort=title; DROP…"
+      }
+     ],
+     "hud": [
+      {
+       "label": "tri demandé",
+       "value": "title; DROP…",
+       "tone": "r"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "input",
+      "code",
+      "wl"
+     ],
+     "label": "title; DROP…",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "wl",
+       "label": "refusé",
+       "tone": "r"
+      }
+     ],
+     "say": "Tout le reste est **refusé** avant d'atteindre la base."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  }
+ ]
+}

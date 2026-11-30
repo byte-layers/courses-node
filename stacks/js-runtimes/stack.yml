@@ -1,0 +1,16 @@
+title: "JavaScript hors du navigateur"
+description: "Ce qu'est un moteur JavaScript et l'hôte qui l'embarque, du navigateur à Node.js ; Node.js, Deno et Bun, trois runtimes pour le même langage ; pourquoi un serveur qui n'attend pas les entrées-sorties sert plusieurs requêtes à la fois ; puis le même script lancé dans la console du navigateur et avec Node.js, installé avec nvm."
+level: beginner
+tags: [javascript, nodejs, runtime, nvm]
+prerequisites: "Savoir ouvrir un terminal et y taper une commande, et avoir déjà vu un peu de JavaScript, par exemple avec la stack « Rendre une page interactive avec JavaScript » (javascript)."
+layers:
+  - title: "Comprendre"
+    summary: "Le moteur et son hôte, les trois runtimes, et les entrées-sorties non bloquantes"
+    contents:
+      - { slug: js-engine-runtime, role: read-first }
+      - { slug: node-bun-deno }
+      - { slug: blocking-io }
+  - title: "Essayer"
+    summary: "Le même script dans le navigateur puis avec Node.js, installé et versionné avec nvm"
+    contents:
+      - { slug: js-runtimes-lab }

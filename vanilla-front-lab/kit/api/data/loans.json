@@ -1,0 +1,6 @@
+[
+  { "id": 1, "title": "Dune", "borrower": "Karim", "dueDate": "2099-12-15", "returned": false },
+  { "id": 2, "title": "Fondation", "borrower": "Léa", "dueDate": "2026-11-20", "returned": false },
+  { "id": 3, "title": "Hypérion", "borrower": "Inès", "dueDate": "2026-11-02", "returned": true },
+  { "id": 4, "title": "La Main gauche de la nuit", "borrower": "Tom", "dueDate": "2026-10-28", "returned": false }
+]

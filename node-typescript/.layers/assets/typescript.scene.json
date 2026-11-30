@@ -1,0 +1,643 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-typescript",
+ "title": "TypeScript lancé par Node",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "ton code"
+  },
+  {
+   "tone": "g",
+   "label": "Node.js, passe"
+  },
+  {
+   "tone": "n",
+   "label": "tsc, hors de Node"
+  },
+  {
+   "tone": "r",
+   "label": "erreur"
+  }
+ ],
+ "entities": [
+  {
+   "id": "term",
+   "kind": "node",
+   "at": [
+    0.5,
+    8.5
+   ],
+   "tone": "i",
+   "title": "terminal",
+   "icon": ">_",
+   "detail": "On y lance `node` et `tsc`."
+  },
+  {
+   "id": "ts",
+   "kind": "file",
+   "at": [
+    3.0,
+    5.0
+   ],
+   "tone": "y",
+   "title": "emprunt.ts",
+   "detail": "Un fichier **TypeScript** : du JavaScript avec des annotations de types (`: string`, `type Emprunt = …`)."
+  },
+  {
+   "id": "node",
+   "kind": "layer",
+   "at": [
+    -0.5,
+    -2.5
+   ],
+   "size": [
+    5.6,
+    5.6,
+    0.55
+   ],
+   "tone": "g",
+   "title": "Node.js 24",
+   "detail": "Depuis Node 22.18 et 23.6, Node lance un fichier `.ts` simple sans réglage."
+  },
+  {
+   "id": "strip",
+   "kind": "node",
+   "in": "node",
+   "at": [
+    -0.6,
+    1.8,
+    0.55
+   ],
+   "tone": "b",
+   "title": "effaceur de types",
+   "detail": "Node **efface** les annotations de types (il les remplace par des espaces) : il ne les **vérifie** pas."
+  },
+  {
+   "id": "v8",
+   "kind": "node",
+   "in": "node",
+   "at": [
+    0.6,
+    -1.8,
+    0.55
+   ],
+   "tone": "v",
+   "title": "V8",
+   "icon": "JS",
+   "detail": "V8 reçoit du JavaScript ordinaire, comme pour un fichier `.js`."
+  },
+  {
+   "id": "tsc",
+   "kind": "program",
+   "at": [
+    10.0,
+    -2.0
+   ],
+   "tone": "n",
+   "title": "tsc",
+   "note": "paquet typescript",
+   "detail": "**`tsc`**, le compilateur de TypeScript, installé avec `npm install --save-dev typescript`. Avec `--noEmit`, il vérifie les types sans rien écrire."
+  }
+ ],
+ "steps": [
+  {
+   "id": "lancer",
+   "label": "node fichier.ts",
+   "title": "Node 24 lance un fichier .ts directement",
+   "body": [
+    "Pas de compilation à part : `node emprunt.ts` efface les types et exécute le JavaScript qui reste."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "ts",
+    "node",
+    "strip",
+    "v8"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "ts"
+    },
+    {
+     "from": "ts",
+     "to": "strip"
+    },
+    {
+     "from": "strip",
+     "to": "v8"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "emprunt.ts",
+     "lang": "js",
+     "lines": [
+      "type Emprunt = { livre: string; jours: number };",
+      "",
+      "function statut(e: Emprunt): string {",
+      "  return e.jours < 0 ? \"en retard\" : \"en cours\";",
+      "}",
+      "",
+      "const dune: Emprunt = { livre: \"Dune\", jours: 21 };",
+      "console.log(dune.livre, statut(dune));"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "node emprunt.ts"
+    },
+    {
+     "do": "send",
+     "path": [
+      "term",
+      "ts"
+     ],
+     "label": "node emprunt.ts",
+     "explain": [
+      "Tu lances le fichier `.ts` avec `node`, comme un `.js`."
+     ]
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "ts",
+      "strip"
+     ],
+     "label": "TypeScript",
+     "kind": "read",
+     "explain": [
+      "Node voit l'extension `.ts` : il passe le fichier à son **effaceur de types**."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "strip",
+       "label": "efface : type, : string…"
+      }
+     ],
+     "say": "Le `type Emprunt` et les annotations `: string`, `: Emprunt` sont remplacés par des espaces."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "send",
+     "path": [
+      "strip",
+      "v8"
+     ],
+     "label": "JavaScript",
+     "explain": [
+      "Il reste du JavaScript ordinaire, que V8 exécute."
+     ],
+     "tone": "v"
+    },
+    {
+     "do": "output",
+     "text": "Dune en cours"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "Dune en cours"
+      }
+     ],
+     "say": "Le résultat est celui du même code écrit en `.js` : les types n'ont rien changé à l'exécution."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "efface",
+   "label": "Pas vérifiés",
+   "title": "Effacés, pas vérifiés : une erreur de type passe",
+   "body": [
+    "Node ne lit pas les types : une valeur du mauvais type s'exécute sans un mot."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "ts",
+    "node",
+    "strip",
+    "v8"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "ts"
+    },
+    {
+     "from": "ts",
+     "to": "strip"
+    },
+    {
+     "from": "strip",
+     "to": "v8"
+    }
+   ],
+   "hud": [
+    {
+     "label": "erreur de type",
+     "value": "non signalée"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "emprunt.ts",
+     "lang": "js",
+     "lines": [
+      "type Emprunt = { livre: string; jours: number };",
+      "",
+      "function statut(e: Emprunt): string {",
+      "  return e.jours < 0 ? \"en retard\" : \"en cours\";",
+      "}",
+      "",
+      "const dune: Emprunt = { livre: \"Dune\", jours: 21 };",
+      "console.log(dune.livre, statut(dune));"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 7
+    },
+    {
+     "do": "edit",
+     "n": 7,
+     "text": "const dune: Emprunt = { livre: \"Dune\", jours: \"21\" };"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ts",
+       "tone": "r",
+       "label": "jours : un texte"
+      }
+     ],
+     "hud": [
+      {
+       "label": "erreur de type",
+       "value": "non signalée",
+       "tone": "r"
+      }
+     ],
+     "say": "Tu écris `jours: \"21\"`, un texte, alors que le type `Emprunt` demande un nombre."
+    },
+    {
+     "do": "type",
+     "text": "node emprunt.ts"
+    },
+    {
+     "do": "send",
+     "path": [
+      "ts",
+      "strip",
+      "v8"
+     ],
+     "label": "efface, exécute",
+     "kind": "read",
+     "explain": [
+      "Node efface les types…",
+      "… et exécute : il n'a jamais comparé `\"21\"` au type `number`."
+     ],
+     "tone": "r"
+    },
+    {
+     "do": "output",
+     "text": "Dune en cours"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "v8",
+       "label": "aucune erreur"
+      }
+     ],
+     "say": "Aucune erreur : `\"21\" < 0` vaut `false` en JavaScript. Le bug passe, et sortira plus tard, ailleurs."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "tsc",
+   "label": "tsc --noEmit",
+   "title": "tsc --noEmit vérifie les types, sans rien exécuter",
+   "body": [
+    "La vérification est le travail de `tsc`, l'outil du paquet `typescript` : il lit les types et signale chaque incohérence."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    {
+     "id": "ts",
+     "tone": "r",
+     "label": "jours : un texte"
+    },
+    "node",
+    "strip",
+    "v8",
+    "tsc"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "ts"
+    },
+    {
+     "from": "ts",
+     "to": "strip"
+    },
+    {
+     "from": "strip",
+     "to": "v8"
+    },
+    {
+     "from": "ts",
+     "to": "tsc"
+    }
+   ],
+   "hud": [
+    {
+     "label": "erreur de type",
+     "value": "?"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "npx tsc --noEmit --types node emprunt.ts"
+    },
+    {
+     "do": "send",
+     "path": [
+      "ts",
+      "tsc"
+     ],
+     "label": "types",
+     "kind": "read",
+     "explain": [
+      "`tsc` lit le fichier et compare chaque valeur à son type ; `--noEmit` : il n'écrit aucun fichier."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "emprunt.ts(7,40): error TS2322:"
+    },
+    {
+     "do": "output",
+     "text": "Type 'string' is not assignable to type 'number'."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "tsc",
+       "label": "1 erreur",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "erreur de type",
+       "value": "TS2322",
+       "tone": "r"
+      }
+     ],
+     "say": "Ligne 7 : `tsc` signale le texte rangé dans un nombre, et rend un code de sortie **non nul**."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ts",
+       "tone": "y",
+       "label": null
+      }
+     ],
+     "say": "Tu remets le nombre `21`, et tu relances la même commande."
+    },
+    {
+     "do": "send",
+     "path": [
+      "ts",
+      "tsc"
+     ],
+     "label": "types",
+     "kind": "read",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "tsc",
+       "label": "0 erreur",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "erreur de type",
+       "value": "aucune",
+       "tone": "g"
+      }
+     ],
+     "say": "Plus rien à signaler : `tsc` se tait et rend `0`. On le lance avant de livrer, ou dans un script npm."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "refus",
+   "label": "Ce que Node refuse",
+   "title": "enum, paramètres de constructeur : Node refuse",
+   "body": [
+    "Node sait seulement **effacer**. Ce qui demande de **générer** du JavaScript (un `enum`) est refusé au lancement."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "ts",
+    "node",
+    "strip",
+    "v8"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "ts"
+    },
+    {
+     "from": "ts",
+     "to": "strip"
+    },
+    {
+     "from": "strip",
+     "to": "v8"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "statut.ts",
+     "lang": "js",
+     "lines": [
+      "enum Statut { EnCours, EnRetard }",
+      "console.log(Statut.EnRetard);"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "type",
+     "text": "node statut.ts"
+    },
+    {
+     "do": "send",
+     "path": [
+      "ts",
+      "strip"
+     ],
+     "label": "enum",
+     "kind": "read",
+     "explain": [
+      "Un `enum` n'est pas qu'une annotation : il devient un vrai objet en JavaScript."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "strip",
+       "label": "ne sait pas générer",
+       "tone": "r"
+      }
+     ],
+     "say": "L'effaceur ne peut pas le remplacer par des espaces : il faudrait écrire du code à la place."
+    },
+    {
+     "do": "output",
+     "text": "SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]:"
+    },
+    {
+     "do": "output",
+     "text": "TypeScript enum is not supported in strip-only mode"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ts",
+       "label": "\"en-cours\" | \"en-retard\""
+      }
+     ],
+     "say": "Même refus pour `constructor(public titre: string)` et pour `namespace`. À la place : une union de textes, des champs écrits."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

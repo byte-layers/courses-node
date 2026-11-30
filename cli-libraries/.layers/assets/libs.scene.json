@@ -1,0 +1,643 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "cli-libraries-libs",
+ "title": "Les bibliothèques d'un outil en ligne de commande",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "votre outil"
+  },
+  {
+   "tone": "b",
+   "label": "bibliothèque npm"
+  },
+  {
+   "tone": "y",
+   "label": "donnée"
+  },
+  {
+   "tone": "r",
+   "label": "problème"
+  }
+ ],
+ "entities": [
+  {
+   "id": "prog",
+   "kind": "program",
+   "at": [
+    -2.0,
+    2.0
+   ],
+   "tone": "v",
+   "title": "import.mjs",
+   "detail": "L'outil : il lit des arguments, des fichiers CSV, et écrit un JSON."
+  },
+  {
+   "id": "native",
+   "kind": "program",
+   "at": [
+    -6.0,
+    -2.0
+   ],
+   "tone": "n",
+   "title": "util.parseArgs",
+   "label": "livré avec Node",
+   "detail": "`util.parseArgs` est dans Node : rien à installer, mais l'aide et les messages d'erreur sont à écrire."
+  },
+  {
+   "id": "cmd",
+   "kind": "program",
+   "at": [
+    -1.5,
+    -6.5
+   ],
+   "tone": "b",
+   "title": "commander",
+   "label": "1 paquet",
+   "detail": "**commander** décrit arguments et options, et en déduit `--help`, les valeurs permises et les messages d'erreur."
+  },
+  {
+   "id": "line",
+   "kind": "file",
+   "at": [
+    -4.5,
+    4.5
+   ],
+   "size": [
+    2.6,
+    2.6,
+    0.5
+   ],
+   "tone": "y",
+   "title": "ligne 4",
+   "label": "\"Le Seigneur des anneaux, tome 1\",…",
+   "detail": "Un titre qui contient une virgule est entouré de **guillemets**, comme le prévoit le format CSV."
+  },
+  {
+   "id": "f1",
+   "kind": "file",
+   "at": [
+    3.0,
+    6.0
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "r",
+   "title": "\"Le Seigneur des anneaux"
+  },
+  {
+   "id": "f2",
+   "kind": "file",
+   "at": [
+    5.0,
+    4.0
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "r",
+   "title": "tome 1\""
+  },
+  {
+   "id": "f3",
+   "kind": "file",
+   "at": [
+    7.0,
+    2.0
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "y",
+   "title": "J. R. R. Tolkien"
+  },
+  {
+   "id": "f4",
+   "kind": "file",
+   "at": [
+    9.0,
+    0.0
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "y",
+   "title": "2026-11-04"
+  },
+  {
+   "id": "f5",
+   "kind": "file",
+   "at": [
+    11.0,
+    -2.0
+   ],
+   "size": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tone": "y",
+   "title": "C-1042"
+  },
+  {
+   "id": "csvp",
+   "kind": "program",
+   "at": [
+    -1.5,
+    -6.5
+   ],
+   "tone": "b",
+   "title": "csv-parse",
+   "label": "1 paquet",
+   "detail": "**csv-parse** suit le format CSV : guillemets, BOM, fins de ligne Windows, plusieurs séparateurs."
+  },
+  {
+   "id": "human",
+   "kind": "actor",
+   "at": [
+    -8.0,
+    2.0
+   ],
+   "label": "vous, au clavier"
+  },
+  {
+   "id": "pipe",
+   "kind": "node",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "tone": "n",
+   "title": "fichier, autre script",
+   "icon": ">_",
+   "detail": "Quand la sortie part dans un fichier ou un autre programme, `process.stdout.isTTY` ne vaut pas `true`."
+  },
+  {
+   "id": "colors",
+   "kind": "program",
+   "at": [
+    -0.5,
+    -6.5
+   ],
+   "tone": "b",
+   "title": "picocolors",
+   "detail": "**picocolors** colore le texte seulement quand la sortie est un terminal."
+  },
+  {
+   "id": "nm",
+   "kind": "store",
+   "at": [
+    4.5,
+    -0.5
+   ],
+   "tone": "n",
+   "title": "node_modules",
+   "detail": "Chaque dépendance, et les dépendances de ses dépendances, s'installe ici."
+  }
+ ],
+ "steps": [
+  {
+   "id": "args",
+   "label": "arguments",
+   "title": "Lire les arguments : à la main ou décrits à une bibliothèque",
+   "body": [
+    "`util.parseArgs` découpe les options ; commander ajoute l'aide, les valeurs permises et les messages."
+   ],
+   "labels": "left",
+   "show": [
+    "prog",
+    "native"
+   ],
+   "links": [
+    {
+     "from": "native",
+     "to": "prog"
+    }
+   ],
+   "hud": [
+    {
+     "label": "--help",
+     "value": "à écrire"
+    },
+    {
+     "label": "--sort auteur",
+     "value": "à vérifier"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "native",
+      "prog"
+     ],
+     "label": "options",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "USAGE écrit à la main"
+      }
+     ],
+     "say": "Avec `util.parseArgs`, Node découpe `--sort date` : le texte de l'aide et la liste des valeurs permises restent à écrire."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "show": [
+      "cmd"
+     ],
+     "link": [
+      {
+       "from": "cmd",
+       "to": "prog"
+      }
+     ],
+     "set": [
+      {
+       "id": "native",
+       "dim": true
+      }
+     ],
+     "unlink": [
+      {
+       "from": "native",
+       "to": "prog"
+      }
+     ],
+     "say": "Avec **commander**, on décrit l'argument et l'option une fois…"
+    },
+    {
+     "do": "send",
+     "path": [
+      "cmd",
+      "prog"
+     ],
+     "label": "opts()",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "--help",
+       "value": "généré",
+       "tone": "g"
+      },
+      {
+       "label": "--sort auteur",
+       "value": "refusé : code 1",
+       "tone": "g"
+      }
+     ],
+     "set": [
+      {
+       "id": "prog",
+       "label": "program.opts()"
+      }
+     ],
+     "say": "…et il en déduit `--help`, refuse `--sort auteur`, et sort en code 1 avec un message."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "csv",
+   "label": "CSV",
+   "title": "Un CSV ne se coupe pas aux virgules",
+   "body": [
+    "Une virgule entre guillemets fait partie du champ : `split(\",\")` coupe le titre en deux, csv-parse le garde."
+   ],
+   "labels": "above",
+   "show": [
+    "line",
+    {
+     "id": "prog",
+     "label": "split(\",\")"
+    }
+   ],
+   "links": [
+    {
+     "from": "line",
+     "to": "prog"
+    }
+   ],
+   "hud": [
+    {
+     "label": "champs",
+     "value": "—"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "line",
+      "prog"
+     ],
+     "label": "ligne 4",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5"
+     ],
+     "hud": [
+      {
+       "label": "champs",
+       "value": "5 au lieu de 4",
+       "tone": "r"
+      }
+     ],
+     "say": "`split(\",\")` coupe à **chaque** virgule, même celle du titre."
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "f2"
+     ],
+     "show": [
+      "csvp"
+     ],
+     "link": [
+      {
+       "from": "csvp",
+       "to": "prog"
+      }
+     ],
+     "set": [
+      {
+       "id": "f1",
+       "title": "Le Seigneur des anneaux, tome 1",
+       "tone": "y"
+      },
+      {
+       "id": "prog",
+       "label": "parse()"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs",
+       "value": "4",
+       "tone": "g"
+      }
+     ],
+     "say": "**csv-parse** lit le format : la virgule entre guillemets reste dans le titre.",
+     "ms": 900
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "tty",
+   "label": "terminal ou pas",
+   "title": "Des couleurs et des questions, seulement pour un humain",
+   "body": [
+    "Un outil qui colore ou qui pose des questions doit savoir si un humain le lit : `process.stdout.isTTY`."
+   ],
+   "labels": "left",
+   "show": [
+    "human",
+    {
+     "id": "prog",
+     "label": null
+    },
+    "colors",
+    "pipe"
+   ],
+   "links": [
+    {
+     "from": "human",
+     "to": "prog"
+    },
+    {
+     "from": "colors",
+     "to": "prog"
+    },
+    {
+     "from": "prog",
+     "to": "pipe"
+    }
+   ],
+   "hud": [
+    {
+     "label": "isTTY",
+     "value": "—"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "prog",
+      "human"
+     ],
+     "label": "3 rejetées",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "isTTY",
+       "value": "true : couleurs",
+       "tone": "g"
+      }
+     ],
+     "set": [
+      {
+       "id": "human",
+       "label": "lit en rouge"
+      }
+     ],
+     "say": "Lancé dans un terminal, `isTTY` vaut `true` : picocolors envoie le rouge, l'humain le voit."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "prog",
+      "pipe"
+     ],
+     "label": "texte brut",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "isTTY",
+       "value": "undefined : texte brut",
+       "tone": "n"
+      }
+     ],
+     "set": [
+      {
+       "id": "pipe",
+       "label": "rien à répondre"
+      }
+     ],
+     "say": "Sortie redirigée vers un fichier, `isTTY` vaut `undefined` : pas de codes de couleur dans le fichier, et pas de question à laquelle personne ne répondrait."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "label": "le coût",
+   "title": "Une dépendance s'installe avec les siennes",
+   "body": [
+    "Mesuré pour une seule bibliothèque : commander, 1 paquet ; yargs, 15 ; @clack/prompts, 6."
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "prog",
+     "label": null
+    },
+    "nm"
+   ],
+   "links": [
+    {
+     "from": "nm",
+     "to": "prog"
+    }
+   ],
+   "hud": [
+    {
+     "label": "paquets",
+     "value": "0"
+    },
+    {
+     "label": "node_modules",
+     "value": "0"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "cmd"
+     ],
+     "link": [
+      {
+       "from": "cmd",
+       "to": "nm"
+      }
+     ],
+     "hud": [
+      {
+       "label": "paquets",
+       "value": "1"
+      },
+      {
+       "label": "node_modules",
+       "value": "236 Ko"
+      }
+     ],
+     "say": "`npm install commander` : un seul paquet, 236 Ko."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "cmd",
+       "title": "yargs",
+       "label": "15 paquets"
+      }
+     ],
+     "hud": [
+      {
+       "label": "paquets",
+       "value": "15",
+       "tone": "r"
+      },
+      {
+       "label": "node_modules",
+       "value": "924 Ko",
+       "tone": "r"
+      }
+     ],
+     "say": "`npm install yargs` à la place : yargs et 14 autres paquets, 924 Ko, à mettre à jour et à surveiller."
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "vaut le coup ?"
+      }
+     ],
+     "say": "Ce n'est pas un défaut : c'est un prix. Il se paie quand la bibliothèque fait ce qu'on écrirait mal soi-même."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

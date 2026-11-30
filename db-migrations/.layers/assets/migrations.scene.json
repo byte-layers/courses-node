@@ -1,0 +1,794 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-db-migrations",
+ "title": "Les migrations",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "migration"
+  },
+  {
+   "tone": "v",
+   "label": "outil de migration"
+  },
+  {
+   "tone": "b",
+   "label": "base de données"
+  },
+  {
+   "tone": "g",
+   "label": "appliquée"
+  },
+  {
+   "tone": "r",
+   "label": "manque, a changé"
+  }
+ ],
+ "entities": [
+  {
+   "id": "code",
+   "kind": "program",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "tone": "v",
+   "title": "application v3",
+   "detail": "La nouvelle version du code lit la colonne `isbn`."
+  },
+  {
+   "id": "dev",
+   "kind": "store",
+   "at": [
+    -6.0,
+    2.0
+   ],
+   "tone": "b",
+   "title": "base",
+   "sub": "votre poste"
+  },
+  {
+   "id": "test",
+   "kind": "store",
+   "at": [
+    -2.0,
+    -2.0
+   ],
+   "tone": "b",
+   "sub": "recette"
+  },
+  {
+   "id": "prod",
+   "kind": "store",
+   "at": [
+    2.0,
+    -6.0
+   ],
+   "tone": "b",
+   "sub": "production"
+  },
+  {
+   "id": "m1",
+   "kind": "file",
+   "at": [
+    0.0,
+    8.0
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "y",
+   "title": "001-create.sql",
+   "detail": "Une **migration** : un fichier SQL numéroté, qui fait passer le schéma d'un état au suivant."
+  },
+  {
+   "id": "m2",
+   "kind": "file",
+   "at": [
+    2.0,
+    6.0
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "y",
+   "title": "002-add-isbn.sql"
+  },
+  {
+   "id": "m3",
+   "kind": "file",
+   "at": [
+    4.0,
+    4.0
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "y",
+   "title": "003-add-returned-at.sql"
+  },
+  {
+   "id": "m4",
+   "kind": "file",
+   "at": [
+    6.0,
+    2.0
+   ],
+   "size": [
+    1.8,
+    1.8,
+    0.45
+   ],
+   "tone": "y",
+   "title": "004-index-title.sql"
+  },
+  {
+   "id": "runner",
+   "kind": "node",
+   "at": [
+    -1.0,
+    1.0
+   ],
+   "tone": "v",
+   "title": "migrate.js",
+   "detail": "Le programme qui lit le dossier, compare avec la table de suivi, et applique ce qui manque, dans l'ordre."
+  },
+  {
+   "id": "db",
+   "kind": "store",
+   "at": [
+    -5.5,
+    -3.5
+   ],
+   "tone": "b",
+   "title": "base",
+   "sub": "table migrations",
+   "detail": "La table `migrations` note chaque fichier appliqué : son nom, la date, et une empreinte de son contenu."
+  }
+ ],
+ "steps": [
+  {
+   "id": "drift",
+   "label": "dérive",
+   "title": "Le code change, les bases ne suivent pas toutes",
+   "body": [
+    "Trois bases, trois états du schéma : la nouvelle version ne marche que sur l'une d'elles."
+   ],
+   "hud": [
+    {
+     "label": "schéma attendu",
+     "value": "v3 : avec isbn"
+    }
+   ],
+   "show": [
+    "code",
+    {
+     "id": "dev",
+     "label": "v3"
+    },
+    {
+     "id": "test",
+     "label": "v2"
+    },
+    {
+     "id": "prod",
+     "label": "v1"
+    }
+   ],
+   "links": [
+    {
+     "from": "code",
+     "to": "dev"
+    },
+    {
+     "from": "code",
+     "to": "test"
+    },
+    {
+     "from": "code",
+     "to": "prod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "dev"
+     ],
+     "label": "SELECT isbn",
+     "reply": "ok",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "dev",
+       "tone": "g"
+      }
+     ],
+     "say": "Sur votre poste, vous avez ajouté la colonne `isbn` **à la main** : le code marche."
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "prod"
+     ],
+     "label": "SELECT isbn",
+     "reply": "erreur",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prod",
+       "tone": "r",
+       "label": "v1 : pas d'isbn"
+      }
+     ],
+     "say": "En production, personne ne l'a ajoutée : `no such column: isbn`."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "test",
+       "label": "v2 ? v3 ?"
+      }
+     ],
+     "say": "Qui a lancé quoi, sur quelle base ? Sans trace, **personne ne sait** dans quel état est chaque schéma."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "principle",
+   "label": "le principe",
+   "title": "Des scripts numérotés, et une table qui note ce qui est fait",
+   "body": [
+    "Le programme de migration applique, dans l'ordre, les fichiers que la base n'a pas encore vus."
+   ],
+   "hud": [
+    {
+     "label": "appliquées",
+     "value": "001, 002"
+    }
+   ],
+   "show": [
+    {
+     "id": "m1",
+     "tone": "g"
+    },
+    {
+     "id": "m2",
+     "tone": "g"
+    },
+    {
+     "id": "m3",
+     "dim": true
+    },
+    "runner",
+    "db"
+   ],
+   "links": [
+    {
+     "from": "m1",
+     "to": "runner"
+    },
+    {
+     "from": "m2",
+     "to": "runner"
+    },
+    {
+     "from": "runner",
+     "to": "db"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m3",
+       "dim": false
+      }
+     ],
+     "link": [
+      {
+       "from": "m3",
+       "to": "runner"
+      }
+     ],
+     "say": "Une nouvelle migration arrive dans le dossier : `003-add-returned-at.sql`.",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "runner",
+      "db"
+     ],
+     "label": "SELECT … migrations",
+     "reply": "001, 002",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "runner",
+       "label": "manque : 003"
+      }
+     ],
+     "say": "`migrate.js` demande à la base ce qui est **déjà appliqué** : 001 et 002."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m3",
+      "runner",
+      "db"
+     ],
+     "label": "ALTER TABLE loans …",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m3",
+       "tone": "g"
+      }
+     ],
+     "say": "Il applique **seulement 003**, dans une transaction : tout le fichier passe, ou rien."
+    },
+    {
+     "do": "send",
+     "path": [
+      "runner",
+      "db"
+     ],
+     "label": "INSERT INTO migrations",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "appliquées",
+       "value": "001, 002, 003",
+       "tone": "g"
+      }
+     ],
+     "say": "Puis il le **note** dans la table. Relancé, il n'a plus rien à faire ; sur une base vide, il rejoue tout, dans l'ordre."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "never-edit",
+   "label": "jamais modifier",
+   "title": "Une migration passée ne se modifie pas : on en écrit une nouvelle",
+   "body": [
+    "La table garde l'empreinte de chaque fichier ; un fichier qui a changé est refusé."
+   ],
+   "hud": [
+    {
+     "label": "appliquées",
+     "value": "001, 002, 003"
+    }
+   ],
+   "show": [
+    {
+     "id": "m1",
+     "tone": "g"
+    },
+    {
+     "id": "m2",
+     "tone": "g"
+    },
+    {
+     "id": "m3",
+     "tone": "g"
+    },
+    "runner",
+    "db"
+   ],
+   "links": [
+    {
+     "from": "m1",
+     "to": "runner"
+    },
+    {
+     "from": "m2",
+     "to": "runner"
+    },
+    {
+     "from": "m3",
+     "to": "runner"
+    },
+    {
+     "from": "runner",
+     "to": "db"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m2",
+       "tone": "r",
+       "label": "modifié"
+      }
+     ],
+     "say": "On ajoute un index en **modifiant** `002`, déjà appliqué sur toutes les bases.",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "runner",
+      "db"
+     ],
+     "label": "empreintes ?",
+     "reply": "002 : a3f9…",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "runner",
+       "label": "002 a changé : stop",
+       "tone": "r"
+      }
+     ],
+     "say": "`migrate.js` compare l'**empreinte** du fichier à celle notée : elles diffèrent. Il refuse, et sort en erreur."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "db",
+       "label": "sans l'index"
+      }
+     ],
+     "say": "Sans ce contrôle, rien ne se passerait : 002 est noté appliqué. Les bases existantes n'auraient **jamais** l'index, les nouvelles si."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m2",
+       "tone": "g",
+       "label": null
+      },
+      {
+       "id": "runner",
+       "label": null,
+       "tone": "v"
+      }
+     ],
+     "show": [
+      "m4"
+     ],
+     "link": [
+      {
+       "from": "m4",
+       "to": "runner"
+      }
+     ],
+     "say": "Le bon geste : remettre 002 tel quel, et écrire la modification dans **004**.",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "m4",
+      "runner",
+      "db"
+     ],
+     "label": "CREATE INDEX …",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m4",
+       "tone": "g"
+      },
+      {
+       "id": "db",
+       "label": "avec l'index"
+      }
+     ],
+     "hud": [
+      {
+       "label": "appliquées",
+       "value": "001 à 004",
+       "tone": "g"
+      }
+     ],
+     "say": "004 s'applique partout de la même façon : toutes les bases arrivent au **même schéma**."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "label": "les outils",
+   "title": "Flyway, Liquibase, Knex, TypeORM : le même mécanisme",
+   "body": [
+    "Chaque outil a ses fichiers et sa table de suivi ; le principe ne change pas."
+   ],
+   "hud": [
+    {
+     "label": "outil",
+     "value": "à la main"
+    },
+    {
+     "label": "table de suivi",
+     "value": "migrations"
+    }
+   ],
+   "show": [
+    {
+     "id": "m1",
+     "tone": "g"
+    },
+    {
+     "id": "m2",
+     "tone": "g"
+    },
+    {
+     "id": "m3",
+     "tone": "g"
+    },
+    "runner",
+    "db"
+   ],
+   "links": [
+    {
+     "from": "m1",
+     "to": "runner"
+    },
+    {
+     "from": "m2",
+     "to": "runner"
+    },
+    {
+     "from": "m3",
+     "to": "runner"
+    },
+    {
+     "from": "runner",
+     "to": "db"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "runner",
+       "title": "Flyway"
+      },
+      {
+       "id": "m1",
+       "title": "V1__create.sql"
+      },
+      {
+       "id": "m2",
+       "title": "V2__add_isbn.sql"
+      },
+      {
+       "id": "m3",
+       "title": "V3__add_returned_at.sql"
+      },
+      {
+       "id": "db",
+       "sub": "flyway_schema_history"
+      }
+     ],
+     "hud": [
+      {
+       "label": "outil",
+       "value": "Flyway",
+       "tone": "v"
+      },
+      {
+       "label": "table de suivi",
+       "value": "flyway_schema_history",
+       "tone": "v"
+      }
+     ],
+     "say": "**Flyway** (Java, mais pour toute appli) : des fichiers `V1__…sql`, une table d'historique avec un checksum.",
+     "ms": 800
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "runner",
+       "title": "Liquibase"
+      },
+      {
+       "id": "m1",
+       "title": "changelog.xml"
+      },
+      {
+       "id": "m2",
+       "title": "changeset 2"
+      },
+      {
+       "id": "m3",
+       "title": "changeset 3"
+      },
+      {
+       "id": "db",
+       "sub": "DATABASECHANGELOG"
+      }
+     ],
+     "hud": [
+      {
+       "label": "outil",
+       "value": "Liquibase",
+       "tone": "v"
+      },
+      {
+       "label": "table de suivi",
+       "value": "DATABASECHANGELOG",
+       "tone": "v"
+      }
+     ],
+     "say": "**Liquibase** : des *changesets* en SQL, XML ou YAML, une table `DATABASECHANGELOG` avec une empreinte.",
+     "ms": 800
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "runner",
+       "title": "knex migrate"
+      },
+      {
+       "id": "m1",
+       "title": "…_create_books.mjs"
+      },
+      {
+       "id": "m2",
+       "title": "…_add_isbn.mjs"
+      },
+      {
+       "id": "m3",
+       "title": "…_add_returned_at.mjs"
+      },
+      {
+       "id": "db",
+       "sub": "knex_migrations"
+      }
+     ],
+     "hud": [
+      {
+       "label": "outil",
+       "value": "Knex",
+       "tone": "v"
+      },
+      {
+       "label": "table de suivi",
+       "value": "knex_migrations",
+       "tone": "v"
+      }
+     ],
+     "say": "**Knex** : des migrations en JavaScript (`up`, `down`), une table `knex_migrations`, sans empreinte.",
+     "ms": 800
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "runner",
+       "title": "typeorm migration"
+      },
+      {
+       "id": "m1",
+       "title": "…-CreateBooks.js"
+      },
+      {
+       "id": "m2",
+       "title": "…-AddIsbn.js"
+      },
+      {
+       "id": "m3",
+       "title": "…-AddReturnedAt.js"
+      },
+      {
+       "id": "db",
+       "sub": "migrations"
+      }
+     ],
+     "hud": [
+      {
+       "label": "outil",
+       "value": "TypeORM",
+       "tone": "v"
+      },
+      {
+       "label": "table de suivi",
+       "value": "migrations",
+       "tone": "v"
+      }
+     ],
+     "say": "**TypeORM** : des classes `up` / `down`, qu'il sait **générer** en comparant vos entités à la base.",
+     "ms": 800
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  }
+ ]
+}

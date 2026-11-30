@@ -1,0 +1,673 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-modules",
+ "title": "Les modules",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "ton code"
+  },
+  {
+   "tone": "b",
+   "label": "module de Node"
+  },
+  {
+   "tone": "g",
+   "label": "Node.js, ça marche"
+  },
+  {
+   "tone": "r",
+   "label": "ça casse"
+  }
+ ],
+ "entities": [
+  {
+   "id": "index",
+   "kind": "file",
+   "at": [
+    2.5,
+    5.5
+   ],
+   "tone": "y",
+   "title": "index.js",
+   "detail": "Le fichier qu'on lance : il **importe** ce dont il a besoin."
+  },
+  {
+   "id": "calc",
+   "kind": "file",
+   "at": [
+    -3.5,
+    2.5
+   ],
+   "tone": "y",
+   "title": "calc.js",
+   "label": "export function ajouter",
+   "detail": "Un **module** : un fichier qui **exporte** une fonction pour d'autres fichiers."
+  },
+  {
+   "id": "pkg",
+   "kind": "file",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "tone": "n",
+   "title": "package.json",
+   "detail": "Le fichier de description du projet. Son champ `\"type\"` dit à Node comment lire les fichiers `.js`."
+  },
+  {
+   "id": "node",
+   "kind": "node",
+   "at": [
+    -4.0,
+    -6.0
+   ],
+   "tone": "g",
+   "title": "Node.js",
+   "detail": "Node lit le fichier lancé, puis chaque module qu'il importe, une seule fois chacun."
+  },
+  {
+   "id": "os",
+   "kind": "program",
+   "at": [
+    0.5,
+    -1.5
+   ],
+   "tone": "b",
+   "title": "node:os",
+   "detail": "Un **module intégré** à Node : rien à installer, le préfixe `node:` le désigne."
+  },
+  {
+   "id": "fs",
+   "kind": "program",
+   "at": [
+    2.5,
+    -3.5
+   ],
+   "tone": "b",
+   "title": "node:fs",
+   "detail": "Le module des fichiers : lire, écrire, lister."
+  },
+  {
+   "id": "icjs",
+   "kind": "file",
+   "at": [
+    2.5,
+    5.5
+   ],
+   "tone": "y",
+   "title": "index.cjs",
+   "detail": "L'extension `.cjs` force le **CommonJS**, quel que soit `\"type\"`."
+  },
+  {
+   "id": "ccjs",
+   "kind": "file",
+   "at": [
+    -3.5,
+    2.5
+   ],
+   "tone": "y",
+   "title": "calc.cjs",
+   "label": "module.exports",
+   "detail": "En CommonJS, on exporte en remplissant l'objet `module.exports`."
+  }
+ ],
+ "steps": [
+  {
+   "id": "import",
+   "label": "import, export",
+   "title": "calc.js exporte, index.js importe",
+   "body": [
+    "Un module exporte ce qu'il veut partager ; un autre fichier l'importe par son chemin."
+   ],
+   "labels": "left",
+   "show": [
+    "index",
+    "calc",
+    "node"
+   ],
+   "links": [
+    {
+     "from": "index",
+     "to": "calc"
+    },
+    {
+     "from": "node",
+     "to": "index",
+     "dashed": true
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "ide",
+     "title": "projet",
+     "files": [
+      "index.js",
+      "calc.js",
+      "package.json"
+     ],
+     "lang": "js",
+     "lines": [
+      "import { ajouter } from \"./calc.js\";",
+      "",
+      "console.log(ajouter(2, 3));"
+     ],
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "index",
+      "calc"
+     ],
+     "label": "import { ajouter }",
+     "reply": "ajouter",
+     "explain": [
+      "`index.js` demande la fonction `ajouter` au fichier `./calc.js`.",
+      "`calc.js` l'avait marquée `export` : elle arrive dans `index.js`."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "line",
+     "n": 3
+    },
+    {
+     "do": "type",
+     "text": "node index.js"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "node",
+       "label": "lit index.js et calc.js"
+      }
+     ],
+     "say": "Tu lances `index.js` : Node lit d'abord ses imports, puis exécute le fichier."
+    },
+    {
+     "do": "output",
+     "text": "5"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "calc",
+       "label": "./calc.js"
+      }
+     ],
+     "say": "Le chemin commence par `./` et garde son extension `.js` : sans elles, Node ne trouve pas le fichier."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "label": "\"type\"",
+   "title": "Cannot use import statement outside a module",
+   "body": [
+    "`npm init` écrit `\"type\": \"commonjs\"` : Node lit alors les `.js` en CommonJS, et `import` casse."
+   ],
+   "labels": "left",
+   "show": [
+    "index",
+    "calc",
+    "node",
+    {
+     "id": "pkg",
+     "label": "\"type\": \"commonjs\"",
+     "tone": "r"
+    }
+   ],
+   "links": [
+    {
+     "from": "index",
+     "to": "calc"
+    },
+    {
+     "from": "pkg",
+     "to": "node"
+    }
+   ],
+   "hud": [
+    {
+     "label": "index.js",
+     "value": "?"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "package.json",
+     "lang": "js",
+     "lines": [
+      "{",
+      "  \"name\": \"projet\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"type\": \"commonjs\"",
+      "}"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "node index.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "pkg",
+      "node"
+     ],
+     "label": "\"type\"",
+     "kind": "read",
+     "explain": [
+      "Avant de lire `index.js`, Node regarde le `package.json` le plus proche."
+     ],
+     "tone": "n"
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "output",
+     "text": "SyntaxError: Cannot use import statement outside a module"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "index.js",
+       "value": "erreur",
+       "tone": "r"
+      }
+     ],
+     "say": "`\"type\": \"commonjs\"` : Node lit les `.js` en CommonJS, où le mot `import` n'existe pas."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "edit",
+     "n": 4,
+     "text": "  \"type\": \"module\""
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pkg",
+       "label": "\"type\": \"module\"",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "index.js",
+       "value": "?",
+       "tone": null
+      }
+     ],
+     "say": "Tu changes le champ en `\"module\"` : les `.js` du projet sont maintenant des **modules ES**."
+    },
+    {
+     "do": "type",
+     "text": "node index.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "pkg",
+      "node"
+     ],
+     "label": "\"type\"",
+     "kind": "read",
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "5"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "index.js",
+       "value": "5",
+       "tone": "g"
+      }
+     ],
+     "say": "Le même fichier s'exécute. Autre solution : l'extension `.mjs`, qui force le module ES pour un seul fichier."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "commonjs",
+   "label": "CommonJS",
+   "title": "require et module.exports : le CommonJS qu'on croise encore",
+   "body": [
+    "Le système d'origine de Node : `require(…)` pour importer, `module.exports` pour exporter."
+   ],
+   "labels": "left",
+   "show": [
+    "icjs",
+    "ccjs",
+    "node"
+   ],
+   "links": [
+    {
+     "from": "icjs",
+     "to": "ccjs"
+    },
+    {
+     "from": "node",
+     "to": "icjs",
+     "dashed": true
+    }
+   ],
+   "hud": [
+    {
+     "label": "système",
+     "value": "CommonJS"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "ide",
+     "title": "projet",
+     "files": [
+      "index.cjs",
+      "calc.cjs",
+      "r.js"
+     ],
+     "lang": "js",
+     "lines": [
+      "const { ajouter } = require(\"./calc.cjs\");",
+      "",
+      "console.log(ajouter(1, 1));"
+     ],
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "icjs",
+      "ccjs"
+     ],
+     "label": "require(\"./calc.cjs\")",
+     "reply": "module.exports",
+     "explain": [
+      "`require` charge le fichier au moment où la ligne s'exécute…",
+      "… et rend ce que `calc.cjs` a rangé dans `module.exports`."
+     ],
+     "tone": "y"
+    },
+    {
+     "do": "type",
+     "text": "node index.cjs"
+    },
+    {
+     "do": "output",
+     "text": "2"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "node",
+       "label": "lit index.cjs"
+      }
+     ],
+     "say": "Beaucoup de projets et d'exemples en ligne sont encore écrits ainsi : il faut savoir les lire."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "edit",
+     "n": 1,
+     "text": "// r.js : un .js, dans un projet \"type\": \"module\""
+    },
+    {
+     "do": "edit",
+     "n": 2,
+     "text": "const os = require(\"node:os\");"
+    },
+    {
+     "do": "edit",
+     "n": 3,
+     "text": "console.log(os.type());"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "node",
+       "label": "lit r.js"
+      }
+     ],
+     "say": "Voici `r.js` : un fichier `.js` qui appelle `require`, dans un projet en modules ES."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "node r.js"
+    },
+    {
+     "do": "output",
+     "text": "ReferenceError: require is not defined in ES module scope"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "système",
+       "value": "les deux, jamais mêlés",
+       "tone": "r"
+      }
+     ],
+     "say": "Dans un module ES, `require` n'existe pas : chaque fichier suit un seul des deux systèmes."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "integres",
+   "label": "node:",
+   "title": "Les modules de Node s'importent avec le préfixe node:",
+   "body": [
+    "`node:os`, `node:fs`, `node:path` : livrés avec Node, rien à installer."
+   ],
+   "labels": "left",
+   "show": [
+    "index",
+    "os",
+    "fs",
+    "node"
+   ],
+   "links": [
+    {
+     "from": "index",
+     "to": "os"
+    },
+    {
+     "from": "index",
+     "to": "fs"
+    },
+    {
+     "from": "node",
+     "to": "index",
+     "dashed": true
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "ide",
+     "title": "projet",
+     "files": [
+      "calc.js",
+      "index.js",
+      "package.json"
+     ],
+     "lang": "js",
+     "lines": [
+      "import os from \"node:os\";",
+      "import { readdirSync } from \"node:fs\";",
+      "",
+      "console.log(os.type());",
+      "console.log(readdirSync(\".\"));"
+     ],
+     "prompt": "léa@pc",
+     "cwd": "~/projet"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "index",
+      "os"
+     ],
+     "label": "import os",
+     "reply": "os",
+     "explain": [
+      "`import os from \"node:os\"` : l'export **par défaut** du module, rangé sous le nom de ton choix.",
+      "Le module arrive tel quel : il fait partie de Node."
+     ],
+     "tone": "b"
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "send",
+     "path": [
+      "index",
+      "fs"
+     ],
+     "label": "{ readdirSync }",
+     "reply": "readdirSync",
+     "explain": [
+      "Entre accolades, un export **nommé** : on prend une seule fonction du module.",
+      "Le nom doit être exactement celui que le module exporte."
+     ],
+     "tone": "b"
+    },
+    {
+     "do": "type",
+     "text": "node index.js"
+    },
+    {
+     "do": "output",
+     "text": "Darwin"
+    },
+    {
+     "do": "output",
+     "text": "[ 'calc.js', 'index.js', 'package.json' ]"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "os",
+       "label": "Darwin"
+      },
+      {
+       "id": "fs",
+       "label": "3 fichiers"
+      }
+     ],
+     "say": "`os.type()` donne le système (Darwin pour macOS), `readdirSync(\".\")` liste le dossier courant."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

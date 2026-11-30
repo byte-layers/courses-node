@@ -1,0 +1,926 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-query-builder-orm",
+ "title": "Query builder et ORM",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "code, requête"
+  },
+  {
+   "tone": "n",
+   "label": "outil"
+  },
+  {
+   "tone": "b",
+   "label": "base"
+  },
+  {
+   "tone": "y",
+   "label": "valeur, objet"
+  },
+  {
+   "tone": "r",
+   "label": "coût caché"
+  }
+ ],
+ "entities": [
+  {
+   "id": "code",
+   "kind": "program",
+   "at": [
+    0.5,
+    6.5
+   ],
+   "tone": "v",
+   "title": "repository"
+  },
+  {
+   "id": "knex",
+   "kind": "node",
+   "at": [
+    -3.5,
+    2.5
+   ],
+   "tone": "n",
+   "title": "Knex",
+   "detail": "Le **query builder** : chaque appel ajoute un morceau de requête ; à la fin, il produit le texte SQL et la liste des valeurs."
+  },
+  {
+   "id": "sqlite",
+   "kind": "store",
+   "at": [
+    -9.5,
+    0.5
+   ],
+   "tone": "b",
+   "title": "SQLite"
+  },
+  {
+   "id": "pg",
+   "kind": "store",
+   "at": [
+    -5.5,
+    -3.5
+   ],
+   "tone": "b",
+   "title": "PostgreSQL"
+  },
+  {
+   "id": "obj",
+   "kind": "layer",
+   "at": [
+    0.0,
+    6.0
+   ],
+   "size": [
+    4.4,
+    4.4,
+    0.5
+   ],
+   "tone": "n",
+   "title": "objet Book",
+   "detail": "Un objet JavaScript, avec un champ par colonne."
+  },
+  {
+   "id": "f-title",
+   "kind": "file",
+   "in": "obj",
+   "at": [
+    -1.1,
+    1.1,
+    0.5
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.35
+   ],
+   "tone": "y",
+   "title": "title"
+  },
+  {
+   "id": "f-author",
+   "kind": "file",
+   "in": "obj",
+   "at": [
+    1.1,
+    -1.1,
+    0.5
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.35
+   ],
+   "tone": "y",
+   "title": "author"
+  },
+  {
+   "id": "orm",
+   "kind": "node",
+   "at": [
+    1.0,
+    -1.0
+   ],
+   "tone": "n",
+   "title": "TypeORM",
+   "detail": "L'**ORM** connaît la correspondance entité Book = table books, champ loanedAt = colonne loaned_at."
+  },
+  {
+   "id": "books",
+   "kind": "store",
+   "at": [
+    0.0,
+    -8.0
+   ],
+   "tone": "b",
+   "title": "table books"
+  },
+  {
+   "id": "loop",
+   "kind": "program",
+   "at": [
+    3.5,
+    3.5
+   ],
+   "tone": "v",
+   "title": "liste des emprunts"
+  },
+  {
+   "id": "orm3",
+   "kind": "node",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "tone": "n",
+   "title": "ORM"
+  },
+  {
+   "id": "db3",
+   "kind": "store",
+   "at": [
+    -4.0,
+    -4.0
+   ],
+   "tone": "b",
+   "title": "base"
+  },
+  {
+   "id": "p-schema",
+   "kind": "file",
+   "at": [
+    -1.5,
+    7.5
+   ],
+   "size": [
+    2,
+    2,
+    0.45
+   ],
+   "tone": "y",
+   "title": "schema.prisma"
+  },
+  {
+   "id": "p-tool",
+   "kind": "node",
+   "at": [
+    -6.0,
+    3.0
+   ],
+   "tone": "n",
+   "title": "Prisma"
+  },
+  {
+   "id": "d-schema",
+   "kind": "file",
+   "at": [
+    3.0,
+    3.0
+   ],
+   "size": [
+    2,
+    2,
+    0.45
+   ],
+   "tone": "y",
+   "title": "schema.ts"
+  },
+  {
+   "id": "d-tool",
+   "kind": "node",
+   "at": [
+    -1.5,
+    -1.5
+   ],
+   "tone": "n",
+   "title": "Drizzle"
+  },
+  {
+   "id": "t-schema",
+   "kind": "file",
+   "at": [
+    7.5,
+    -1.5
+   ],
+   "size": [
+    2,
+    2,
+    0.45
+   ],
+   "tone": "y",
+   "title": "entités"
+  },
+  {
+   "id": "t-tool",
+   "kind": "node",
+   "at": [
+    3.0,
+    -6.0
+   ],
+   "tone": "n",
+   "title": "TypeORM"
+  }
+ ],
+ "steps": [
+  {
+   "id": "builder",
+   "label": "query builder",
+   "title": "Le query builder écrit le SQL, la valeur reste à part",
+   "body": [
+    "Des appels de fonctions enchaînés ; Knex en tire le texte SQL du dialecte de la base, et ses valeurs."
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "book-repository.js",
+     "lang": "js",
+     "lines": [
+      "knex(\"books\")",
+      "  .select(\"id\", \"title\")",
+      "  .whereLike(\"title\", `%${text}%`)",
+      "  .orderBy(\"title\");"
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "label": "SQL",
+     "value": "—"
+    },
+    {
+     "label": "valeurs",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "code",
+    "knex",
+    "sqlite",
+    {
+     "id": "pg",
+     "dim": true
+    }
+   ],
+   "links": [
+    {
+     "from": "code",
+     "to": "knex"
+    },
+    {
+     "from": "knex",
+     "to": "sqlite"
+    },
+    {
+     "from": "knex",
+     "to": "pg"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "send",
+     "path": [
+      "code",
+      "knex"
+     ],
+     "label": "knex(\"books\")…",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "knex",
+       "label": "assemble"
+      }
+     ],
+     "say": "Le repository **enchaîne** des appels : la table, les colonnes, le filtre, le tri."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "SQL",
+       "value": "select … like ?",
+       "tone": "v"
+      },
+      {
+       "label": "valeurs",
+       "value": "['%dune%']",
+       "tone": "y"
+      }
+     ],
+     "say": "Knex en tire le **texte SQL**, et garde la saisie **à part**, en paramètre."
+    },
+    {
+     "do": "send",
+     "path": [
+      "knex",
+      "sqlite"
+     ],
+     "label": "select … like ?",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "sqlite",
+       "label": "`books`"
+      }
+     ],
+     "say": "Envoyé à SQLite, le texte prend les guillemets de SQLite."
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pg",
+       "dim": false
+      },
+      {
+       "id": "sqlite",
+       "dim": true
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "knex",
+      "pg"
+     ],
+     "label": "select … like $1",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pg",
+       "label": "\"books\", $1"
+      }
+     ],
+     "hud": [
+      {
+       "label": "SQL",
+       "value": "select … like $1",
+       "tone": "v"
+      }
+     ],
+     "say": "Avec PostgreSQL, **le même code** donne `\"books\"` et `$1` : Knex écrit le dialecte de chaque base."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "orm",
+   "label": "ORM",
+   "title": "L'ORM : des objets à la place des lignes",
+   "body": [
+    "On sauve un objet, l'ORM écrit l'INSERT ; on demande des objets, il écrit le SELECT."
+   ],
+   "show": [
+    "obj",
+    "f-title",
+    "f-author",
+    "orm",
+    "books"
+   ],
+   "links": [
+    {
+     "from": "obj",
+     "to": "orm"
+    },
+    {
+     "from": "orm",
+     "to": "books"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "obj",
+      "orm"
+     ],
+     "label": "save(book)",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "orm",
+       "label": "Book = books"
+      }
+     ],
+     "say": "Le code donne un **objet** `{ title, author }` à `save` : aucune ligne de SQL."
+    },
+    {
+     "do": "send",
+     "path": [
+      "orm",
+      "books"
+     ],
+     "label": "INSERT INTO \"books\" …",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "books",
+       "label": "1 ligne de plus"
+      }
+     ],
+     "say": "L'ORM sait que l'entité `Book` vit dans la table `books` : il écrit l'**INSERT**, avec les valeurs en paramètres."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "obj",
+      "orm",
+      "books"
+     ],
+     "label": "findOneBy({ id: 1 })",
+     "reply": "ligne",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "obj",
+       "label": "rempli par l'ORM"
+      }
+     ],
+     "say": "Dans l'autre sens, `findOneBy` rend un **objet**, déjà rempli à partir de la ligne."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "n-plus-one",
+   "label": "N+1",
+   "title": "Le N+1 : une requête par ligne, sans la voir",
+   "body": [
+    "Une boucle qui charge le livre de chaque emprunt envoie une requête par emprunt."
+   ],
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": "0"
+    },
+    {
+     "label": "emprunts",
+     "value": "5"
+    }
+   ],
+   "show": [
+    "loop",
+    "orm3",
+    "db3"
+   ],
+   "links": [
+    {
+     "from": "loop",
+     "to": "orm3"
+    },
+    {
+     "from": "orm3",
+     "to": "db3"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "find() : emprunts",
+     "reply": "5 lignes",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "1",
+       "tone": "v"
+      }
+     ],
+     "say": "Une requête rend les **5 emprunts**, avec l'id de leur livre."
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "findOneBy livre 1",
+     "reply": "1 ligne",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "2",
+       "tone": "r"
+      }
+     ],
+     "say": "Puis la boucle demande le livre du premier emprunt…",
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "findOneBy livre 2",
+     "reply": "1 ligne",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "3",
+       "tone": "r"
+      }
+     ],
+     "say": "…et refait la même demande **pour chaque emprunt**.",
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "findOneBy livre 3",
+     "reply": "1 ligne",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "4",
+       "tone": "r"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "findOneBy livre 4",
+     "reply": "1 ligne",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "5",
+       "tone": "r"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "findOneBy livre 5",
+     "reply": "1 ligne",
+     "tone": "r"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "6",
+       "tone": "r"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "loop",
+       "label": "1 + N requêtes",
+       "tone": "r"
+      }
+     ],
+     "say": "**1 + N** requêtes : 6 ici, 1 001 pour mille emprunts. Le code, lui, n'a qu'une boucle de trois lignes."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "0",
+       "tone": null
+      }
+     ],
+     "set": [
+      {
+       "id": "loop",
+       "label": "relations: { book: true }",
+       "tone": "v"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "SELECT … JOIN books",
+     "reply": "5 lignes",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "Demander la relation d'avance donne **une seule requête**, avec une jointure."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "unread",
+   "label": "le journal",
+   "title": "Une requête qu'on ne lit plus : allumer le journal",
+   "body": [
+    "L'ORM écrit des requêtes que personne ne relit ; son journal les montre."
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "orm-lab — bash",
+     "prompt": "orm-lab",
+     "cwd": "~/byte-layers/node/orm-lab"
+    }
+   ],
+   "show": [
+    "loop",
+    "orm3",
+    "db3"
+   ],
+   "links": [
+    {
+     "from": "loop",
+     "to": "orm3"
+    },
+    {
+     "from": "orm3",
+     "to": "db3"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "SQL_LOG=1 node list-loans.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "loop",
+      "orm3",
+      "db3"
+     ],
+     "label": "find({ relations })",
+     "reply": "lignes",
+     "tone": "v"
+    },
+    {
+     "do": "output",
+     "text": "query: SELECT \"Loan\".\"id\" AS \"Loan_id\", \"Loan\".\"borrower\""
+    },
+    {
+     "do": "output",
+     "text": "  AS \"Loan_borrower\", … \"Loan__Loan_book\".\"title\" AS"
+    },
+    {
+     "do": "output",
+     "text": "  \"Loan__Loan_book_title\" FROM \"loans\" \"Loan\" INNER JOIN"
+    },
+    {
+     "do": "output",
+     "text": "  \"books\" \"Loan__Loan_book\" ON …"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "orm3",
+       "label": "logging : query"
+      }
+     ],
+     "say": "Avec le **journal des requêtes** (`logging`), chaque SQL envoyé s'affiche : ici, des alias que vous n'auriez pas écrits."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "loop",
+       "label": "relu"
+      }
+     ],
+     "say": "On le lit **avant** de mettre en production : nombre de requêtes, jointures, colonnes lues. C'est là que se voient les N+1."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "label": "choisir",
+   "title": "Prisma, Drizzle, TypeORM : où vit le schéma",
+   "body": [
+    "Trois outils, trois façons de décrire les tables dans le code."
+   ],
+   "labels": "left",
+   "show": [
+    "p-schema",
+    "p-tool",
+    "d-schema",
+    "d-tool",
+    "t-schema",
+    "t-tool"
+   ],
+   "links": [
+    {
+     "from": "p-schema",
+     "to": "p-tool"
+    },
+    {
+     "from": "d-schema",
+     "to": "d-tool"
+    },
+    {
+     "from": "t-schema",
+     "to": "t-tool"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "p-tool",
+       "label": "génère un client typé"
+      }
+     ],
+     "say": "**Prisma** : le schéma s'écrit dans son propre langage, `schema.prisma` ; une commande en **génère** un client typé et les migrations.",
+     "ms": 500
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-tool",
+       "label": "API proche du SQL"
+      }
+     ],
+     "say": "**Drizzle** : le schéma est du TypeScript, et les requêtes **ressemblent au SQL** (`select().from(books).where(…)`).",
+     "ms": 500
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-tool",
+       "label": "repositories, Nest"
+      }
+     ],
+     "say": "**TypeORM** : des entités (classes à décorateurs, ou `EntitySchema` en JavaScript) et des repositories ; NestJS l'intègre.",
+     "ms": 500
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ]
+  }
+ ]
+}

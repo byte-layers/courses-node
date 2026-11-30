@@ -1,0 +1,1000 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "http-polling",
+ "title": "Polling et long polling",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "b",
+   "label": "page"
+  },
+  {
+   "tone": "v",
+   "label": "requête"
+  },
+  {
+   "tone": "g",
+   "label": "numéro nouveau"
+  },
+  {
+   "tone": "n",
+   "label": "rien de neuf"
+  }
+ ],
+ "entities": [
+  {
+   "id": "srv",
+   "kind": "node",
+   "at": [
+    -3.0,
+    -3.0
+   ],
+   "tone": "n",
+   "title": "serveur Node.js",
+   "icon": "⚙",
+   "detail": "Le **serveur** connaît le numéro appelé. Il ne peut que **répondre** à une requête : il n'a aucun moyen de joindre la page de lui-même."
+  },
+  {
+   "id": "page",
+   "kind": "node",
+   "at": [
+    3.0,
+    3.0
+   ],
+   "tone": "b",
+   "title": "page",
+   "icon": "▣",
+   "detail": "La **page**, dans le navigateur, affiche le numéro. C'est toujours elle qui ouvre la requête."
+  },
+  {
+   "id": "page-a",
+   "kind": "node",
+   "at": [
+    0.0,
+    6.0
+   ],
+   "tone": "b",
+   "title": "page en polling",
+   "icon": "▣"
+  },
+  {
+   "id": "page-b",
+   "kind": "node",
+   "at": [
+    6.0,
+    0.0
+   ],
+   "tone": "b",
+   "title": "page en long polling",
+   "icon": "▣"
+  }
+ ],
+ "steps": [
+  {
+   "id": "ask",
+   "label": "demander",
+   "title": "En HTTP, le serveur ne parle que si on lui demande",
+   "body": [
+    "La page demande, le serveur répond. Quand le numéro change ensuite, personne ne prévient la page."
+   ],
+   "labels": "left",
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 7"
+    },
+    {
+     "id": "page",
+     "label": "affiche …"
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "7",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 7"
+      }
+     ],
+     "say": "La page demande le numéro avec `GET /number` ; le serveur répond **7**."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8"
+      }
+     ],
+     "say": "Trois secondes plus tard, le guichet appelle le **8**, sur le serveur."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 7, en retard",
+       "tone": "r"
+      }
+     ],
+     "say": "La page affiche toujours 7 : en HTTP, le serveur ne peut pas lui envoyer quoi que ce soit **sans requête**."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "polling",
+   "label": "polling",
+   "title": "Le polling : redemander toutes les secondes",
+   "body": [
+    "La page redemande à intervalle fixe ; la plupart des réponses répètent la précédente."
+   ],
+   "labels": "left",
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": "0"
+    },
+    {
+     "label": "numéros nouveaux",
+     "value": "0"
+    }
+   ],
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 7"
+    },
+    {
+     "id": "page",
+     "label": "affiche 7"
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "7",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 7"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "1"
+      },
+      {
+       "label": "numéros nouveaux",
+       "value": "0",
+       "tone": null
+      }
+     ],
+     "say": "Le **polling** : la page redemande le numéro **toutes les secondes**, avec `setInterval`.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "7",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 7"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "2"
+      },
+      {
+       "label": "numéros nouveaux",
+       "value": "0",
+       "tone": null
+      }
+     ],
+     "say": "Le numéro n'a pas changé : la réponse répète **7**. Une requête pour rien.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "8",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "3"
+      },
+      {
+       "label": "numéros nouveaux",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "Le serveur est passé à 8 : la page l'apprend à la requête suivante, avec au plus une seconde de retard.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "8",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "4"
+      },
+      {
+       "label": "numéros nouveaux",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "8",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "5"
+      },
+      {
+       "label": "numéros nouveaux",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "Puis encore deux réponses identiques, en attendant le 9.",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 9"
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "9",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 9"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "6"
+      },
+      {
+       "label": "numéros nouveaux",
+       "value": "2",
+       "tone": "g"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "6 (dont 4 pour rien)",
+       "tone": "r"
+      }
+     ],
+     "say": "Six requêtes, deux numéros nouveaux : **deux réponses sur trois** ne servaient à rien."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "long-polling",
+   "label": "long polling",
+   "title": "Le long polling : le serveur garde la requête ouverte",
+   "body": [
+    "La page demande le numéro suivant ; le serveur ne répond qu'au changement, puis la page redemande aussitôt."
+   ],
+   "labels": "left",
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": "0"
+    },
+    {
+     "label": "numéros nouveaux",
+     "value": "0"
+    }
+   ],
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 7"
+    },
+    {
+     "id": "page",
+     "label": "affiche 7"
+    }
+   ],
+   "links": [
+    {
+     "from": "page",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "next?since=7",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "garde la requête…",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "1"
+      }
+     ],
+     "say": "La page demande `GET /number/next?since=7` : « réponds-moi quand le numéro aura changé »."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "attend la réponse"
+      }
+     ],
+     "say": "Le serveur **ne répond pas** : il range la réponse et attend. La requête reste **ouverte**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8",
+       "dim": false
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "8",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "numéros nouveaux",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "Le numéro passe à 8 : le serveur envoie **enfin** la réponse, avec un numéro nouveau."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "page",
+      "srv"
+     ],
+     "label": "next?since=8",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "garde la requête…",
+       "dim": true
+      },
+      {
+       "id": "page",
+       "label": "attend la réponse"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": "2"
+      }
+     ],
+     "say": "La page relance **aussitôt** la question suivante, et le serveur la garde à son tour."
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 9",
+       "dim": false
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page"
+     ],
+     "label": "9",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "label": "affiche 9"
+      }
+     ],
+     "hud": [
+      {
+       "label": "numéros nouveaux",
+       "value": "2",
+       "tone": "g"
+      }
+     ],
+     "say": "Une requête par numéro nouveau, et plus aucune réponse pour rien."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "label": "côte à côte",
+   "title": "Six secondes, deux pages : combien de requêtes ?",
+   "body": [
+    "Le même guichet, la même durée : le polling paie chaque seconde, le long polling chaque nouveau numéro."
+   ],
+   "labels": "left",
+   "hud": [
+    {
+     "label": "polling",
+     "value": "0 requête"
+    },
+    {
+     "label": "long polling",
+     "value": "0 requête"
+    }
+   ],
+   "show": [
+    {
+     "id": "srv",
+     "label": "numéro 7"
+    },
+    {
+     "id": "page-a",
+     "label": "affiche 7"
+    },
+    {
+     "id": "page-b",
+     "label": "affiche 7"
+    }
+   ],
+   "links": [
+    {
+     "from": "page-a",
+     "to": "srv"
+    },
+    {
+     "from": "page-b",
+     "to": "srv"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-b",
+      "srv"
+     ],
+     "label": "next?since=7",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-b",
+       "label": "attend…",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "long polling",
+       "value": "1 requête"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-a",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "7",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-a",
+       "label": "affiche 7"
+      }
+     ],
+     "hud": [
+      {
+       "label": "polling",
+       "value": "1 requête"
+      }
+     ],
+     "ms": 250
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-a",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "7",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-a",
+       "label": "affiche 7"
+      }
+     ],
+     "hud": [
+      {
+       "label": "polling",
+       "value": "2 requêtes"
+      }
+     ],
+     "say": "À gauche, le polling envoie une requête **chaque seconde** ; à droite, le long polling en garde **une** ouverte.",
+     "ms": 250
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 8"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page-b"
+     ],
+     "label": "8",
+     "tone": "g"
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-b",
+      "srv"
+     ],
+     "label": "next?since=8",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-b",
+       "label": "affiche 8",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "long polling",
+       "value": "2 requêtes"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-a",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "8",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-a",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "polling",
+       "value": "3 requêtes"
+      }
+     ],
+     "ms": 250
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-a",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "8",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-a",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "polling",
+       "value": "4 requêtes"
+      }
+     ],
+     "ms": 250
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-a",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "8",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-a",
+       "label": "affiche 8"
+      }
+     ],
+     "hud": [
+      {
+       "label": "polling",
+       "value": "5 requêtes"
+      }
+     ],
+     "ms": 250
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "srv",
+       "label": "numéro 9"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "srv",
+      "page-b"
+     ],
+     "label": "9",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-b",
+       "label": "affiche 9",
+       "dim": false
+      }
+     ],
+     "hud": [
+      {
+       "label": "long polling",
+       "value": "2 requêtes"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "page-a",
+      "srv"
+     ],
+     "label": "GET /number",
+     "reply": "9",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page-a",
+       "label": "affiche 9"
+      }
+     ],
+     "hud": [
+      {
+       "label": "polling",
+       "value": "6 requêtes"
+      }
+     ],
+     "say": "En six secondes : **six** requêtes à gauche, **deux** à droite, pour les mêmes deux numéros nouveaux.",
+     "ms": 250
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

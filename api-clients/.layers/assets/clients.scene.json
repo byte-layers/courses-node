@@ -1,0 +1,465 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "api-clients",
+ "title": "Tester une API",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "client HTTP"
+  },
+  {
+   "tone": "y",
+   "label": "requêtes gardées"
+  },
+  {
+   "tone": "g",
+   "label": "succès"
+  }
+ ],
+ "entities": [
+  {
+   "id": "curl",
+   "kind": "program",
+   "at": [
+    -6.0,
+    2.0
+   ],
+   "tone": "v",
+   "title": "curl",
+   "detail": "`curl` : un client HTTP en ligne de commande, présent sur macOS, Linux et Windows 10+."
+  },
+  {
+   "id": "bruno",
+   "kind": "program",
+   "at": [
+    -2.0,
+    6.0
+   ],
+   "tone": "v",
+   "title": "Bruno",
+   "detail": "Un client HTTP graphique : on y enregistre ses requêtes dans une **collection**."
+  },
+  {
+   "id": "api",
+   "kind": "node",
+   "at": [
+    1.5,
+    -1.5
+   ],
+   "tone": "n",
+   "title": "API",
+   "sub": "localhost:3050"
+  },
+  {
+   "id": "repo",
+   "kind": "layer",
+   "at": [
+    2.5,
+    8.5
+   ],
+   "size": [
+    5.6,
+    5.6,
+    0.5
+   ],
+   "tone": "n",
+   "title": "dépôt du projet"
+  },
+  {
+   "id": "src",
+   "kind": "file",
+   "in": "repo",
+   "at": [
+    -1.5,
+    0.3,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "n",
+   "title": "src/"
+  },
+  {
+   "id": "httpf",
+   "kind": "file",
+   "in": "repo",
+   "at": [
+    0.3,
+    -1.5,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "y",
+   "title": "loans.http",
+   "detail": "Un fichier `.http` : des requêtes écrites en texte, à côté du code, versionnées avec lui."
+  },
+  {
+   "id": "bru",
+   "kind": "file",
+   "in": "repo",
+   "at": [
+    0.8,
+    0.8,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.4
+   ],
+   "tone": "y",
+   "title": "bruno/",
+   "detail": "La collection Bruno : un fichier texte `.bru` par requête, qu'on versionne aussi."
+  }
+ ],
+ "steps": [
+  {
+   "id": "curl",
+   "label": "curl",
+   "title": "curl : la requête écrite à la main",
+   "body": [
+    "Méthode, en-têtes, corps : tout s'écrit dans la commande, et `-i` montre la réponse complète."
+   ],
+   "hud": [
+    {
+     "label": "statut",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "curl",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "api"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "api"
+     ],
+     "label": "GET /loans",
+     "reply": "200 [ ]",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "curl",
+       "label": "[ ]"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "200 OK",
+       "tone": "g"
+      }
+     ],
+     "say": "`curl http://localhost:3050/loans` envoie un `GET` et affiche le corps de la réponse."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "api"
+     ],
+     "label": "POST + JSON",
+     "reply": "201",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "curl",
+       "label": "{ id: 1, … }"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "201 Created",
+       "tone": "g"
+      }
+     ],
+     "say": "`-X POST` change la méthode, `-H` ajoute l'en-tête `Content-Type`, `-d` porte le corps JSON."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "curl",
+      "api"
+     ],
+     "label": "POST sans Content-Type",
+     "reply": "400",
+     "tone": "n"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "curl",
+       "label": "400 : corps absent"
+      }
+     ],
+     "hud": [
+      {
+       "label": "statut",
+       "value": "400 Bad Request",
+       "tone": "y"
+      }
+     ],
+     "say": "Sans `Content-Type: application/json`, l'API ne lit pas le corps : elle répond **400**."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "gui",
+   "label": "client graphique",
+   "title": "Bruno ou Postman : des requêtes qu'on garde",
+   "body": [
+    "Une collection range les requêtes ; une variable d'environnement change l'adresse de l'API d'un coup."
+   ],
+   "hud": [
+    {
+     "label": "baseUrl",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "bruno",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "bruno",
+     "to": "api"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "bruno",
+       "label": "collection : 5 requêtes"
+      }
+     ],
+     "hud": [
+      {
+       "label": "baseUrl",
+       "value": "localhost:3050",
+       "tone": "v"
+      }
+     ],
+     "say": "Dans Bruno, chaque requête est enregistrée, avec un nom : « Créer un emprunt », « Lister les emprunts »."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "send",
+     "path": [
+      "bruno",
+      "api"
+     ],
+     "label": "Créer un emprunt",
+     "reply": "201",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "bruno",
+       "label": "201 · 22 ms"
+      }
+     ],
+     "say": "Un clic rejoue la requête ; la réponse s'affiche mise en forme, avec son statut, sa durée et ses en-têtes."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "api",
+       "sub": "localhost:3051"
+      }
+     ],
+     "hud": [
+      {
+       "label": "baseUrl",
+       "value": "localhost:3051",
+       "tone": "g"
+      }
+     ],
+     "say": "L'adresse vient d'une **variable** `baseUrl` : la changer pointe toute la collection vers une autre API."
+    },
+    {
+     "do": "send",
+     "path": [
+      "bruno",
+      "api"
+     ],
+     "label": "Lister les emprunts",
+     "reply": "200",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "bruno",
+       "label": "assertions : 2/2"
+      }
+     ],
+     "say": "Une **assertion** (`res.status: eq 201`) transforme la requête en petit test, rejouable en ligne de commande."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "httpfile",
+   "label": "fichier .http",
+   "title": "Un fichier .http, versionné avec le code",
+   "body": [
+    "Les requêtes de test vivent dans le dépôt : un collègue qui clone le projet les a aussi."
+   ],
+   "labels": "left",
+   "show": [
+    "curl",
+    "bruno",
+    "api",
+    "repo",
+    "src"
+   ],
+   "links": [
+    {
+     "from": "curl",
+     "to": "api"
+    },
+    {
+     "from": "bruno",
+     "to": "api"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "httpf"
+     ],
+     "say": "Un fichier `loans.http` décrit des requêtes en texte : la méthode, l'adresse, les en-têtes, le corps."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "httpf",
+       "to": "api"
+      }
+     ],
+     "say": "Dans VS Code, l'extension REST Client ajoute au-dessus de chaque requête un lien **Send Request**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "httpf",
+      "api"
+     ],
+     "label": "Send Request",
+     "reply": "200",
+     "tone": "y"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "show": [
+      "bru"
+     ],
+     "link": [
+      {
+       "from": "bruno",
+       "to": "bru"
+      }
+     ],
+     "say": "La collection Bruno est faite, elle aussi, de fichiers texte : elle se range dans le même dépôt."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "repo",
+       "label": "git commit"
+      }
+     ],
+     "say": "Versionnées avec le code, les requêtes changent avec lui : la relecture d'une route nouvelle montre aussi la requête qui la teste."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

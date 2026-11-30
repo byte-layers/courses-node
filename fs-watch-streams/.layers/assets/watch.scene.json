@@ -1,0 +1,658 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "fs-watch-streams-watch",
+ "title": "Surveiller un dossier, lire un gros fichier",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "fichier, événement"
+  },
+  {
+   "tone": "r",
+   "label": "en trop"
+  },
+  {
+   "tone": "b",
+   "label": "morceau du flux"
+  },
+  {
+   "tone": "g",
+   "label": "ligne traitée"
+  }
+ ],
+ "entities": [
+  {
+   "id": "inbox",
+   "kind": "layer",
+   "at": [
+    -3.0,
+    3.0
+   ],
+   "size": [
+    5,
+    5,
+    0.55
+   ],
+   "tone": "n",
+   "title": "inbox/",
+   "detail": "Le dossier surveillé : d'autres programmes y déposent des fichiers."
+  },
+  {
+   "id": "fa",
+   "kind": "file",
+   "in": "inbox",
+   "at": [
+    -0.8,
+    0.8,
+    0.55
+   ],
+   "size": [
+    1.4,
+    1.4,
+    0.4
+   ],
+   "tone": "y",
+   "title": "c.csv"
+  },
+  {
+   "id": "fb",
+   "kind": "file",
+   "in": "inbox",
+   "at": [
+    0.8,
+    -0.8,
+    0.55
+   ],
+   "size": [
+    1.4,
+    1.4,
+    0.4
+   ],
+   "tone": "y",
+   "title": "d.csv"
+  },
+  {
+   "id": "prog",
+   "kind": "program",
+   "at": [
+    3.0,
+    -3.0
+   ],
+   "tone": "v",
+   "title": "watcher.mjs",
+   "detail": "`fs.watch(\"inbox\", (event, name) => …)` : la fonction est appelée à chaque changement dans le dossier."
+  },
+  {
+   "id": "big",
+   "kind": "file",
+   "at": [
+    -5.5,
+    5.5
+   ],
+   "size": [
+    2.6,
+    2.6,
+    0.9
+   ],
+   "tone": "y",
+   "title": "emprunts.csv",
+   "label": "78 Mo",
+   "detail": "Un export de 2 millions de lignes, 78 Mo sur le disque."
+  },
+  {
+   "id": "mem",
+   "kind": "layer",
+   "at": [
+    4.0,
+    -4.0
+   ],
+   "size": [
+    4.4,
+    4.4,
+    0.4
+   ],
+   "tone": "n",
+   "title": "mémoire du programme"
+  },
+  {
+   "id": "m1",
+   "kind": "file",
+   "in": "mem",
+   "at": [
+    -1.2,
+    0.0,
+    0.4
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.9
+   ],
+   "tone": "r",
+   "title": "le texte entier"
+  },
+  {
+   "id": "m2",
+   "kind": "file",
+   "in": "mem",
+   "at": [
+    1.2,
+    0.0,
+    0.4
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.9
+   ],
+   "tone": "r",
+   "title": "2 millions de lignes"
+  },
+  {
+   "id": "chunk",
+   "kind": "file",
+   "in": "mem",
+   "at": [
+    -1.2,
+    0.3,
+    0.4
+   ],
+   "size": [
+    1.1,
+    1.1,
+    0.3
+   ],
+   "tone": "b",
+   "title": "64 Ko"
+  },
+  {
+   "id": "one",
+   "kind": "file",
+   "in": "mem",
+   "at": [
+    0.3,
+    -1.2,
+    0.4
+   ],
+   "size": [
+    1.1,
+    1.1,
+    0.3
+   ],
+   "tone": "g",
+   "title": "une ligne"
+  }
+ ],
+ "steps": [
+  {
+   "id": "watch",
+   "label": "fs.watch",
+   "title": "fs.watch : le système prévient quand le dossier change",
+   "body": [
+    "La fonction donnée à `fs.watch` reçoit le type d'événement et le nom du fichier concerné."
+   ],
+   "labels": "above",
+   "show": [
+    "inbox",
+    "prog"
+   ],
+   "links": [
+    {
+     "from": "inbox",
+     "to": "prog"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "node watcher.mjs",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node/watch"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "fa"
+     ],
+     "say": "Un autre programme copie `c.csv` dans `inbox/`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "inbox",
+      "prog"
+     ],
+     "label": "rename c.csv",
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "rename c.csv"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "event, name"
+      }
+     ],
+     "say": "Le système d'exploitation prévient Node, qui appelle la fonction : événement `rename`, fichier `c.csv`."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fa",
+       "label": "+1 ligne"
+      }
+     ],
+     "say": "Sur macOS, une simple modification arrive aussi comme `rename` : le type d'événement ne dit pas grand-chose."
+    },
+    {
+     "do": "send",
+     "path": [
+      "inbox",
+      "prog"
+     ],
+     "label": "rename c.csv",
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "rename c.csv"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "twice",
+   "label": "deux fois",
+   "title": "Un fichier, deux événements",
+   "body": [
+    "`fs.watch` peut prévenir plusieurs fois pour un seul fichier : on attend que le dossier se calme avant de lire."
+   ],
+   "labels": "above",
+   "show": [
+    "inbox",
+    {
+     "id": "prog",
+     "label": null
+    }
+   ],
+   "links": [
+    {
+     "from": "inbox",
+     "to": "prog"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "node watcher.mjs",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node/watch"
+    }
+   ],
+   "hud": [
+    {
+     "label": "fichiers copiés",
+     "value": "0"
+    },
+    {
+     "label": "événements",
+     "value": "0"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "fa",
+      "fb"
+     ],
+     "hud": [
+      {
+       "label": "fichiers copiés",
+       "value": "2"
+      }
+     ],
+     "say": "Deux fichiers copiés l'un après l'autre, `c.csv` puis `d.csv`…"
+    },
+    {
+     "do": "send",
+     "path": [
+      "inbox",
+      "prog"
+     ],
+     "label": "c.csv",
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "2322 ms rename c.csv"
+    },
+    {
+     "do": "send",
+     "path": [
+      "inbox",
+      "prog"
+     ],
+     "label": "d.csv",
+     "tone": "y"
+    },
+    {
+     "do": "output",
+     "text": "2322 ms rename d.csv"
+    },
+    {
+     "do": "send",
+     "path": [
+      "inbox",
+      "prog"
+     ],
+     "label": "d.csv",
+     "tone": "r"
+    },
+    {
+     "do": "output",
+     "text": "2373 ms rename d.csv"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "événements",
+       "value": "3",
+       "tone": "r"
+      }
+     ],
+     "say": "…et trois événements : `d.csv` est annoncé deux fois, à 51 ms d'écart. Lu à chaque appel, il serait traité deux fois."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "attend 200 ms de calme"
+      }
+     ],
+     "hud": [
+      {
+       "label": "événements",
+       "value": "3 : 2 traités",
+       "tone": "g"
+      }
+     ],
+     "say": "Le remède : à chaque événement, relancer une courte minuterie par nom de fichier ; on ne lit que lorsqu'elle va au bout."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "label": "tout en mémoire",
+   "title": "readFileSync charge tout le fichier en mémoire",
+   "body": [
+    "Le texte entier, puis le tableau de toutes ses lignes : pour 78 Mo, le programme monte à 574 Mo."
+   ],
+   "labels": "left",
+   "show": [
+    "big",
+    {
+     "id": "prog",
+     "at": [
+      -1.0,
+      1.0
+     ],
+     "title": "compter.mjs"
+    },
+    "mem"
+   ],
+   "links": [
+    {
+     "from": "big",
+     "to": "prog"
+    },
+    {
+     "from": "prog",
+     "to": "mem"
+    }
+   ],
+   "hud": [
+    {
+     "label": "mémoire",
+     "value": "44 Mo"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "big",
+      "prog"
+     ],
+     "label": "78 Mo d'un coup",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m1"
+     ],
+     "set": [
+      {
+       "id": "prog",
+       "label": "readFileSync"
+      }
+     ],
+     "hud": [
+      {
+       "label": "mémoire",
+       "value": "en hausse",
+       "tone": "r"
+      }
+     ],
+     "say": "`readFileSync` lit les 78 Mo et en fait **une seule chaîne** en mémoire."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m2"
+     ],
+     "hud": [
+      {
+       "label": "mémoire",
+       "value": "574 Mo",
+       "tone": "r"
+      }
+     ],
+     "say": "`split(\"\\n\")` fabrique en plus un tableau de 2 millions de chaînes : mesuré, **574 Mo**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "heap out of memory"
+      }
+     ],
+     "say": "Limitée à 64 Mo de tas (`--max-old-space-size=64`), la même lecture s'arrête : `JavaScript heap out of memory`."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "label": "ligne à ligne",
+   "title": "Un flux et readline : une ligne à la fois",
+   "body": [
+    "`createReadStream` lit le fichier par morceaux ; `readline` les découpe en lignes, qu'on traite une par une."
+   ],
+   "labels": "left",
+   "show": [
+    "big",
+    {
+     "id": "prog",
+     "at": [
+      -1.0,
+      1.0
+     ],
+     "title": "compter.mjs",
+     "label": "for await"
+    },
+    "mem"
+   ],
+   "links": [
+    {
+     "from": "big",
+     "to": "prog"
+    },
+    {
+     "from": "prog",
+     "to": "mem"
+    }
+   ],
+   "hud": [
+    {
+     "label": "mémoire",
+     "value": "44 Mo"
+    },
+    {
+     "label": "lignes lues",
+     "value": "0"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "big",
+      "prog"
+     ],
+     "label": "morceau",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "chunk"
+     ],
+     "say": "Le **flux** (*stream*) apporte le fichier par **morceaux** de 64 Ko, l'un après l'autre."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "one"
+     ],
+     "hud": [
+      {
+       "label": "lignes lues",
+       "value": "1",
+       "tone": "g"
+      }
+     ],
+     "say": "`readline` y découpe des lignes ; la boucle `for await` en reçoit **une** à la fois, la compte et l'oublie."
+    },
+    {
+     "do": "send",
+     "path": [
+      "big",
+      "prog"
+     ],
+     "label": "morceau",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "lignes lues",
+       "value": "1 000 000",
+       "tone": "g"
+      }
+     ],
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "big",
+      "prog"
+     ],
+     "label": "morceau",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "lignes lues",
+       "value": "2 000 000",
+       "tone": "g"
+      },
+      {
+       "label": "mémoire",
+       "value": "73 Mo",
+       "tone": "g"
+      }
+     ],
+     "say": "Deux millions de lignes plus tard : le même résultat, et **73 Mo** de mémoire, quelle que soit la taille du fichier."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

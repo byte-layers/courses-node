@@ -1,0 +1,663 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "frontend-consumes-api",
+ "title": "Appeler une API",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "script"
+  },
+  {
+   "tone": "b",
+   "label": "page"
+  },
+  {
+   "tone": "g",
+   "label": "succès"
+  },
+  {
+   "tone": "r",
+   "label": "échec réseau"
+  }
+ ],
+ "entities": [
+  {
+   "id": "page",
+   "kind": "layer",
+   "at": [
+    -3.5,
+    3.5
+   ],
+   "size": [
+    6.4,
+    6.4,
+    0.4
+   ],
+   "tone": "b",
+   "title": "page",
+   "detail": "La page, servie sur `http://localhost:3053`."
+  },
+  {
+   "id": "table",
+   "kind": "file",
+   "in": "page",
+   "at": [
+    -1.5,
+    0.1,
+    0.4
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "tone": "y",
+   "title": "tableau"
+  },
+  {
+   "id": "form",
+   "kind": "file",
+   "in": "page",
+   "at": [
+    0.3,
+    -1.5,
+    0.4
+   ],
+   "size": [
+    1.4,
+    1.4,
+    0.4
+   ],
+   "tone": "y",
+   "title": "formulaire"
+  },
+  {
+   "id": "state",
+   "kind": "node",
+   "in": "page",
+   "at": [
+    0.9,
+    0.9,
+    0.4
+   ],
+   "size": [
+    1.4,
+    1.4,
+    0.6
+   ],
+   "tone": "i",
+   "title": "état",
+   "icon": ">_",
+   "detail": "Une ligne d'état dans la page : chargement, confirmation, erreur."
+  },
+  {
+   "id": "js",
+   "kind": "program",
+   "at": [
+    4.5,
+    3.5
+   ],
+   "tone": "v",
+   "title": "app.js",
+   "detail": "Le script de la page : il appelle l'API avec `fetch` et met la page à jour."
+  },
+  {
+   "id": "api",
+   "kind": "node",
+   "at": [
+    4.0,
+    -4.0
+   ],
+   "tone": "n",
+   "title": "API",
+   "sub": "localhost:3052"
+  }
+ ],
+ "steps": [
+  {
+   "id": "read",
+   "label": "lire",
+   "title": "Lire : GET, tester response.ok, puis lire le JSON",
+   "body": [
+    "Deux attentes : la réponse, puis son corps ; entre les deux, le test du statut."
+   ],
+   "hud": [
+    {
+     "label": "réponse",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "page",
+    "table",
+    "state",
+    "js",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "js",
+     "to": "api"
+    },
+    {
+     "from": "js",
+     "to": "page"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "state",
+       "label": "Chargement…"
+      }
+     ],
+     "say": "Au chargement, le script affiche « Chargement… », puis appelle `fetch(API + \"/loans\")`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "GET /loans",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "200",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "200 : ok vaut true",
+       "tone": "g"
+      }
+     ],
+     "say": "`await fetch(…)` rend la réponse dès que le statut et les en-têtes arrivent : `response.ok` vaut `true` pour un 2xx."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "table",
+       "label": "4 lignes",
+       "tone": "g"
+      },
+      {
+       "id": "state",
+       "label": null
+      }
+     ],
+     "say": "`await response.json()` lit le corps ; le tableau se remplit, la ligne d'état s'efface."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "label": "créer",
+   "title": "Créer : POST, un en-tête et un corps en JSON",
+   "body": [
+    "`method`, `headers` et `body` : trois options de fetch, et le corps est un texte JSON."
+   ],
+   "hud": [
+    {
+     "label": "réponse",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "page",
+    "table",
+    "form",
+    "state",
+    "js",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "js",
+     "to": "api"
+    },
+    {
+     "from": "js",
+     "to": "page"
+    },
+    {
+     "from": "form",
+     "to": "js"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "form",
+      "js"
+     ],
+     "label": "submit",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "form",
+       "label": "Dune, Karim…"
+      }
+     ],
+     "say": "À l'envoi du formulaire, `preventDefault()` empêche le rechargement ; le script lit les champs."
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "POST /loans + JSON",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "201",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "201 Created",
+       "tone": "g"
+      }
+     ],
+     "set": [
+      {
+       "id": "table",
+       "label": "5 lignes",
+       "tone": "g"
+      }
+     ],
+     "say": "`method: \"POST\"`, l'en-tête `Content-Type: application/json` et `body: JSON.stringify(data)` : l'API répond **201** avec l'emprunt créé."
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "POST sans Content-Type",
+     "tone": "n"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "400",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "400 : ok vaut false",
+       "tone": "y"
+      }
+     ],
+     "set": [
+      {
+       "id": "state",
+       "label": "Emprunt refusé"
+      }
+     ],
+     "say": "Sans l'en-tête, l'API ne lit pas le corps : **400**. La requête est partie, la réponse est arrivée : `fetch` n'a pas échoué."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "update",
+   "label": "modifier, supprimer",
+   "title": "Modifier et supprimer : PUT, DELETE et le 204 sans corps",
+   "body": [
+    "PUT envoie l'emprunt complet ; DELETE répond 204, sans corps à lire."
+   ],
+   "hud": [
+    {
+     "label": "réponse",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "page",
+    "table",
+    "state",
+    "js",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "js",
+     "to": "api"
+    },
+    {
+     "from": "js",
+     "to": "page"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "table",
+       "label": "case cochée"
+      }
+     ],
+     "say": "On coche « Rendu » sur une ligne : le script envoie l'emprunt **complet**, avec `returned: true`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "PUT /loans/3",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "200 + emprunt",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "200 OK",
+       "tone": "g"
+      }
+     ],
+     "set": [
+      {
+       "id": "table",
+       "label": "ligne à jour",
+       "tone": "g"
+      }
+     ],
+     "say": "L'API répond 200 avec l'emprunt enregistré : le script remplace la ligne par **ce que l'API a renvoyé**."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "DELETE /loans/3",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "204",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "204 : pas de corps",
+       "tone": "g"
+      }
+     ],
+     "set": [
+      {
+       "id": "table",
+       "label": "4 lignes"
+      }
+     ],
+     "say": "Après `DELETE`, la réponse **204** n'a pas de corps : appeler `response.json()` lèverait une erreur."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "label": "chargement, erreurs",
+   "title": "Chargement, erreur de l'API, API injoignable",
+   "body": [
+    "Trois cas à afficher dans la page : ça charge, l'API refuse, l'API ne répond pas."
+   ],
+   "hud": [
+    {
+     "label": "réponse",
+     "value": "—"
+    }
+   ],
+   "labels": "left",
+   "show": [
+    "page",
+    "table",
+    "form",
+    "state",
+    "js",
+    "api"
+   ],
+   "links": [
+    {
+     "from": "js",
+     "to": "api"
+    },
+    {
+     "from": "js",
+     "to": "page"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "state",
+       "label": "Chargement…"
+      },
+      {
+       "id": "form",
+       "label": "bouton désactivé"
+      }
+     ],
+     "say": "L'API met deux secondes à répondre : la page affiche « Chargement… » et désactive le bouton, pour éviter un double envoi."
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "GET /loans",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "200",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "state",
+       "label": null
+      },
+      {
+       "id": "form",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "200",
+       "tone": "g"
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "POST titre vide",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "js"
+     ],
+     "label": "400 + issues",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "400 : le titre…",
+       "tone": "y"
+      }
+     ],
+     "set": [
+      {
+       "id": "state",
+       "label": "le titre est obligatoire"
+      }
+     ],
+     "say": "L'API refuse (**400**) : `response.ok` vaut `false`. Le script lit le corps d'erreur et affiche le message de l'API."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "api",
+       "tone": "r",
+       "label": "arrêtée"
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "aucune",
+       "tone": "r"
+      }
+     ],
+     "say": "L'API est arrêtée : aucune réponse n'arrive."
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "api"
+     ],
+     "label": "GET /loans",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "state",
+       "label": "Impossible de charger…"
+      }
+     ],
+     "say": "Cette fois, `fetch` **rejette** : `TypeError: Failed to fetch`. Le `catch` affiche « Impossible de charger les emprunts »."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+title: "Une application web avec Node"
+description: "Node.js client et serveur, en TCP, en UDP et en HTTP ; un serveur HTTP écrit à la main avec node:http, qui répond en HTML ou en JSON et enregistre ce qu'on lui envoie ; les frameworks web de Node et ce qu'ils prennent en charge ; le même genre de site refait avec Express 5 et EJS ; puis une application de réservation qui ne laisse passer qu'une réservation quand deux arrivent en même temps."
+level: intermediate
+tags: [nodejs, http, express, ejs, web]
+prerequisites: "Savoir écrire et lancer un script Node.js, avec import / export, npm, async / await et les fichiers : la stack « Node.js : premiers pas » (node-first-steps). La stack « Node.js et les bases de données » (node-databases) est conseillée pour le chemin SQLite du lab Express, et exigée pour le challenge."
+layers:
+  - title: "Le serveur à la main"
+    summary: "Node client et serveur sur plusieurs protocoles, l'API node:http, puis un serveur écrit sans framework"
+    contents:
+      - { slug: node-network, role: read-first }
+      - { slug: node-http-server }
+      - { slug: node-http-lab }
+  - title: "Avec un framework"
+    summary: "Les familles de frameworks web, Express 5 et ses quatre outils, puis un site d'emprunts avec Express et EJS"
+    contents:
+      - { slug: node-frameworks, role: read-first }
+      - { slug: express-basics }
+      - { slug: express-web-lab }
+  - title: "Prouver"
+    summary: "Réserver un créneau, même à deux en même temps : contrainte d'unicité et transaction"
+    contents:
+      - { slug: slot-booking-challenge, role: proof }

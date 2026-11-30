@@ -1,0 +1,22 @@
+title: "Node.js : premiers pas"
+description: "Exécuter du JavaScript avec Node.js : le REPL, un fichier, process et ses arguments ; les modules ES et CommonJS ; npm, ses dépendances et ses scripts ; lire et écrire des fichiers avec des chemins qui ne dépendent pas du dossier courant ; la boucle d'événements, async et await ; un fichier TypeScript lancé par Node. Puis vos premiers scripts : des arguments, un CSV converti en JSON, une API interrogée avec fetch, le tout lancé par npm et réécrit en TypeScript."
+level: beginner
+tags: [nodejs, javascript, npm, typescript]
+prerequisites: "Avoir Node.js 24 installé et savoir ce qui distingue le navigateur de Node.js : la stack « JavaScript hors du navigateur » (js-runtimes), https://byte-layers.com/fr/stacks/js-runtimes. Le JavaScript de base (variables, fonctions, tableaux, objets, boucles) est supposé connu."
+layers:
+  - title: "Lancer du JavaScript avec Node"
+    summary: "Le REPL, un fichier, process, puis les modules et npm"
+    contents:
+      - { slug: node-environment, role: read-first }
+      - { slug: node-modules }
+      - { slug: npm-packages }
+  - title: "Fichiers et asynchrone"
+    summary: "Lire et écrire des fichiers, la boucle d'événements, async et await"
+    contents:
+      - { slug: node-fs-paths }
+      - { slug: node-async }
+  - title: "TypeScript et premiers scripts"
+    summary: "Un .ts lancé par Node, puis vos premiers scripts, du premier fichier à la version TypeScript"
+    contents:
+      - { slug: node-typescript }
+      - { slug: node-first-steps-lab }

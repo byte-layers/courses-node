@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emprunts de la bibliothèque</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Emprunts de la bibliothèque</h1>
+
+    <form id="loan-form" novalidate>
+      <label>Titre <input name="title" autocomplete="off"></label>
+      <label>Emprunteur <input name="borrower" autocomplete="off"></label>
+      <label>À rendre le <input name="dueDate" type="date"></label>
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <nav class="tabs" aria-label="Filtrer les emprunts">
+      <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" data-filter="current" aria-pressed="false">En cours</button>
+      <button type="button" data-filter="late" aria-pressed="false">En retard</button>
+      <button type="button" data-filter="returned" aria-pressed="false">Rendus</button>
+    </nav>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <table>
+      <thead>
+        <tr><th>Titre</th><th>Emprunteur</th><th>À rendre le</th><th>Rendu</th><th></th></tr>
+      </thead>
+      <tbody id="loans"></tbody>
+    </table>
+
+    <p id="summary"></p>
+  </main>
+</body>
+</html>

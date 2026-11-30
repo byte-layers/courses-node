@@ -1,0 +1,725 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "cli-anatomy-cli",
+ "title": "Anatomie d'un outil en ligne de commande",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "programme"
+  },
+  {
+   "tone": "y",
+   "label": "entrée"
+  },
+  {
+   "tone": "g",
+   "label": "stdout, réussi"
+  },
+  {
+   "tone": "r",
+   "label": "stderr, échoué"
+  }
+ ],
+ "entities": [
+  {
+   "id": "shell",
+   "kind": "node",
+   "at": [
+    -4.5,
+    4.5
+   ],
+   "tone": "i",
+   "title": "terminal",
+   "icon": ">_",
+   "detail": "Le **shell** découpe la ligne de commande en mots, puis lance `node` avec ces mots."
+  },
+  {
+   "id": "prog",
+   "kind": "program",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "tone": "v",
+   "title": "import.mjs",
+   "detail": "Le programme reçoit les mots dans le tableau `process.argv`."
+  },
+  {
+   "id": "a0",
+   "kind": "file",
+   "at": [
+    1.5,
+    7.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "tone": "n",
+   "title": "argv[0]",
+   "label": "node"
+  },
+  {
+   "id": "a1",
+   "kind": "file",
+   "at": [
+    3.5,
+    5.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "tone": "n",
+   "title": "argv[1]",
+   "label": "import.mjs"
+  },
+  {
+   "id": "a2",
+   "kind": "file",
+   "at": [
+    5.5,
+    3.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "tone": "y",
+   "title": "argv[2]",
+   "label": "centre.csv"
+  },
+  {
+   "id": "a3",
+   "kind": "file",
+   "at": [
+    7.5,
+    1.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "tone": "b",
+   "title": "argv[3]",
+   "label": "--sort"
+  },
+  {
+   "id": "a4",
+   "kind": "file",
+   "at": [
+    9.5,
+    -0.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "tone": "b",
+   "title": "argv[4]",
+   "label": "date"
+  },
+  {
+   "id": "csv",
+   "kind": "file",
+   "at": [
+    -4.5,
+    4.5
+   ],
+   "tone": "y",
+   "title": "centre.csv",
+   "detail": "Le fichier que le programme lit : il le reçoit par son nom, en argument."
+  },
+  {
+   "id": "json",
+   "kind": "file",
+   "at": [
+    0.5,
+    -7.5
+   ],
+   "tone": "g",
+   "title": "loans.json",
+   "detail": "`> loans.json` envoie la **sortie standard** (*stdout*) dans ce fichier."
+  },
+  {
+   "id": "screen",
+   "kind": "node",
+   "at": [
+    7.5,
+    -0.5
+   ],
+   "size": [
+    2.2,
+    2.2,
+    1
+   ],
+   "tone": "r",
+   "title": "écran",
+   "icon": ">_",
+   "detail": "La **sortie d'erreur** (*stderr*) reste à l'écran, même quand stdout est redirigée."
+  },
+  {
+   "id": "next",
+   "kind": "program",
+   "at": [
+    -6.0,
+    -3.0
+   ],
+   "tone": "n",
+   "title": "commande suivante",
+   "detail": "Après `&&`, le shell ne lance la commande suivante que si le code de sortie vaut **0**."
+  },
+  {
+   "id": "pkg",
+   "kind": "file",
+   "at": [
+    -4.5,
+    -3.5
+   ],
+   "tone": "y",
+   "title": "package.json",
+   "label": "\"bin\": compter",
+   "detail": "Le champ **`bin`** de `package.json` associe un nom de commande à un fichier du paquet."
+  },
+  {
+   "id": "link",
+   "kind": "file",
+   "at": [
+    3.5,
+    4.5
+   ],
+   "tone": "b",
+   "title": "compter",
+   "label": "lien dans le PATH",
+   "detail": "À l'installation globale, npm crée un **lien** vers le fichier, dans un dossier où le shell cherche les commandes (le `PATH`)."
+  }
+ ],
+ "steps": [
+  {
+   "id": "argv",
+   "label": "process.argv",
+   "title": "Le shell découpe la ligne, le programme reçoit des mots",
+   "body": [
+    "Chaque mot de la commande devient une case de `process.argv` ; les deux premières sont toujours `node` et le script."
+   ],
+   "labels": "above",
+   "show": [
+    "shell",
+    "prog"
+   ],
+   "links": [
+    {
+     "from": "shell",
+     "to": "prog"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "vous@poste — bash",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node/csv-import"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node import.mjs centre.csv --sort date"
+    },
+    {
+     "do": "send",
+     "path": [
+      "shell",
+      "prog"
+     ],
+     "label": "5 mots",
+     "tone": "i"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a0",
+      "a1"
+     ],
+     "say": "Le shell coupe la ligne aux espaces et lance `node` avec ces mots."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "process.argv"
+      }
+     ],
+     "say": "Le programme les reçoit dans `process.argv` : `node`, puis le chemin du script.",
+     "ms": 600
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a2"
+     ],
+     "say": "Puis les **arguments** : `centre.csv` est un fichier à lire, un argument **positionnel**."
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a3",
+      "a4"
+     ],
+     "say": "`--sort date` est une **option** et sa valeur : deux mots de plus, que le programme doit reconnaître lui-même."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "streams",
+   "label": "stdout, stderr",
+   "title": "Le résultat sur stdout, les messages sur stderr",
+   "body": [
+    "`console.log` écrit sur la sortie standard, `console.error` sur la sortie d'erreur : on peut les séparer."
+   ],
+   "labels": "left",
+   "show": [
+    "csv",
+    {
+     "id": "prog",
+     "label": null
+    }
+   ],
+   "links": [
+    {
+     "from": "csv",
+     "to": "prog"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "vous@poste — bash",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node/csv-import"
+    }
+   ],
+   "hud": [
+    {
+     "label": "stdout",
+     "value": "—"
+    },
+    {
+     "label": "stderr",
+     "value": "—"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node import.mjs centre.csv > loans.json"
+    },
+    {
+     "do": "send",
+     "path": [
+      "csv",
+      "prog"
+     ],
+     "label": "lit",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "json",
+      "screen"
+     ],
+     "link": [
+      {
+       "from": "prog",
+       "to": "json",
+       "label": "stdout"
+      },
+      {
+       "from": "prog",
+       "to": "screen",
+       "label": "stderr"
+      }
+     ],
+     "say": "Le programme lit le fichier dont il a reçu le nom."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "prog",
+      "json"
+     ],
+     "label": "JSON",
+     "tone": "g"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "stdout",
+       "value": "loans.json",
+       "tone": "g"
+      }
+     ],
+     "set": [
+      {
+       "id": "json",
+       "label": "5 emprunts"
+      }
+     ],
+     "say": "`console.log` écrit le JSON sur **stdout** ; `> loans.json` l'envoie dans le fichier, rien ne s'affiche."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "prog",
+      "screen"
+     ],
+     "label": "rapport",
+     "tone": "r"
+    },
+    {
+     "do": "output",
+     "text": "  rejetée : centre.csv:4 : 5 champs au lieu de 4"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "stderr",
+       "value": "écran",
+       "tone": "r"
+      }
+     ],
+     "say": "`console.error` écrit le rapport sur **stderr** : il reste à l'écran, hors du JSON."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "exit",
+   "label": "code de sortie",
+   "title": "Le code de sortie dit au shell si tout s'est bien passé",
+   "body": [
+    "0 veut dire « réussi », tout autre nombre « échoué » : c'est ce que lisent `&&` et les scripts qui enchaînent."
+   ],
+   "labels": "above",
+   "show": [
+    "shell",
+    {
+     "id": "prog",
+     "title": "compter.mjs",
+     "label": null
+    },
+    {
+     "id": "next",
+     "dim": true,
+     "label": "echo suite"
+    }
+   ],
+   "links": [
+    {
+     "from": "shell",
+     "to": "prog"
+    },
+    {
+     "from": "prog",
+     "to": "shell",
+     "dashed": true
+    },
+    {
+     "from": "shell",
+     "to": "next"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "vous@poste — bash",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node"
+    }
+   ],
+   "hud": [
+    {
+     "label": "code de sortie",
+     "value": "—"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "node compter.mjs livres.txt && echo suite"
+    },
+    {
+     "do": "send",
+     "path": [
+      "shell",
+      "prog"
+     ],
+     "label": "lance",
+     "tone": "i"
+    },
+    {
+     "do": "output",
+     "text": "3"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "code de sortie",
+       "value": "0 : réussi",
+       "tone": "g"
+      }
+     ],
+     "say": "Le fichier existe : le programme écrit `3` et se termine avec le code **0**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "shell",
+      "next"
+     ],
+     "label": "0",
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "suite"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "next",
+       "dim": false
+      }
+     ],
+     "say": "Le shell lit 0 : `&&` lance la commande suivante."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "next",
+       "dim": true
+      }
+     ],
+     "hud": [
+      {
+       "label": "code de sortie",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "ms": 400
+    },
+    {
+     "do": "type",
+     "text": "node compter.mjs absent.txt && echo suite"
+    },
+    {
+     "do": "send",
+     "path": [
+      "shell",
+      "prog"
+     ],
+     "label": "lance",
+     "tone": "i"
+    },
+    {
+     "do": "output",
+     "text": "compter : impossible de lire absent.txt (ENOENT)",
+     "as": "error"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "code de sortie",
+       "value": "2 : échoué",
+       "tone": "r"
+      }
+     ],
+     "say": "Le fichier manque : le message part sur stderr, et `process.exit(2)` rend le code **2**."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "next",
+       "label": "pas lancée"
+      }
+     ],
+     "say": "Le shell lit 2 : la commande suivante ne part pas. Un outil qui sort en 0 après une erreur ferait continuer la chaîne."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "bin",
+   "label": "shebang, bin",
+   "title": "Une commande à son nom : le shebang et le champ bin",
+   "body": [
+    "La première ligne `#!/usr/bin/env node` dit quel programme lance le fichier ; `bin` lui donne un nom de commande."
+   ],
+   "labels": "left",
+   "show": [
+    "pkg",
+    {
+     "id": "prog",
+     "title": "compter.mjs",
+     "label": "#!/usr/bin/env node"
+    }
+   ],
+   "links": [
+    {
+     "from": "pkg",
+     "to": "prog"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "vous@poste — bash",
+     "prompt": "vous@poste",
+     "cwd": "~/byte-layers/node/compter"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "chmod +x compter.mjs && ./compter.mjs livres.txt"
+    },
+    {
+     "do": "output",
+     "text": "3"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "lancé par ./compter.mjs"
+      }
+     ],
+     "say": "Rendu exécutable par `chmod +x`, le fichier se lance seul : le **shebang** dit au système de passer par `node`."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "type",
+     "text": "npm install -g ."
+    },
+    {
+     "do": "output",
+     "text": "added 1 package in 252ms"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "link"
+     ],
+     "link": [
+      {
+       "from": "link",
+       "to": "prog"
+      }
+     ],
+     "say": "Installé en global, le paquet obtient sa commande : npm crée un **lien** `compter` vers le fichier."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "type",
+     "text": "compter livres.txt"
+    },
+    {
+     "do": "output",
+     "text": "3"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prog",
+       "label": "lancé par compter"
+      }
+     ],
+     "say": "Le shell trouve `compter` dans le `PATH`, suit le lien, et le shebang lance Node."
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  }
+ ]
+}

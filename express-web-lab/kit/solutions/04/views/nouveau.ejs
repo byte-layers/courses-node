@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Nouvel emprunt</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Nouvel emprunt</h1>
+  <% if (erreur) { %>
+    <p class="erreur"><%= erreur %></p>
+  <% } %>
+  <form method="post" action="/emprunts">
+    <label>Livre <input name="livre" value="<%= valeurs.livre ?? '' %>"></label>
+    <label>Lecteur <input name="lecteur" value="<%= valeurs.lecteur ?? '' %>"></label>
+    <label>Retour prévu <input name="retour" type="date" value="<%= valeurs.retour ?? '' %>"></label>
+    <button>Enregistrer</button>
+  </form>
+  <p><a href="/emprunts">Retour à la liste</a></p>
+</body>
+</html>

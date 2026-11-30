@@ -1,0 +1,721 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-fs-paths",
+ "title": "Fichiers et chemins",
+ "lang": "fr",
+ "kit": "feuillete",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "projet, code"
+  },
+  {
+   "tone": "n",
+   "label": "données"
+  },
+  {
+   "tone": "b",
+   "label": "module de Node"
+  },
+  {
+   "tone": "r",
+   "label": "introuvable"
+  }
+ ],
+ "entities": [
+  {
+   "id": "term",
+   "kind": "node",
+   "at": [
+    1.0,
+    8.0
+   ],
+   "tone": "i",
+   "title": "terminal",
+   "icon": ">_",
+   "detail": "Le terminal est ouvert dans un **dossier courant** : c'est de là que partent les chemins relatifs."
+  },
+  {
+   "id": "proj",
+   "kind": "layer",
+   "at": [
+    0.0,
+    -1.0
+   ],
+   "size": [
+    5.2,
+    5.2,
+    0.5
+   ],
+   "tone": "y",
+   "title": "biblio",
+   "detail": "Le dossier du projet."
+  },
+  {
+   "id": "script",
+   "kind": "file",
+   "in": "proj",
+   "at": [
+    -0.35,
+    1.25,
+    0.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "y",
+   "title": "lire.js",
+   "detail": "Le script qui lit le fichier de données."
+  },
+  {
+   "id": "csv",
+   "kind": "file",
+   "in": "proj",
+   "at": [
+    0.35,
+    -1.25,
+    0.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "n",
+   "title": "data/emprunts.csv",
+   "detail": "Le fichier de données, dans le sous-dossier `data` du projet."
+  },
+  {
+   "id": "ghost",
+   "kind": "file",
+   "at": [
+    -6.0,
+    3.0
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "r",
+   "title": "~/data/emprunts.csv",
+   "label": "n'existe pas",
+   "detail": "Là où Node cherche quand le terminal est dans `~` : ce fichier n'existe pas."
+  },
+  {
+   "id": "fs",
+   "kind": "program",
+   "at": [
+    6.5,
+    -3.5
+   ],
+   "tone": "b",
+   "title": "node:fs",
+   "detail": "Le module des fichiers de Node : `readFileSync`, `writeFileSync`, `existsSync`, `mkdirSync`…"
+  },
+  {
+   "id": "json",
+   "kind": "file",
+   "in": "proj",
+   "at": [
+    1.75,
+    0.15,
+    0.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.45
+   ],
+   "tone": "n",
+   "title": "data/emprunts.json",
+   "detail": "Le fichier écrit par le script : du texte JSON."
+  }
+ ],
+ "steps": [
+  {
+   "id": "lire",
+   "label": "Lire",
+   "title": "readFileSync rend des octets, ou du texte avec \"utf8\"",
+   "body": [
+    "`readFileSync(chemin)` lit tout le fichier. Sans encodage, Node rend les octets bruts, un `Buffer`."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "proj",
+    "script",
+    "csv",
+    "fs"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "script"
+    },
+    {
+     "from": "script",
+     "to": "fs"
+    },
+    {
+     "from": "fs",
+     "to": "csv"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "lire.js",
+     "lang": "js",
+     "lines": [
+      "import { readFileSync } from \"node:fs\";",
+      "",
+      "console.log(readFileSync(\"data/emprunts.csv\"));",
+      "console.log(readFileSync(\"data/emprunts.csv\", \"utf8\"));"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "node lire.js"
+    },
+    {
+     "do": "line",
+     "n": 3
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "csv"
+     ],
+     "reply": "octets",
+     "kind": "read",
+     "explain": [
+      "`lire.js` appelle `readFileSync` du module `node:fs`.",
+      "Node lit le fichier sur le disque…",
+      "… et rend son contenu brut : des **octets**."
+     ],
+     "tone": "n"
+    },
+    {
+     "do": "output",
+     "text": "<Buffer 6c 69 76 72 65 2c 6c 65 63 74 65 75 72 ... >"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "csv",
+       "label": "<Buffer …>"
+      }
+     ],
+     "say": "Sans encodage, on obtient un **`Buffer`** : les octets du fichier, en hexadécimal. Illisible."
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "csv"
+     ],
+     "reply": "texte",
+     "kind": "read",
+     "explain": [
+      "Même appel, avec `\"utf8\"` en second argument.",
+      "Node lit le même fichier…",
+      "… et décode les octets en **texte**, accents compris."
+     ],
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "livre,lecteur,jours"
+    },
+    {
+     "do": "output",
+     "text": "Dune,Karim,21"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "csv",
+       "label": "texte"
+      }
+     ],
+     "say": "Avec `\"utf8\"`, une chaîne de caractères qu'on peut découper avec `split`."
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "cwd",
+   "label": "Dossier courant",
+   "title": "Un chemin relatif part du dossier courant, pas du script",
+   "body": [
+    "`\"data/emprunts.csv\"` se lit depuis le dossier où se trouve le terminal. Lancé d'ailleurs, le même script ne trouve plus son fichier."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "proj",
+    "script",
+    "csv",
+    "fs"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "script"
+    },
+    {
+     "from": "script",
+     "to": "fs"
+    },
+    {
+     "from": "fs",
+     "to": "csv"
+    }
+   ],
+   "hud": [
+    {
+     "label": "dossier courant",
+     "value": "~/biblio"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "type",
+     "text": "node lire.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "csv"
+     ],
+     "reply": "texte",
+     "kind": "read",
+     "explain": [
+      "Depuis `~/biblio`, tout va bien.",
+      "`data/emprunts.csv` + dossier courant = `~/biblio/data/emprunts.csv`.",
+      "Le fichier est trouvé."
+     ],
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "livre,lecteur,jours"
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "cd ~"
+    },
+    {
+     "do": "cwd",
+     "path": "~"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "dossier courant",
+       "value": "~",
+       "tone": "y"
+      }
+     ],
+     "say": "Tu changes de dossier : le terminal est maintenant dans `~`, ton dossier personnel."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "type",
+     "text": "node biblio/lire.js"
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "ghost",
+       "dim": true
+      }
+     ],
+     "unlink": [
+      {
+       "from": "fs",
+       "to": "csv"
+      }
+     ],
+     "link": [
+      {
+       "from": "fs",
+       "to": "ghost"
+      }
+     ],
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "ghost"
+     ],
+     "reply": "ENOENT",
+     "kind": "read",
+     "explain": [
+      "Le même script, lancé depuis `~`.",
+      "Node colle le chemin au dossier courant : `~/data/emprunts.csv`.",
+      "Ce fichier n'existe pas : erreur **`ENOENT`** (*no such file*)."
+     ],
+     "tone": "r"
+    },
+    {
+     "do": "output",
+     "text": "Error: ENOENT: no such file or directory, open 'data/emprunts.csv'"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "ghost",
+       "dim": false
+      }
+     ],
+     "say": "Le script n'a pas changé ; seul le dossier courant a changé. Le chemin dépendait de **d'où on lance**."
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "dirname",
+   "label": "import.meta.dirname",
+   "title": "import.meta.dirname : partir du dossier du script",
+   "body": [
+    "`import.meta.dirname` vaut le dossier du fichier qui s'exécute ; `path.join` y colle la suite du chemin."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "proj",
+    "script",
+    "csv",
+    "fs"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "script"
+    },
+    {
+     "from": "script",
+     "to": "fs"
+    },
+    {
+     "from": "fs",
+     "to": "csv"
+    }
+   ],
+   "hud": [
+    {
+     "label": "dossier courant",
+     "value": "~"
+    },
+    {
+     "label": "chemin lu",
+     "value": "?"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "lire.js",
+     "lang": "js",
+     "lines": [
+      "import { readFileSync } from \"node:fs\";",
+      "import path from \"node:path\";",
+      "",
+      "const chemin = path.join(import.meta.dirname,",
+      "  \"data\", \"emprunts.csv\");",
+      "console.log(readFileSync(chemin, \"utf8\"));"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "script",
+       "label": "dirname : ~/biblio"
+      }
+     ],
+     "say": "`import.meta.dirname` vaut `/Users/lea/biblio`, le dossier de `lire.js`, d'où qu'on le lance."
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "chemin lu",
+       "value": "~/biblio/data/…",
+       "tone": "g"
+      }
+     ],
+     "say": "`path.join` assemble les morceaux avec le bon séparateur, `/` ou `\\` sous Windows."
+    },
+    {
+     "do": "type",
+     "text": "node biblio/lire.js"
+    },
+    {
+     "do": "line",
+     "n": 6
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "csv"
+     ],
+     "reply": "texte",
+     "kind": "read",
+     "explain": [
+      "Toujours depuis `~`.",
+      "Le chemin est **absolu** : il ne dépend plus du dossier courant.",
+      "Le fichier est trouvé."
+     ],
+     "tone": "g"
+    },
+    {
+     "do": "output",
+     "text": "livre,lecteur,jours"
+    },
+    {
+     "do": "output",
+     "text": "Dune,Karim,21"
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "ecrire",
+   "label": "Écrire",
+   "title": "JSON.stringify, puis writeFileSync",
+   "body": [
+    "`writeFileSync` écrit du texte : on transforme d'abord le tableau en texte JSON avec `JSON.stringify`."
+   ],
+   "labels": "left",
+   "show": [
+    "term",
+    "proj",
+    "script",
+    "csv",
+    "fs"
+   ],
+   "links": [
+    {
+     "from": "term",
+     "to": "script"
+    },
+    {
+     "from": "script",
+     "to": "fs"
+    }
+   ],
+   "hud": [
+    {
+     "label": "emprunts",
+     "value": "tableau"
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": "ecrire.js (extrait)",
+     "lang": "js",
+     "lines": [
+      "const texte = JSON.stringify(emprunts, null, 2);",
+      "writeFileSync(cible, texte);",
+      "",
+      "const relu = JSON.parse(readFileSync(cible, \"utf8\"));",
+      "console.log(relu[0].livre);"
+     ]
+    },
+    {
+     "kind": "terminal",
+     "title": "léa@pc — bash",
+     "prompt": "léa@pc",
+     "cwd": "~/biblio"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "emprunts",
+       "value": "texte JSON",
+       "tone": "y"
+      }
+     ],
+     "say": "`JSON.stringify(emprunts, null, 2)` fait du tableau un **texte**, indenté de deux espaces pour être lisible."
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "scene",
+     "show": [
+      "json"
+     ],
+     "link": [
+      {
+       "from": "fs",
+       "to": "json"
+      }
+     ],
+     "say": "`writeFileSync(cible, texte)` crée le fichier, ou le **remplace** entièrement s'il existe."
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "json"
+     ],
+     "label": "texte JSON",
+     "explain": [
+      "Le script passe le texte à `node:fs`…",
+      "… qui l'écrit sur le disque."
+     ],
+     "tone": "n"
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "send",
+     "path": [
+      "script",
+      "fs",
+      "json"
+     ],
+     "reply": "objets",
+     "kind": "read",
+     "explain": [
+      "Pour relire, le chemin inverse : `readFileSync` rend le texte…",
+      "… et `JSON.parse` en refait un tableau d'objets.",
+      "On retrouve `relu[0].livre`."
+     ],
+     "tone": "g"
+    },
+    {
+     "do": "type",
+     "text": "node ecrire.js"
+    },
+    {
+     "do": "output",
+     "text": "Dune"
+    },
+    {
+     "do": "line",
+     "n": 0
+    },
+    {
+     "do": "prompt"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}
