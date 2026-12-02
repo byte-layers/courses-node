@@ -2,6 +2,20 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## js-engine-runtime v4 — 2026-12-02
+
+Retours de Boris du 2/12 (messages 13-15 de `feedbacks/2026-11-30-node-bun-deno/`, hors dépôt) :
+
+- la phrase avant la scène du navigateur reprend sa version : l'hôte (environnement d'exécution), les fichiers de la
+  page, le moteur de rendu, le moteur JavaScript et `document` ;
+- section Node.js réécrite : Node.js a ses propres API (`fs`, `http`, `process`), celles du navigateur (`document`,
+  `window`, `alert`) n'y sont pas ;
+- scène : `lire.js` devient `script.js`, l'étape `node page.js` est retirée, un script `dom.js` (qui appelle
+  `document.querySelector`) s'arrête sur `ReferenceError: document is not defined`.
+
+Règles d'écriture tirées de ces retours : `docs/REGLES_CONTENUS.md`, PR byte-layers/layers-platform#303.
+Pas fait : relecture notée par un agent indépendant.
+
 ## js-engine-runtime v3 — 2026-12-02
 
 Décision de Boris du 2/12 (essai dans `feedbacks/2026-11-30-node-bun-deno/essai-2d/`, hors dépôt) : l'étape

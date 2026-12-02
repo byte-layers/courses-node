@@ -134,14 +134,14 @@
    "id": "dom",
    "kind": "program",
    "at": [
-    -1.5,
-    7.5
+    -5.5,
+    3.5
    ],
    "tone": "n",
-   "title": "document",
-   "label": "absent",
+   "title": "API du navigateur",
+   "label": "absentes",
    "dim": true,
-   "detail": "Pas de page dans Node.js, donc pas de `document` ni de `window` : le **DOM** n'existe que dans le navigateur."
+   "detail": "Les API du navigateur (`document`, `window`, `alert`) n'existent pas dans Node.js : il n'y a pas de page."
   },
   {
    "id": "disque",
@@ -162,7 +162,21 @@
     4.5
    ],
    "tone": "y",
-   "title": "lire.js"
+   "title": "script.js",
+   "label": "fs, console",
+   "detail": "`script.js` lit `notes.txt` avec `fs`, une API de Node.js, et affiche son contenu."
+  },
+  {
+   "id": "domjs",
+   "kind": "file",
+   "at": [
+    -0.5,
+    8.5
+   ],
+   "tone": "y",
+   "title": "dom.js",
+   "label": "document, alert",
+   "detail": "`dom.js` manipule la page avec les fonctions classiques du navigateur : `document.querySelector(\"h1\")`, `window`, `alert(\"Bonjour\")`."
   },
   {
    "id": "hnav",
@@ -421,18 +435,18 @@
   {
    "id": "node",
    "label": "Node.js",
-   "title": "Node.js : le moteur JavaScript et les API du système",
+   "title": "Node.js : le même moteur, d'autres API",
    "body": [
-    "Même langage, autre hôte : plus de page, mais des fichiers, le réseau et le programme lui-même."
+    "Node.js a ses propres API, que le navigateur n'a pas ; celles du navigateur n'y sont pas."
    ],
    "hud": [
     {
-     "label": "fichiers",
+     "label": "fs, process",
      "value": "—"
     },
     {
-     "label": "page",
-     "value": "aucune"
+     "label": "document, window",
+     "value": "—"
     }
    ],
    "labels": "left",
@@ -472,7 +486,7 @@
     },
     {
      "do": "type",
-     "text": "node lire.js"
+     "text": "node script.js"
     },
     {
      "do": "send",
@@ -480,7 +494,7 @@
       "fichier",
       "v8"
      ],
-     "label": "lire.js",
+     "label": "script.js",
      "tone": "y"
     },
     {
@@ -488,10 +502,10 @@
      "set": [
       {
        "id": "v8",
-       "note": "exécute lire.js"
+       "note": "exécute script.js"
       }
      ],
-     "say": "Dans un terminal, la commande `node` lance **Node.js**, avec le moteur **V8** : le même que dans Chrome."
+     "say": "`node script.js` lance **Node.js**, qui confie le script au moteur **V8** : le même que dans Chrome."
     },
     {
      "do": "wait",
@@ -505,27 +519,60 @@
       "disque"
      ],
      "label": "fs",
-     "reply": "contenu",
+     "reply": "notes.txt",
      "tone": "i"
     },
     {
      "do": "scene",
      "hud": [
       {
-       "label": "fichiers",
-       "value": "accessibles",
+       "label": "fs, process",
+       "value": "Node.js",
        "tone": "g"
       }
      ],
-     "say": "Le script appelle les **API de Node.js** : lire un fichier avec `fs`, sur le disque de la machine."
+     "say": "Node.js a **ses propres API**, que le navigateur n'a pas : ici `fs` lit un fichier sur le disque."
     },
     {
      "do": "output",
-     "text": "notes.txt : Bonjour depuis le disque"
+     "text": "Bonjour depuis le disque"
     },
     {
      "do": "wait",
-     "ms": 900
+     "ms": 1000
+    },
+    {
+     "do": "scene",
+     "show": [
+      {
+       "id": "domjs",
+       "note": "manipule la page"
+      }
+     ],
+     "set": [
+      {
+       "id": "v8",
+       "note": null
+      }
+     ],
+     "say": "Un autre script, `dom.js`, utilise les fonctions classiques du navigateur : `document.querySelector`, `window`, `alert`."
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    },
+    {
+     "do": "type",
+     "text": "node dom.js"
+    },
+    {
+     "do": "send",
+     "path": [
+      "domjs",
+      "v8"
+     ],
+     "label": "dom.js",
+     "tone": "y"
     },
     {
      "do": "scene",
@@ -534,16 +581,16 @@
      ],
      "link": [
       {
+       "from": "domjs",
+       "to": "v8"
+      },
+      {
        "from": "v8",
        "to": "dom",
        "dashed": true
       }
      ],
-     "say": "Ce que Node.js n'a pas : une page. `document` et `window` n'existent pas ici."
-    },
-    {
-     "do": "type",
-     "text": "node page.js"
+     "say": "Node.js ne les fournit pas : il n'y a pas de page."
     },
     {
      "do": "output",
@@ -553,11 +600,22 @@
      "do": "scene",
      "set": [
       {
+       "id": "domjs",
+       "note": "erreur"
+      },
+      {
        "id": "dom",
        "label": "is not defined"
       }
      ],
-     "say": "Un script qui parle à la page s'arrête net : **ReferenceError**, le nom `document` est inconnu."
+     "hud": [
+      {
+       "label": "document, window",
+       "value": "absents",
+       "tone": "r"
+      }
+     ],
+     "say": "Le script s'arrête sur une erreur : `document is not defined`."
     },
     {
      "do": "prompt"

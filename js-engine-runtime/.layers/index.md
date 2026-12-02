@@ -40,11 +40,10 @@ Le moteur comprend **le langage** : calculer, comparer, ranger des valeurs dans 
 
 ## Le navigateur : un moteur de rendu, un moteur JavaScript, des API
 
-Le premier hôte du JavaScript, c'est le navigateur. Une page lui arrive en plusieurs fichiers : le HTML
-(`index.html`), qui annonce la mise en forme (`style.css`) avec une balise `<link>` et le script (`script.js`) avec une
-balise `<script>`. Pour les traiter, le navigateur contient deux moteurs : un **moteur de rendu**, qui dessine la page à
-partir du HTML et du CSS, et un **moteur JavaScript**, qui exécute le script. Il prête aussi des outils au moteur
-JavaScript, par exemple `document`, qui permet au script de modifier la page.
+Le premier hôte (environnement d'exécution du JavaScript), c'est le navigateur. Une page lui arrive en plusieurs
+parties ou fichiers : le HTML, le CSS et le JS. Pour les traiter, le navigateur contient deux moteurs : un **moteur de
+rendu**, qui dessine la page à partir du HTML et du CSS, et un **moteur JavaScript**, qui exécute les scripts. Il prête
+aussi des outils au moteur JavaScript, par exemple `document`, qui permet au script de modifier la page.
 
 ```scene
 lesson: assets/browser.scene.json
@@ -98,7 +97,9 @@ lesson: assets/engine-host.scene.json
 step: node
 ```
 
-Dans un **terminal** (la fenêtre où l'on tape des commandes), `node lire.js` lance Node.js, qui confie le script au moteur **V8**, celui de Chrome. Le script lit le fichier `notes.txt` et affiche son contenu. Node.js ne prête pas de page au script, mais les **API du système**, des modules JavaScript qui s'appuient sur du C et du C++ : lire et écrire des fichiers (`fs`), parler au réseau (`http`), connaître le programme lancé (`process`). Un script qui cherche `document` s'arrête sur une `ReferenceError` : ce nom n'existe pas ici.
+Dans un **terminal** (la fenêtre où l'on tape des commandes), `node script.js` lance Node.js, qui confie le script à son moteur JavaScript (il embarque **V8**, le moteur JavaScript de Chrome). Le moteur est donc le même, mais les API, elles, changent.
+
+Node.js a **ses propres API**, des fonctions que le navigateur n'a pas : lire et écrire des fichiers (`fs`), parler au réseau (`http`), connaître le programme lancé (`process`). Elles s'appuient sur du C et du C++. À l'inverse, les API du navigateur n'existent pas dans Node.js : ni `document`, ni `window`, ni `alert`. Un script comme `dom.js`, qui s'en sert, s'arrête sur une erreur : `ReferenceError: document is not defined`.
 
 ## Le langage suit le moteur, les API restent à l'hôte
 
