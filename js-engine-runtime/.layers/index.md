@@ -40,12 +40,14 @@ Le moteur comprend **le langage** : calculer, comparer, ranger des valeurs dans 
 
 ## Le navigateur : un moteur de rendu, un moteur JavaScript, des API
 
-Le premier hôte du JavaScript, c'est le navigateur. Il contient deux moteurs : un **moteur de rendu**, qui dessine la
-page à partir du HTML et du CSS, et un **moteur JavaScript**, qui exécute les scripts. Il prête aussi des outils au
-moteur JavaScript, par exemple `document`, qui permet au script de modifier la page.
+Le premier hôte du JavaScript, c'est le navigateur. Une page lui arrive en plusieurs fichiers : le HTML
+(`index.html`), qui annonce la mise en forme (`style.css`) avec une balise `<link>` et le script (`script.js`) avec une
+balise `<script>`. Pour les traiter, le navigateur contient deux moteurs : un **moteur de rendu**, qui dessine la page à
+partir du HTML et du CSS, et un **moteur JavaScript**, qui exécute le script. Il prête aussi des outils au moteur
+JavaScript, par exemple `document`, qui permet au script de modifier la page.
 
 ```scene
-lesson: assets/engine-host.scene.json
+lesson: assets/browser.scene.json
 step: browser
 ```
 

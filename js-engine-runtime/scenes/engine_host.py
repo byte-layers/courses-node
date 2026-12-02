@@ -1,5 +1,7 @@
 """Scènes du bit « Le moteur JavaScript et son hôte » (courses-node/js-engine-runtime), kit Feuilleté.
 
+L'étape du navigateur est à plat, dans sa propre leçon : scenes/browser.py (kit plan, décision de Boris du 2026-12-02).
+
 L'exemple : un même petit script (bonjour.js) passe d'un hôte à l'autre, le navigateur puis Node.js.
 
 Dessin, une règle par sorte (la même dans toute la stack js-runtimes, et proche du stack JavaScript de courses-web-basics) :
@@ -7,7 +9,7 @@ Dessin, une règle par sorte (la même dans toute la stack js-runtimes, et proch
 - un moteur JavaScript = un bloc node pervenche (v), icône JS ; son nom (V8, SpiderMonkey…) va dans son label ;
 - un hôte (le navigateur, Node.js) = un plateau neutre (n) qui porte ce qu'il fournit : le moteur, et ses API ;
 - une API de l'hôte = un bloc program : bleu (b) pour les API du navigateur (la page), encre (i) pour celles du système ;
-- le moteur de rendu = un bloc node bleu (b) ; la page affichée = un plateau bleu (b) ;
+- (étape navigateur : scenes/browser.py, kit plan)
 - le disque = un store neutre (n) ; ce qui manque (pas de DOM dans Node) = un bloc estompé, relié en pointillé.
 Lecture de bas en haut : ce qui commande devant (le script, le terminal), ce qui est commandé derrière.
 """
@@ -38,22 +40,6 @@ ents = [
     {"id": "m-jsc", "kind": "node", "at": G(7.5, -2), "tone": "v", "icon": "JS", "label": "JavaScriptCore", "sub": "Safari"},
     {"id": "ecma", "kind": "file", "at": G(0, -13), "size": [2.2, 2.2, 0.5], "tone": "n", "title": "ECMAScript",
      "detail": "**ECMAScript** : la norme qui décrit le langage. Tous les moteurs la suivent, d'où le même résultat partout."},
-
-    # --- étape navigateur
-    {"id": "nav", "kind": "layer", "at": G(0, -2), "size": [9, 9, H], "tone": "n", "title": "navigateur",
-     "detail": "Le **navigateur** est l'hôte du moteur JavaScript : il lui fournit une page à modifier et des outils."},
-    {"id": "rendu", "kind": "node", "in": "nav", "at": on(-5, -0.6), "tone": "b", "title": "moteur de rendu",
-     "sub": "HTML + CSS",
-     "detail": "Le **moteur de rendu** lit le HTML et le CSS, et dessine la page à l'écran."},
-    {"id": "jsnav", "kind": "node", "in": "nav", "at": on(5, -0.6), "tone": "v", "title": "moteur JavaScript", "icon": "JS"},
-    {"id": "apinav", "kind": "program", "in": "nav", "at": on(0, -5.2), "tone": "b", "title": "API du navigateur",
-     "label": "document, window",
-     "detail": "Les **API du navigateur** : des objets que le navigateur donne au script. `document` (la page, le **DOM**), "
-               "`window` (la fenêtre), `fetch` (le réseau), `console`…"},
-    {"id": "html", "kind": "file", "at": G(-9, -13), "tone": "y", "title": "index.html"},
-    {"id": "js", "kind": "file", "at": G(9, -13), "tone": "y", "title": "script.js"},
-    {"id": "page", "kind": "layer", "at": G(1, 14), "size": [4.2, 4.2, 0.35], "tone": "b", "title": "page affichée",
-     "label": "Bonjour"},
 
     # --- étape node
     {"id": "machine", "kind": "layer", "at": G(-1, -3), "size": [7.4, 7.4, H], "tone": "n", "title": "Node.js",
@@ -108,35 +94,6 @@ steps.append({
         scene(say="Le même code donne le même résultat partout : tous suivent la norme du langage, **ECMAScript**.",
               show=["ecma"], link=[L("moteur", "ecma", dashed=True), L("m-sm", "ecma", dashed=True), L("m-jsc", "ecma", dashed=True)],
               hud=[hud("langage", "le même partout", "g")]),
-        wait(2400),
-    ],
-})
-
-# ---------- 2. Le navigateur : rendu + moteur + API
-steps.append({
-    "id": "browser", "label": "Le navigateur", "title": "Le navigateur : un moteur de rendu, un moteur JavaScript, des API",
-    "body": ["Le script ne dessine rien lui-même : il demande, par les API du navigateur, et le moteur de rendu redessine."],
-    "hud": [{"label": "page", "value": "—"}],
-    "labels": "left",
-    "show": ["nav", "rendu", "jsnav", "apinav", "html", "js"],
-    "links": [L("html", "rendu"), L("js", "jsnav"), L("jsnav", "apinav"), L("apinav", "rendu")],
-    "script": [
-        wait(700),
-        send(["html", "rendu"], tone="y", label="HTML, CSS"),
-        scene(say="Le **moteur de rendu** lit le HTML et le CSS, et dessine la page.",
-              show=["page"], link=[L("rendu", "page")], hud=[hud("page", "« Bonjour »", "b")]),
-        wait(900),
-        send(["js", "jsnav"], tone="y", label="script.js"),
-        scene(say="Le **moteur JavaScript** exécute le script. Il veut changer le titre, mais la page n'est pas à lui.",
-              set=[{"id": "jsnav", "label": "veut changer le titre"}]),
-        wait(800),
-        send(["jsnav", "apinav"], tone="b", label="document"),
-        scene(say="Il passe par les **API du navigateur** : `document`, c'est la page vue par le script, le **DOM**.",
-              set=[{"id": "jsnav", "label": None}]),
-        send(["apinav", "rendu"], tone="b", label="nouveau titre"),
-        send(["rendu", "page"], tone="b", label="redessine"),
-        scene(say="Le navigateur transmet au moteur de rendu, qui **redessine** la page.",
-              set=[{"id": "page", "label": "Bonjour, Ada"}], hud=[hud("page", "« Bonjour, Ada »", "g")]),
         wait(2400),
     ],
 })

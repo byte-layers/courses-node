@@ -2,6 +2,17 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## js-engine-runtime v3 — 2026-12-02
+
+Décision de Boris du 2/12 (essai dans `feedbacks/2026-11-30-node-bun-deno/essai-2d/`, hors dépôt) : l'étape
+« Le navigateur » passe à plat (kit plan), dans sa propre leçon `assets/browser.scene.json` (générateur
+`scenes/browser.py`). Le navigateur reçoit index.html ; `<link>` fait charger style.css, `<script>` fait charger
+script.js ; les trois fichiers sont dans le cadre du navigateur. Les autres étapes restent en Feuilleté.
+La phrase avant la scène annonce les fichiers et les deux balises.
+
+Demande le moteur avec l'étiquette de zone lisible en mode sombre (byte-layers/layers-platform#304) : tag posé après
+sa mise en ligne. Pas fait : relecture notée par un agent indépendant.
+
 ## v2 de 31 contenus et des 7 stacks — 2026-12-01
 
 Règles de style des bits (retours de Boris du 30/11, `feedbacks/2026-11-30-node-bun-deno/` hors dépôt ; règles dans

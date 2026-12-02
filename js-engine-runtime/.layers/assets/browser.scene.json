@@ -1,0 +1,359 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "js-browser",
+ "title": "Le navigateur, hôte du JavaScript",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "fichier"
+  },
+  {
+   "tone": "b",
+   "label": "rendu, page"
+  },
+  {
+   "tone": "v",
+   "label": "moteur JavaScript"
+  }
+ ],
+ "entities": [
+  {
+   "id": "nav",
+   "kind": "zone",
+   "at": [
+    0,
+    -2.5
+   ],
+   "size": [
+    22,
+    21
+   ],
+   "label": "navigateur",
+   "tone": "n"
+  },
+  {
+   "id": "html",
+   "kind": "node",
+   "at": [
+    -7,
+    -8.5
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    1.8,
+    1
+   ],
+   "in": "nav",
+   "title": "index.html",
+   "sub": "la page"
+  },
+  {
+   "id": "css",
+   "kind": "node",
+   "at": [
+    0,
+    -8.5
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    1.8,
+    1
+   ],
+   "in": "nav",
+   "title": "style.css",
+   "sub": "la mise en forme"
+  },
+  {
+   "id": "js",
+   "kind": "node",
+   "at": [
+    7,
+    -8.5
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    1.8,
+    1
+   ],
+   "in": "nav",
+   "title": "script.js",
+   "sub": "le comportement"
+  },
+  {
+   "id": "rendu",
+   "kind": "program",
+   "at": [
+    -5,
+    -2
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "nav",
+   "title": "moteur de rendu",
+   "label": "HTML + CSS",
+   "detail": "Le **moteur de rendu** lit le HTML et le CSS, et dessine la page."
+  },
+  {
+   "id": "jsnav",
+   "kind": "program",
+   "at": [
+    5,
+    -2
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "nav",
+   "title": "moteur JavaScript",
+   "detail": "Le **moteur JavaScript** exécute les scripts. Il ne dessine rien lui-même."
+  },
+  {
+   "id": "api",
+   "kind": "program",
+   "at": [
+    5,
+    2.5
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    1.8,
+    1
+   ],
+   "in": "nav",
+   "title": "API du navigateur",
+   "label": "document, window, fetch",
+   "detail": "Les **API du navigateur** : des objets que le navigateur prête au script. `document` est la page vue par le script, le **DOM**."
+  },
+  {
+   "id": "page",
+   "kind": "node",
+   "at": [
+    -4,
+    7
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    3,
+    1
+   ],
+   "in": "nav",
+   "title": "page affichée",
+   "sub": "Bonjour"
+  }
+ ],
+ "steps": [
+  {
+   "id": "browser",
+   "label": "Le navigateur",
+   "title": "Le navigateur : un moteur de rendu, un moteur JavaScript, des API",
+   "body": [
+    "La page arrive en plusieurs fichiers : le HTML, puis ceux qu'il annonce. Chaque moteur prend sa part."
+   ],
+   "hud": [
+    {
+     "label": "page",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "nav",
+    "rendu",
+    "jsnav",
+    "api",
+    "html"
+   ],
+   "links": [
+    {
+     "from": "html",
+     "to": "rendu"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "html",
+      "rendu"
+     ],
+     "label": "index.html",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "page",
+       "value": "en lecture",
+       "tone": "y"
+      }
+     ],
+     "say": "Tu ouvres une page : le navigateur reçoit **index.html**, et le **moteur de rendu** le lit de haut en bas."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "css"
+     ],
+     "link": [
+      {
+       "from": "css",
+       "to": "rendu"
+      }
+     ],
+     "say": "Une balise `<link>` annonce **style.css** : le navigateur va le chercher.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "css",
+      "rendu"
+     ],
+     "label": "style.css",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "page"
+     ],
+     "link": [
+      {
+       "from": "rendu",
+       "to": "page"
+      }
+     ],
+     "hud": [
+      {
+       "label": "page",
+       "value": "« Bonjour »",
+       "tone": "b"
+      }
+     ],
+     "say": "Avec le HTML et le CSS, le moteur de rendu **dessine la page**."
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "scene",
+     "show": [
+      "js"
+     ],
+     "link": [
+      {
+       "from": "js",
+       "to": "jsnav"
+      }
+     ],
+     "say": "Une balise `<script>` annonce **script.js** : il part au **moteur JavaScript**.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "js",
+      "jsnav"
+     ],
+     "label": "script.js",
+     "tone": "y"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "jsnav",
+       "to": "api"
+      }
+     ],
+     "say": "Le script veut changer le titre. Il ne dessine rien : il passe par les **API du navigateur**, `document`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "jsnav",
+      "api"
+     ],
+     "label": "document",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "api",
+       "to": "rendu"
+      }
+     ],
+     "ms": 300
+    },
+    {
+     "do": "send",
+     "path": [
+      "api",
+      "rendu"
+     ],
+     "label": "nouveau titre",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "rendu",
+      "page"
+     ],
+     "label": "redessine",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "page",
+       "sub": "Bonjour, Ada"
+      }
+     ],
+     "hud": [
+      {
+       "label": "page",
+       "value": "« Bonjour, Ada »",
+       "tone": "g"
+      }
+     ],
+     "say": "Le moteur de rendu **redessine** la page."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}
