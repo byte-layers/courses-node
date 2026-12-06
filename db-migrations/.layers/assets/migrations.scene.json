@@ -36,7 +36,7 @@
    ],
    "tone": "v",
    "title": "application v3",
-   "detail": "La nouvelle version du code lit la colonne `isbn`."
+   "detail": "La nouvelle version du code lit la colonne `returned_at`."
   },
   {
    "id": "dev",
@@ -73,8 +73,8 @@
    "id": "m1",
    "kind": "file",
    "at": [
-    0.0,
-    8.0
+    -2.0,
+    11.0
    ],
    "size": [
     1.8,
@@ -89,8 +89,8 @@
    "id": "m2",
    "kind": "file",
    "at": [
-    2.0,
-    6.0
+    1.5,
+    7.5
    ],
    "size": [
     1.8,
@@ -104,7 +104,7 @@
    "id": "m3",
    "kind": "file",
    "at": [
-    4.0,
+    5.0,
     4.0
    ],
    "size": [
@@ -119,8 +119,8 @@
    "id": "m4",
    "kind": "file",
    "at": [
-    6.0,
-    2.0
+    8.5,
+    0.5
    ],
    "size": [
     1.8,
@@ -134,8 +134,8 @@
    "id": "runner",
    "kind": "node",
    "at": [
-    -1.0,
-    1.0
+    -1.5,
+    1.5
    ],
    "tone": "v",
    "title": "migrate.js",
@@ -145,7 +145,7 @@
    "id": "db",
    "kind": "store",
    "at": [
-    -5.5,
+    -6.5,
     -3.5
    ],
    "tone": "b",
@@ -165,23 +165,26 @@
    "hud": [
     {
      "label": "schéma attendu",
-     "value": "v3 : avec isbn"
+     "value": "v3"
+    },
+    {
+     "label": "ton poste",
+     "value": "?"
+    },
+    {
+     "label": "recette",
+     "value": "?"
+    },
+    {
+     "label": "production",
+     "value": "?"
     }
    ],
    "show": [
     "code",
-    {
-     "id": "dev",
-     "label": "v3"
-    },
-    {
-     "id": "test",
-     "label": "v2"
-    },
-    {
-     "id": "prod",
-     "label": "v1"
-    }
+    "dev",
+    "test",
+    "prod"
    ],
    "links": [
     {
@@ -208,7 +211,7 @@
       "code",
       "dev"
      ],
-     "label": "SELECT isbn",
+     "label": "SELECT returned_at",
      "reply": "ok",
      "tone": "v"
     },
@@ -220,7 +223,14 @@
        "tone": "g"
       }
      ],
-     "say": "Sur ton poste, tu as ajouté la colonne `isbn` **à la main** : le code marche."
+     "hud": [
+      {
+       "label": "ton poste",
+       "value": "v3",
+       "tone": "g"
+      }
+     ],
+     "say": "Sur ton poste, tu as ajouté la colonne `returned_at` **à la main** : le code marche."
     },
     {
      "do": "send",
@@ -228,7 +238,7 @@
       "code",
       "prod"
      ],
-     "label": "SELECT isbn",
+     "label": "SELECT returned_at",
      "reply": "erreur",
      "tone": "v"
     },
@@ -237,11 +247,17 @@
      "set": [
       {
        "id": "prod",
-       "tone": "r",
-       "label": "v1 : pas d'isbn"
+       "tone": "r"
       }
      ],
-     "say": "En production, personne ne l'a ajoutée : `no such column: isbn`."
+     "hud": [
+      {
+       "label": "production",
+       "value": "v1 ou v2",
+       "tone": "r"
+      }
+     ],
+     "say": "En production, personne ne l'a ajoutée : `no such column: returned_at`."
     },
     {
      "do": "wait",
@@ -252,10 +268,17 @@
      "set": [
       {
        "id": "test",
-       "label": "v2 ? v3 ?"
+       "tone": "y"
       }
      ],
-     "say": "Qui a lancé quoi, sur quelle base ? Sans trace, **personne ne sait** dans quel état est chaque schéma."
+     "hud": [
+      {
+       "label": "recette",
+       "value": "inconnu",
+       "tone": "y"
+      }
+     ],
+     "say": "Et la recette ? Qui a lancé quoi, sur quelle base ? Sans trace, **personne ne sait** dans quel état est chaque schéma."
     },
     {
      "do": "wait",
@@ -274,6 +297,10 @@
     {
      "label": "appliquées",
      "value": "001, 002"
+    },
+    {
+     "label": "en attente",
+     "value": "—"
     }
    ],
    "show": [
@@ -340,10 +367,11 @@
     },
     {
      "do": "scene",
-     "set": [
+     "hud": [
       {
-       "id": "runner",
-       "label": "manque : 003"
+       "label": "en attente",
+       "value": "003",
+       "tone": "y"
       }
      ],
      "say": "`migrate.js` demande à la base ce qui est **déjà appliqué** : 001 et 002."
@@ -384,6 +412,11 @@
        "label": "appliquées",
        "value": "001, 002, 003",
        "tone": "g"
+      },
+      {
+       "label": "en attente",
+       "value": "—",
+       "tone": null
       }
      ],
      "say": "Puis il le **note** dans la table. Relancé, il n'a plus rien à faire ; sur une base vide, il rejoue tout, dans l'ordre."
@@ -405,6 +438,18 @@
     {
      "label": "appliquées",
      "value": "001, 002, 003"
+    },
+    {
+     "label": "modifiées",
+     "value": "aucune"
+    },
+    {
+     "label": "en erreur",
+     "value": "aucune"
+    },
+    {
+     "label": "ajoutées",
+     "value": "aucune"
     }
    ],
    "show": [
@@ -451,8 +496,14 @@
      "set": [
       {
        "id": "m2",
-       "tone": "r",
-       "label": "modifié"
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "modifiées",
+       "value": "002",
+       "tone": "r"
       }
      ],
      "say": "On ajoute un index en **modifiant** `002`, déjà appliqué sur toutes les bases.",
@@ -473,7 +524,13 @@
      "set": [
       {
        "id": "runner",
-       "label": "002 a changé : stop",
+       "tone": "r"
+      }
+     ],
+     "hud": [
+      {
+       "label": "en erreur",
+       "value": "empreinte différente",
        "tone": "r"
       }
      ],
@@ -487,28 +544,29 @@
      "do": "scene",
      "set": [
       {
-       "id": "db",
-       "label": "sans l'index"
-      }
-     ],
-     "say": "Sans ce contrôle, rien ne se passerait : 002 est noté appliqué. Les bases existantes n'auraient **jamais** l'index, les nouvelles si."
-    },
-    {
-     "do": "wait",
-     "ms": 800
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
        "id": "m2",
-       "tone": "g",
-       "label": null
+       "tone": "g"
       },
       {
        "id": "runner",
-       "label": null,
        "tone": "v"
+      }
+     ],
+     "hud": [
+      {
+       "label": "modifiées",
+       "value": "aucune",
+       "tone": null
+      },
+      {
+       "label": "en erreur",
+       "value": "aucune",
+       "tone": null
+      },
+      {
+       "label": "ajoutées",
+       "value": "004",
+       "tone": "y"
       }
      ],
      "show": [
@@ -539,10 +597,6 @@
       {
        "id": "m4",
        "tone": "g"
-      },
-      {
-       "id": "db",
-       "label": "avec l'index"
       }
      ],
      "hud": [
@@ -550,239 +604,14 @@
        "label": "appliquées",
        "value": "001 à 004",
        "tone": "g"
+      },
+      {
+       "label": "ajoutées",
+       "value": "004",
+       "tone": null
       }
      ],
      "say": "004 s'applique partout de la même façon : toutes les bases arrivent au **même schéma**."
-    },
-    {
-     "do": "wait",
-     "ms": 2200
-    }
-   ]
-  },
-  {
-   "id": "tools",
-   "label": "les outils",
-   "title": "Flyway, Liquibase, Knex, TypeORM : le même mécanisme",
-   "body": [
-    "Chaque outil a ses fichiers et sa table de suivi ; le principe ne change pas."
-   ],
-   "hud": [
-    {
-     "label": "outil",
-     "value": "à la main"
-    },
-    {
-     "label": "table de suivi",
-     "value": "migrations"
-    }
-   ],
-   "show": [
-    {
-     "id": "m1",
-     "tone": "g"
-    },
-    {
-     "id": "m2",
-     "tone": "g"
-    },
-    {
-     "id": "m3",
-     "tone": "g"
-    },
-    "runner",
-    "db"
-   ],
-   "links": [
-    {
-     "from": "m1",
-     "to": "runner"
-    },
-    {
-     "from": "m2",
-     "to": "runner"
-    },
-    {
-     "from": "m3",
-     "to": "runner"
-    },
-    {
-     "from": "runner",
-     "to": "db"
-    }
-   ],
-   "script": [
-    {
-     "do": "wait",
-     "ms": 700
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "runner",
-       "title": "Flyway"
-      },
-      {
-       "id": "m1",
-       "title": "V1__create.sql"
-      },
-      {
-       "id": "m2",
-       "title": "V2__add_isbn.sql"
-      },
-      {
-       "id": "m3",
-       "title": "V3__add_returned_at.sql"
-      },
-      {
-       "id": "db",
-       "sub": "flyway_schema_history"
-      }
-     ],
-     "hud": [
-      {
-       "label": "outil",
-       "value": "Flyway",
-       "tone": "v"
-      },
-      {
-       "label": "table de suivi",
-       "value": "flyway_schema_history",
-       "tone": "v"
-      }
-     ],
-     "say": "**Flyway** (Java, mais pour toute appli) : des fichiers `V1__…sql`, une table d'historique avec un checksum.",
-     "ms": 800
-    },
-    {
-     "do": "wait",
-     "ms": 1200
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "runner",
-       "title": "Liquibase"
-      },
-      {
-       "id": "m1",
-       "title": "changelog.xml"
-      },
-      {
-       "id": "m2",
-       "title": "changeset 2"
-      },
-      {
-       "id": "m3",
-       "title": "changeset 3"
-      },
-      {
-       "id": "db",
-       "sub": "DATABASECHANGELOG"
-      }
-     ],
-     "hud": [
-      {
-       "label": "outil",
-       "value": "Liquibase",
-       "tone": "v"
-      },
-      {
-       "label": "table de suivi",
-       "value": "DATABASECHANGELOG",
-       "tone": "v"
-      }
-     ],
-     "say": "**Liquibase** : des *changesets* en SQL, XML ou YAML, une table `DATABASECHANGELOG` avec une empreinte.",
-     "ms": 800
-    },
-    {
-     "do": "wait",
-     "ms": 1200
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "runner",
-       "title": "knex migrate"
-      },
-      {
-       "id": "m1",
-       "title": "…_create_books.mjs"
-      },
-      {
-       "id": "m2",
-       "title": "…_add_isbn.mjs"
-      },
-      {
-       "id": "m3",
-       "title": "…_add_returned_at.mjs"
-      },
-      {
-       "id": "db",
-       "sub": "knex_migrations"
-      }
-     ],
-     "hud": [
-      {
-       "label": "outil",
-       "value": "Knex",
-       "tone": "v"
-      },
-      {
-       "label": "table de suivi",
-       "value": "knex_migrations",
-       "tone": "v"
-      }
-     ],
-     "say": "**Knex** : des migrations en JavaScript (`up`, `down`), une table `knex_migrations`, sans empreinte.",
-     "ms": 800
-    },
-    {
-     "do": "wait",
-     "ms": 1200
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "runner",
-       "title": "typeorm migration"
-      },
-      {
-       "id": "m1",
-       "title": "…-CreateBooks.js"
-      },
-      {
-       "id": "m2",
-       "title": "…-AddIsbn.js"
-      },
-      {
-       "id": "m3",
-       "title": "…-AddReturnedAt.js"
-      },
-      {
-       "id": "db",
-       "sub": "migrations"
-      }
-     ],
-     "hud": [
-      {
-       "label": "outil",
-       "value": "TypeORM",
-       "tone": "v"
-      },
-      {
-       "label": "table de suivi",
-       "value": "migrations",
-       "tone": "v"
-      }
-     ],
-     "say": "**TypeORM** : des classes `up` / `down`, qu'il sait **générer** en comparant tes entités à la base.",
-     "ms": 800
     },
     {
      "do": "wait",

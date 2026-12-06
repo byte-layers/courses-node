@@ -26,77 +26,24 @@ Un programme qui grandit se découpe en fichiers, les **modules** : chacun range
 
 # Découper un programme en modules
 
-Un script de trois cents lignes se relit mal, et une fonction utile à deux scripts ne doit pas être copiée deux fois. Node lit chaque fichier comme un module à part : ce qu'il déclare reste chez lui, sauf ce qu'il **exporte**.
+## Pourquoi des modules
 
-## `export` et `import` : partager une fonction entre deux fichiers
-
-`calc.js` marque sa fonction avec **`export`** ; `index.js` la demande avec **`import`**, en donnant le chemin du fichier :
-
-```javascript
-// calc.js
-export function ajouter(a, b) {
-  return a + b;
-}
-```
-
-Que fait Node quand `index.js` importe cette fonction et qu'on le lance ?
+Une application, et même un script un peu long, tient rarement dans un seul fichier. Et une fonction utile à plusieurs fichiers, on veut l'écrire **une fois** et la **réutiliser**. Dans le navigateur, c'est la page HTML qui charge les scripts, avec ses balises `<script>`. Hors du navigateur, il n'y a pas de page : il a fallu une syntaxe pour qu'un fichier JavaScript en charge un autre.
 
 ```scene
-lesson: assets/modules.scene.json
-step: import
+lesson: assets/modules-2d.scene.json
+step: why
 ```
 
-Le chemin d'un de vos fichiers commence par `./` (le dossier du fichier qui importe) et **garde son extension** : `"./calc.js"`, pas `"./calc"`. Node n'essaie pas de deviner l'extension d'un module ES.
+Chaque fichier devient ainsi un **module**. Ce qu'il déclare reste **privé**, sauf ce qu'il **exporte**, qui devient **public**. Ses exports forment son **API** : les fonctions que les autres fichiers peuvent appeler. C'est une API de code, pas une API web.
 
-À vous : complétez la ligne d'`index.js` qui importe la fonction.
+## Deux systèmes : les modules ES et le CommonJS
 
-```fill
-place: stage
-text: "_____ { ajouter } _____ \"./calc.js\";"
-blanks:
-  - answers: ["import"]
-    hint: "Le mot qui ouvre la ligne : celui qui fait venir quelque chose d'un autre module."
-  - answers: ["from"]
-    hint: "Le mot anglais qui veut dire « depuis », juste avant le chemin."
-```
-
-## Le champ `"type"` : `Cannot use import statement outside a module`
-
-Node connaît deux systèmes de modules : les **modules ES**, ceux d'`import` et `export`, et le **CommonJS**, plus ancien, présenté plus bas. Pour savoir lequel suit un fichier `.js`, il regarde le champ **`"type"`** du `package.json` le plus proche. Or `npm init -y` (npm 11, livré avec Node 24) écrit `"type": "commonjs"`.
+JavaScript a deux systèmes de modules. Les **modules ES** (`export`, `import`) sont le standard du langage, le même que dans le navigateur. Le **CommonJS** (`module.exports`, `require`) est le système que Node avait avant eux ; on le croise encore dans beaucoup de projets, d'exemples en ligne et de bibliothèques. Voici le même découpage dans les deux.
 
 ```scene
-lesson: assets/modules.scene.json
-step: type
-```
-
-| Le fichier | Comment Node le lit |
-|---|---|
-| `.js` avec `"type": "module"` | module ES : `import`, `export` |
-| `.js` avec `"type": "commonjs"` | CommonJS : `require`, `module.exports` |
-| `.mjs` | toujours un module ES |
-| `.cjs` | toujours du CommonJS |
-
-Sans aucun `package.json`, Node 24 regarde la syntaxe du fichier et devine. Dans un projet, on préfère le dire : `"type": "module"` pour du code neuf.
-
-> ⚖️ **Pourquoi les modules ES pour du code neuf.** C'est le standard du langage : la même syntaxe que dans le navigateur, et `await` utilisable directement dans le fichier. Le prix : `__dirname` n'existe plus (on le remplace par `import.meta.dirname`), et quelques vieilles bibliothèques n'existent qu'en CommonJS.
-
-## Le CommonJS : `require` et `module.exports`
-
-Avant l'arrivée des modules ES dans le langage, Node avait son propre système, le **CommonJS**. On le croise encore dans beaucoup de projets, d'exemples en ligne et de bibliothèques :
-
-```javascript
-// calc.cjs
-function ajouter(a, b) {
-  return a + b;
-}
-module.exports = { ajouter };
-```
-
-`index.cjs` l'utilise avec `require`. Et que se passe-t-il quand on mélange les deux systèmes, avec un fichier `.js` qui appelle `require` dans un projet en `"type": "module"` ?
-
-```scene
-lesson: assets/modules.scene.json
-step: commonjs
+lesson: assets/modules-2d.scene.json
+step: systems
 ```
 
 | | Modules ES | CommonJS |
@@ -105,14 +52,82 @@ step: commonjs
 | importer | `import { ajouter } from "./calc.js"` | `const { ajouter } = require("./calc.cjs")` |
 | dossier du fichier | `import.meta.dirname` | `__dirname` |
 
-Un fichier suit **un seul** système : `require` dans un module ES donne `require is not defined in ES module scope`. Un module ES peut importer un fichier CommonJS ; l'inverse marche aussi depuis Node 22, avec quelques limites.
+Pour du code neuf, on écrit des modules ES. Le CommonJS, il faut savoir le lire.
+
+## Le chemin d'un module : `./` et l'extension
+
+Avec Node, le chemin d'un de vos fichiers part du fichier qui importe : `./` pour le même dossier, `../` pour le dossier parent (`"../outils/calc.js"`). Sans l'un des deux, Node cherche un **paquet** installé de ce nom : `"calc.js"` donne `Cannot find package 'calc.js'`. Dans un module ES, le chemin **garde aussi son extension** : `"./calc"` donne `Cannot find module`.
+
+Vous verrez pourtant souvent des chemins sans extension. En CommonJS, `require("./calc")` essaie `calc.js` de lui-même. Et un **outil de build** (Vite, webpack…), ou TypeScript réglé pour l'un d'eux, cherche lui-même le bon fichier, `.ts` ou `.js` : c'est alors l'outil qui complète le chemin, pas Node.
+
+À vous, avec les deux fichiers l'un sous l'autre : faites partager la fonction `ajouter` par `calc.js`, puis complétez le chemin pour que `index.js` la charge.
+
+```fill
+place: stage
+file: assets/modules-es.fill.js
+solution: assets/modules-es.js
+blanks:
+  - answers: ["export"]
+    case: exact
+    hint: "Le mot qui rend la fonction visible des autres fichiers, devant function."
+  - answers: ["./calc.js"]
+    hint: "calc.js est dans le même dossier : le chemin commence par ./ (../ remonterait au dossier parent) et garde son extension .js."
+```
+
+## Le même découpage en CommonJS : `module.exports` et `require`
+
+Le CommonJS, il faut aussi savoir le lire, et l'écrire :
+
+- dans un projet créé par `npm init -y`, le réglage par défaut est CommonJS (`"type": "commonjs"`) ;
+- les projets plus anciens (*legacy*), et une partie des bibliothèques et des exemples en ligne, sont écrits en CommonJS.
+
+On y partage une fonction en la rangeant dans **`module.exports`**, et on la charge avec **`require`**, qui rend l'objet exporté.
+
+À vous : le même `calc.js` et le même `index.js`, en CommonJS.
+
+```fill
+place: stage
+file: assets/commonjs.fill.js
+solution: assets/commonjs.js
+blanks:
+  - answers: ["module.exports"]
+    case: exact
+    hint: "L'objet que require rendra aux autres fichiers : module.…"
+  - answers: ["require"]
+    case: exact
+    hint: "La fonction qui charge un module CommonJS et rend ce qu'il exporte."
+```
+
+## Utiliser les modules JS dans son projet
+
+Pour savoir quel système suit un fichier `.js`, Node regarde le champ **`"type"`** du `package.json` le plus proche. Or `npm init -y` (npm 11, livré avec Node 24) écrit `"type": "commonjs"`. Voici deux projets, chacun avec un fichier écrit dans l'autre système.
+
+```scene
+lesson: assets/modules-2d.scene.json
+step: type
+```
+
+Un fichier suit **un seul** système : celui que dit `"type"`, sauf si son extension en impose un autre.
+
+| Le fichier | Comment Node le lit |
+|---|---|
+| `.js` avec `"type": "module"` | module ES : `import`, `export` |
+| `.js` avec `"type": "commonjs"` | CommonJS : `require`, `module.exports` |
+| `.mjs` | toujours un module ES |
+| `.cjs` | toujours du CommonJS |
+
+Entre fichiers, en revanche, les deux se parlent : un module ES peut importer un fichier CommonJS, et l'inverse marche aussi depuis Node 22.12, avec quelques limites.
+
+Si `package.json` n'a pas de champ `"type"`, Node 24 regarde la syntaxe du fichier et devine. Dans un projet, on préfère `"type": "module"` pour du code neuf.
+
+> ⚖️ **Pourquoi les modules ES pour du code neuf.** C'est le standard du langage : la même syntaxe que dans le navigateur, et `await` utilisable directement dans le fichier. Le prix : `__dirname` n'existe plus (on le remplace par `import.meta.dirname`), et quelques vieilles bibliothèques n'existent qu'en CommonJS.
 
 ## Les modules intégrés : `node:fs`, `node:os`, `node:path`
 
-Node est livré avec ses propres modules : les fichiers (`node:fs`), les chemins (`node:path`), le système (`node:os`), le serveur HTTP (`node:http`). Ils s'importent comme les vôtres, avec le préfixe **`node:`** au lieu d'un chemin.
+Node est livré avec ses propres modules : les fichiers (`node:fs`), les chemins (`node:path`), le système (`node:os`), le serveur HTTP (`node:http`). Ils s'importent comme les vôtres, avec le préfixe **`node:`** au lieu d'un chemin. Voici les deux côte à côte.
 
 ```scene
-lesson: assets/modules.scene.json
+lesson: assets/modules-2d.scene.json
 step: integres
 ```
 
@@ -130,11 +145,11 @@ place: stage
 questions:
   - prompt: "Un projet créé avec `npm init -y` contient `index.js`, qui commence par `import { ajouter } from \"./calc.js\";`. `node index.js` répond `Cannot use import statement outside a module`. Que faire ?"
     answers:
-      - "Mettre \"type\": \"module\" dans package.json, ou renommer le fichier en .mjs"
+      - "Mettre \"type\": \"module\" dans package.json"
       - "Retirer l'extension : from \"./calc\""
       - "Installer le paquet import avec npm"
     correct: 1
-    explanation: "npm init -y écrit \"type\": \"commonjs\" : les .js sont lus en CommonJS, où import n'existe pas. \"type\": \"module\" (ou l'extension .mjs) les fait lire comme des modules ES."
+    explanation: "npm init -y écrit \"type\": \"commonjs\" : les .js sont lus en CommonJS, où import n'existe pas. \"type\": \"module\" les fait lire comme des modules ES."
   - prompt: "Quelle ligne est du CommonJS ?"
     answers:
       - "import fs from \"node:fs\";"
@@ -153,9 +168,10 @@ questions:
 
 ## Récap
 
-- Un **module** est un fichier : il partage avec **`export`**, un autre fichier prend avec **`import … from "./fichier.js"`**, extension comprise.
+- Un **module** est un fichier : ce qu'il **exporte** est public, c'est son **API** ; le reste est privé.
+- Les **modules ES** partagent avec **`export`** et prennent avec **`import … from "./fichier.js"`**, extension comprise ; le **CommonJS** fait de même avec `module.exports` et `require`.
 - Le champ **`"type"`** de `package.json` décide comment Node lit les `.js` : `"module"` pour `import`, `"commonjs"` (ce qu'écrit `npm init -y`) pour `require` ; **`.mjs`** et **`.cjs`** forcent l'un ou l'autre.
-- Le **CommonJS** (`require`, `module.exports`, `__dirname`) se lit encore partout ; un fichier suit un seul système.
+- Le CommonJS se lit encore partout ; un fichier suit un seul système.
 - Les modules livrés avec Node s'importent avec le préfixe **`node:`** ; sans accolades l'export par défaut, entre accolades un export nommé.
 
 Pour créer un projet et installer des modules écrits par d'autres : [npm : le projet, ses dépendances et ses scripts](https://byte-layers.com/fr/bits/npm-packages).

@@ -264,89 +264,67 @@
    "title": "base"
   },
   {
-   "id": "app5",
+   "id": "rget",
    "kind": "program",
    "at": [
-    -2.5,
+    -0.5,
     9.5
    ],
    "tone": "v",
-   "title": "ton code"
+   "title": "route GET /books"
   },
   {
-   "id": "repo5",
-   "kind": "node",
+   "id": "rpost",
+   "kind": "program",
    "at": [
-    -1.5,
-    5.5
+    6.0,
+    4.0
    ],
-   "size": [
-    2.2,
-    2.2,
-    0.9
-   ],
-   "tone": "r",
-   "title": "repository"
+   "tone": "v",
+   "title": "route POST /loans"
   },
   {
-   "id": "orm",
+   "id": "svc",
    "kind": "node",
-   "at": [
-    -0.5,
-    1.5
-   ],
-   "size": [
-    2.2,
-    2.2,
-    0.9
-   ],
-   "tone": "n",
-   "title": "ORM",
-   "sub": "TypeORM",
-   "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à ta place."
-  },
-  {
-   "id": "qb",
-   "kind": "node",
-   "at": [
-    0.5,
-    -2.5
-   ],
-   "size": [
-    2.2,
-    2.2,
-    0.9
-   ],
-   "tone": "n",
-   "title": "query builder",
-   "detail": "Le **query builder** fabrique le texte SQL à partir d'appels de fonctions. Knex en est un ; TypeORM a le sien, dessous."
-  },
-  {
-   "id": "drv",
-   "kind": "node",
-   "at": [
-    1.5,
-    -6.5
-   ],
-   "size": [
-    2.2,
-    2.2,
-    0.9
-   ],
-   "tone": "n",
-   "title": "driver",
-   "sub": "node:sqlite, better-sqlite3, pg",
-   "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que tu écris toi-même."
-  },
-  {
-   "id": "db5",
-   "kind": "store",
    "at": [
     2.5,
-    -10.5
+    0.5
+   ],
+   "tone": "v",
+   "title": "loanService",
+   "sub": "lendBook(bookId, readerId)",
+   "detail": "Le **service** porte une action du métier : il appelle les repositories dans l'ordre, et applique les règles (un livre déjà prêté ne part pas)."
+  },
+  {
+   "id": "brepo",
+   "kind": "node",
+   "at": [
+    -4.5,
+    1.5
+   ],
+   "tone": "r",
+   "title": "bookRepository"
+  },
+  {
+   "id": "lrepo",
+   "kind": "node",
+   "at": [
+    3.5,
+    -6.5
+   ],
+   "tone": "r",
+   "title": "loanRepository"
+  },
+  {
+   "id": "db6",
+   "kind": "store",
+   "at": [
+    -5.0,
+    -6.0
    ],
    "tone": "b",
-   "title": "base"
+   "title": "base",
+   "sub": "books, loans"
   }
  ],
  "steps": [
@@ -837,7 +815,7 @@
        "tone": "r"
       }
      ],
-     "say": "Trois requêtes arrivent ensemble : le pool ouvre trois connexions et en **prête** une à chacune ; les suivantes attendent."
+     "say": "Cinq requêtes arrivent ensemble : le pool ouvre trois connexions et en **prête** une à chacune ; les suivantes attendent."
     },
     {
      "do": "wait",
@@ -1082,50 +1060,36 @@
    ]
   },
   {
-   "id": "layers",
-   "label": "étages",
-   "title": "Query builder et ORM : chacun cache un étage de plus",
+   "id": "service",
+   "label": "service",
+   "title": "Le service : une action du métier, plusieurs repositories",
    "body": [
-    "Le même appel descend les étages ; chacun traduit pour celui du dessous."
+    "Prêter un livre touche deux tables : un service orchestre les deux repositories."
    ],
    "labels": "left",
-   "show": [
-    "app5",
-    "repo5",
-    "db5",
+   "hud": [
     {
-     "id": "drv",
-     "dim": true
+     "label": "couches",
+     "value": "—"
     },
     {
-     "id": "qb",
-     "dim": true
-    },
-    {
-     "id": "orm",
-     "dim": true
+     "label": "bookRepository",
+     "value": "1 appelant"
     }
+   ],
+   "show": [
+    "rget",
+    "brepo",
+    "db6"
    ],
    "links": [
     {
-     "from": "app5",
-     "to": "repo5"
+     "from": "rget",
+     "to": "brepo"
     },
     {
-     "from": "repo5",
-     "to": "orm"
-    },
-    {
-     "from": "orm",
-     "to": "qb"
-    },
-    {
-     "from": "qb",
-     "to": "drv"
-    },
-    {
-     "from": "drv",
-     "to": "db5"
+     "from": "brepo",
+     "to": "db6"
     }
    ],
    "script": [
@@ -1136,115 +1100,118 @@
     {
      "do": "send",
      "path": [
-      "app5",
-      "repo5"
+      "rget",
+      "brepo",
+      "db6"
      ],
-     "label": "findById(2)",
+     "label": "findAll()",
+     "reply": "lignes",
      "tone": "v"
     },
     {
      "do": "scene",
-     "set": [
+     "hud": [
       {
-       "id": "app5",
-       "label": "aucun SQL"
+       "label": "couches",
+       "value": "2"
       }
      ],
-     "say": "Ton code appelle le repository : **aucun SQL** à cet étage.",
-     "ms": 300
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "orm",
-       "dim": false
-      }
-     ],
-     "ms": 500
-    },
-    {
-     "do": "send",
-     "path": [
-      "repo5",
-      "orm"
-     ],
-     "label": "findOneBy({ id: 2 })",
-     "tone": "v"
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "orm",
-       "label": "Book = table books"
-      }
-     ],
-     "say": "Avec un **ORM**, le repository demande un objet `Book` ; l'ORM sait quelle table et quelles colonnes."
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "qb",
-       "dim": false
-      }
-     ],
-     "ms": 500
-    },
-    {
-     "do": "send",
-     "path": [
-      "orm",
-      "qb"
-     ],
-     "label": "where id = :id",
-     "tone": "v"
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "qb",
-       "label": "SQL + [2]"
-      }
-     ],
-     "say": "Le **query builder** assemble le texte SQL et met la valeur à part, en paramètre."
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "drv",
-       "dim": false
-      }
-     ],
-     "ms": 500
-    },
-    {
-     "do": "send",
-     "path": [
-      "qb",
-      "drv",
-      "db5"
-     ],
-     "label": "SELECT … WHERE id = ?",
-     "reply": "une ligne",
-     "tone": "v"
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "drv",
-       "label": "envoie le SQL"
-      }
-     ],
-     "say": "Le **driver** envoie ce SQL à la base. Plus on monte, moins on écrit, et **moins on voit** la requête."
+     "say": "Jusqu'ici, la route appelle le repository directement : deux couches, et c'est souvent assez."
     },
     {
      "do": "wait",
-     "ms": 2400
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "rpost",
+      "svc",
+      "lrepo"
+     ],
+     "link": [
+      {
+       "from": "rpost",
+       "to": "svc"
+      },
+      {
+       "from": "svc",
+       "to": "brepo"
+      },
+      {
+       "from": "svc",
+       "to": "lrepo"
+      },
+      {
+       "from": "lrepo",
+       "to": "db6"
+      }
+     ],
+     "hud": [
+      {
+       "label": "couches",
+       "value": "3",
+       "tone": "g"
+      }
+     ],
+     "say": "Prêter un livre touche **deux tables** : on ajoute une couche, le **service**, entre la route et les repositories.",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "rpost",
+      "svc"
+     ],
+     "label": "lendBook(2, 7)",
+     "tone": "v"
+    },
+    {
+     "do": "send",
+     "path": [
+      "svc",
+      "brepo",
+      "db6"
+     ],
+     "label": "findById(2)",
+     "reply": "le livre",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "bookRepository",
+       "value": "2 appelants",
+       "tone": "g"
+      }
+     ],
+     "say": "Le service vérifie que le livre existe, avec le **même** `bookRepository` que la route `GET /books`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "svc",
+      "lrepo",
+      "db6"
+     ],
+     "label": "create(prêt)",
+     "reply": "prêt n° 12",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "loanRepository",
+       "value": "1 appelant"
+      }
+     ],
+     "say": "Puis il enregistre le prêt avec `loanRepository`. Les **règles du métier** vivent dans le service, le SQL dans les repositories."
+    },
+    {
+     "do": "wait",
+     "ms": 2200
     }
    ]
   }

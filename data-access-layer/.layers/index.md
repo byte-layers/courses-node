@@ -14,7 +14,7 @@ contract:
   level: intermediate
   profile: [learner, professional]
   knows: ["écrire et lancer un script Node.js", "import / export des modules ES", "lire une requête SQL simple"]
-  subject: ["connexion à une base", "module évalué une fois (singleton)", "pool de connexions", "repository", "query builder", "ORM", "driver"]
+  subject: ["connexion à une base", "module évalué une fois (singleton)", "pool de connexions", "repository", "service (couche métier)", "query builder", "ORM", "driver"]
   delivery: platform
   validated_by: boris
   validated_on: 2026-11-30
@@ -83,7 +83,7 @@ Le pool borne le nombre de connexions (le serveur en accepte un nombre limité) 
 
 ## Le repository : le SQL d'une table à un seul endroit
 
-La connexion est rangée ; reste le SQL. S'il s'écrit partout où l'on a besoin d'un livre, la même table se lit de dix façons. Le **repository** regroupe les opérations sur une sorte de données dans un objet :
+La connexion est rangée ; reste le SQL. S'il s'écrit partout où l'on a besoin d'un livre, la même table se lit de dix façons. Le **repository**\* regroupe les opérations sur une sorte de données dans un objet :
 
 ```javascript
 export const bookRepository = {
@@ -100,7 +100,20 @@ lesson: assets/access.scene.json
 step: repository
 ```
 
-Le reste du code appelle par exemple `bookRepository.findById(2)`. Changer une requête, ou de base, ne touche plus qu'un fichier, et c'est aussi le seul endroit à relire pour la sécurité des requêtes.
+Le reste du code appelle par exemple `bookRepository.findById(2)`. Changer une requête ne touche plus que le repository, et c'est aussi le seul endroit à relire pour la sécurité des requêtes.
+
+> 💡 **\* Le repository n'est pas le seul modèle.** D'autres façons de ranger l'accès aux données existent : le **DAO** (*Data Access Object*), proche du repository ; l'**Active Record**, où l'objet sait s'enregistrer lui-même (`book.save()`) ; le **Data Mapper**, qu'utilisent certains ORM. Leur but est le même : une **couche d'accès aux données** structurée, pour que le SQL ne se disperse pas dans tout le code.
+
+## Le service : une action du métier, plusieurs repositories
+
+Le repository range le SQL d'une table. Entre la route et lui, on ajoute souvent une autre couche : le **service**, qui porte une action du métier. Prêter un livre, par exemple, demande de vérifier le livre, puis d'enregistrer le prêt : deux tables, deux repositories, une seule action.
+
+```scene
+lesson: assets/access.scene.json
+step: service
+```
+
+La route reçoit la requête et répond ; le service applique les **règles du métier** (on ne prête pas un livre qui n'existe pas) ; les repositories parlent à la base. Un même repository sert plusieurs appelants : ici la route `GET /books` et le service. Selon les projets, on rencontre d'autres couches intermédiaires (contrôleurs, cas d'usage…). Dans une petite application, la route peut très bien appeler le repository directement.
 
 ## Query builder et ORM : un étage de plus
 
@@ -112,10 +125,10 @@ Le repository écrit encore son SQL à la main. Deux sortes d'outils l'écrivent
 | **query builder** | des appels de fonctions : `knex("books").where({ id: 2 })` | le texte SQL et ses différences d'une base à l'autre | Knex |
 | **ORM** (*Object-Relational Mapping*) | des objets et leurs relations : `books.findOneBy({ id: 2 })` | les tables, les jointures, souvent les migrations | TypeORM, Prisma, Sequelize |
 
-Un même appel, `findById(2)`, descend ces étages jusqu'à la base.
+On peut s'arrêter au query builder, sans ORM. Un ORM, lui, a souvent **son propre query builder** dessous (avec TypeORM, `createQueryBuilder()`), qu'on peut appeler quand une requête sort de l'ordinaire. Voici le même `findById(2)` par ces deux chemins, jusqu'à la base.
 
 ```scene
-lesson: assets/access.scene.json
+lesson: assets/layers-2d.scene.json
 step: layers
 ```
 
@@ -167,7 +180,8 @@ questions:
 - Un module `db.js` qui ouvre la connexion est **évalué une fois** : tous les modules qui l'importent partagent la même connexion, un **singleton** sans le dire.
 - Face à un serveur de base, un **pool** prête des connexions gardées ouvertes et réutilisées, et en borne le nombre.
 - Un **repository** range le SQL d'une sorte de données derrière des opérations nommées.
-- Le **query builder** écrit le texte SQL, l'**ORM** fait correspondre objets et tables : chacun cache un étage de plus, et la requête devient moins visible.
+- Un **service** porte une action du métier qui touche plusieurs repositories ; un même repository peut servir plusieurs appelants.
+- Le **query builder** écrit le texte SQL et s'utilise seul ; l'**ORM** fait correspondre objets et tables, souvent avec **son propre query builder** dessous. Chaque étage cache un peu plus la requête.
 
 Pour l'écrire vous-même, d'une connexion par fonction jusqu'au repository : [Livres et emprunts avec node:sqlite](https://byte-layers.com/fr/labs/node-sqlite-lab).
 

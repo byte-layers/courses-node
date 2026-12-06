@@ -1,0 +1,335 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "data-access-layers",
+ "title": "Query builder et ORM",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "r",
+   "label": "repository"
+  },
+  {
+   "tone": "n",
+   "label": "outil, driver"
+  },
+  {
+   "tone": "b",
+   "label": "base de données"
+  }
+ ],
+ "entities": [
+  {
+   "id": "za",
+   "kind": "zone",
+   "at": [
+    -5,
+    -3
+   ],
+   "size": [
+    19,
+    4.6
+   ],
+   "label": "sans ORM",
+   "tone": "n"
+  },
+  {
+   "id": "ra",
+   "kind": "node",
+   "at": [
+    -6,
+    0
+   ],
+   "tone": "r",
+   "size": [
+    5.4,
+    2.2,
+    1
+   ],
+   "in": "za",
+   "title": "repository",
+   "sub": "findById(2)"
+  },
+  {
+   "id": "qa",
+   "kind": "node",
+   "at": [
+    6,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.2,
+    1
+   ],
+   "in": "za",
+   "title": "query builder",
+   "sub": "Knex",
+   "detail": "**Knex** fabrique le texte SQL à partir d'appels de fonctions."
+  },
+  {
+   "id": "zb",
+   "kind": "zone",
+   "at": [
+    -5,
+    3
+   ],
+   "size": [
+    19,
+    4.6
+   ],
+   "label": "avec un ORM",
+   "tone": "n"
+  },
+  {
+   "id": "rb",
+   "kind": "node",
+   "at": [
+    -6,
+    0
+   ],
+   "tone": "r",
+   "size": [
+    5.4,
+    2.2,
+    1
+   ],
+   "in": "zb",
+   "title": "repository",
+   "sub": "findById(2)"
+  },
+  {
+   "id": "orm",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.2,
+    1
+   ],
+   "in": "zb",
+   "title": "ORM",
+   "sub": "TypeORM",
+   "detail": "L'**ORM** sait quelle table et quelles colonnes correspondent à l'objet `Book`."
+  },
+  {
+   "id": "qb",
+   "kind": "node",
+   "at": [
+    6,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.2,
+    1
+   ],
+   "in": "zb",
+   "title": "son query builder",
+   "sub": "createQueryBuilder()",
+   "detail": "TypeORM fabrique son SQL avec **son propre query builder**, qu'on peut aussi appeler directement."
+  },
+  {
+   "id": "drv",
+   "kind": "node",
+   "at": [
+    9.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.2,
+    1
+   ],
+   "title": "driver",
+   "sub": "pg, better-sqlite3",
+   "detail": "Le **driver** envoie le SQL à la base et rend les lignes."
+  },
+  {
+   "id": "db",
+   "kind": "node",
+   "at": [
+    15.5,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    4.4,
+    2.4,
+    1
+   ],
+   "title": "base",
+   "sub": "books"
+  }
+ ],
+ "steps": [
+  {
+   "id": "layers",
+   "label": "étages",
+   "title": "Query builder seul, ou ORM avec son query builder",
+   "body": [
+    "Le même `findById(2)`, par deux chemins : le SQL est écrit par Knex, ou par l'ORM et son query builder."
+   ],
+   "hud": [
+    {
+     "label": "sans ORM",
+     "value": "—"
+    },
+    {
+     "label": "avec un ORM",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "za",
+    "ra",
+    "qa",
+    "zb",
+    "rb",
+    "orm",
+    "qb",
+    "drv",
+    "db"
+   ],
+   "links": [
+    {
+     "from": "ra",
+     "to": "qa"
+    },
+    {
+     "from": "qa",
+     "to": "drv"
+    },
+    {
+     "from": "rb",
+     "to": "orm"
+    },
+    {
+     "from": "orm",
+     "to": "qb"
+    },
+    {
+     "from": "qb",
+     "to": "drv"
+    },
+    {
+     "from": "drv",
+     "to": "db"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "ra",
+      "qa"
+     ],
+     "label": "knex(\"books\").where(…)",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "sans ORM",
+       "value": "SQL par Knex",
+       "tone": "n"
+      }
+     ],
+     "say": "Sans ORM : le repository appelle un **query builder**, Knex, qui fabrique le SQL."
+    },
+    {
+     "do": "send",
+     "path": [
+      "qa",
+      "drv",
+      "db"
+     ],
+     "label": "SELECT … WHERE id …",
+     "reply": "une ligne",
+     "tone": "v"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "rb",
+      "orm"
+     ],
+     "label": "findOneBy({ id: 2 })",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "avec un ORM",
+       "value": "objet Book",
+       "tone": "n"
+      }
+     ],
+     "say": "Avec un **ORM** : le repository demande un objet `Book`, l'ORM sait quelle table et quelles colonnes."
+    },
+    {
+     "do": "send",
+     "path": [
+      "orm",
+      "qb"
+     ],
+     "label": "where id = :id",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "avec un ORM",
+       "value": "SQL par TypeORM",
+       "tone": "n"
+      }
+     ],
+     "say": "Dessous, l'ORM a **son propre query builder** : c'est lui qui fabrique le SQL."
+    },
+    {
+     "do": "send",
+     "path": [
+      "qb",
+      "drv",
+      "db"
+     ],
+     "label": "SELECT … LIMIT 1",
+     "reply": "une ligne",
+     "tone": "v"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "drv",
+       "sub": "le SQL reçu"
+      }
+     ],
+     "say": "Dans les deux cas, le **driver** envoie le SQL, pas tout à fait le même. Plus on monte, moins on écrit, et **moins on voit** la requête."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

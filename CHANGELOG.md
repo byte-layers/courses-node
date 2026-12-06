@@ -2,6 +2,32 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## node-modules, data-access-layer, node-sqlite, db-migrations v3 — 2026-12-07
+
+Retours de Boris du 2 au 7/12 (messages 30 à 44 de `feedbacks/2026-11-30-node-bun-deno/`, hors dépôt). Le kit de
+chaque étape est choisi avant d'écrire (« où vit quoi » → plan, « quelque chose qui vit » → Feuilleté, skill
+byte-layers-scenes, PR byte-layers/layers-platform#303) ; une brique ne porte plus d'étiquette qui ressemble à un
+nouvel état : les encarts racontent.
+
+- **node-modules** : exercices à compléter avec `export` (calc.js) puis le même en CommonJS (`module.exports`,
+  `require`) ; section CommonJS (« il faut aussi savoir le lire, et l'écrire ») ; scène `integres` sans numéros
+  incohérents ni étiquettes « rend ajouter », « Darwin » ; Node 22.12 pour `require` d'un module ES ; question 1 du
+  quiz sans l'alternative `.mjs`.
+- **data-access-layer** : scène 2D « query builder et ORM » en deux chaînes (Knex seul ; TypeORM et son query
+  builder), driver `pg, better-sqlite3` ; nouvelle section et étape « service » (loanService, deux repositories,
+  bookRepository partagé) ; scène pool « cinq requêtes ».
+- **node-sqlite** : étapes fichier, `:memory:` et Git en 2D (`sqlite-2d.scene.json`) ; phrase « Attention au revers »
+  réécrite (SQLite accepte `'mille neuf cent'` dans un `INTEGER`, PostgreSQL 17 le refuse : vérifié).
+- **db-migrations** : outils comparés en 2D (Flyway, Knex, Prisma ; « etc. » non exhaustif : Liquibase, TypeORM,
+  Laravel…), Prisma et Laravel dans le tableau ; scènes « principe » et « jamais modifier » étalées, avec les encarts
+  modifiées / en erreur / ajoutées ; scène « dérive » sur `returned_at` (la v2 avait déjà isbn) ; Knex, TypeORM,
+  Laravel : « pas d'empreinte » ; Prisma rejoué sur 6.19.3 et 7.10.1 (`migrate dev` signale, `migrate deploy` passe).
+
+Relecture notée par un agent indépendant (grille v4) : node-modules 86,7, data-access-layer 78,3, node-sqlite 81,7,
+db-migrations 73,3 ; les défauts bloquants relevés (driver sous Knex/TypeORM, « le même SQL », scène dérive) sont
+corrigés. Reste à améliorer, non bloquant : `goal_verbs` des contrats, tutoiement des scènes face au vouvoiement du
+texte (toute la série).
+
 ## js-engine-runtime v4 — 2026-12-02
 
 Retours de Boris du 2/12 (messages 13-15 de `feedbacks/2026-11-30-node-bun-deno/`, hors dépôt) :

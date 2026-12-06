@@ -1,0 +1,1020 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "node-modules-2d",
+ "title": "Les modules",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "y",
+   "label": "fichier JavaScript"
+  },
+  {
+   "tone": "b",
+   "label": "HTML, module Node"
+  },
+  {
+   "tone": "n",
+   "label": "privé"
+  },
+  {
+   "tone": "r",
+   "label": "erreur"
+  }
+ ],
+ "entities": [
+  {
+   "id": "nav",
+   "kind": "zone",
+   "at": [
+    -8.5,
+    0
+   ],
+   "size": [
+    15,
+    12.5
+   ],
+   "label": "dans le navigateur",
+   "tone": "n"
+  },
+  {
+   "id": "html",
+   "kind": "node",
+   "at": [
+    0,
+    -3.2
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "nav",
+   "title": "index.html",
+   "sub": "<script> × 2"
+  },
+  {
+   "id": "calcw",
+   "kind": "node",
+   "at": [
+    -3.6,
+    2.8
+   ],
+   "tone": "y",
+   "size": [
+    6.4,
+    2.2,
+    1
+   ],
+   "in": "nav",
+   "title": "calc.js",
+   "sub": "ajouter"
+  },
+  {
+   "id": "appw",
+   "kind": "node",
+   "at": [
+    3.6,
+    2.8
+   ],
+   "tone": "y",
+   "size": [
+    6.4,
+    2.2,
+    1
+   ],
+   "in": "nav",
+   "title": "app.js",
+   "sub": "utilise ajouter"
+  },
+  {
+   "id": "srv",
+   "kind": "zone",
+   "at": [
+    8.5,
+    0
+   ],
+   "size": [
+    15,
+    12.5
+   ],
+   "label": "avec Node.js",
+   "tone": "g"
+  },
+  {
+   "id": "idx",
+   "kind": "node",
+   "at": [
+    0,
+    -3.8
+   ],
+   "tone": "y",
+   "size": [
+    8,
+    2.2,
+    1
+   ],
+   "in": "srv",
+   "title": "index.js",
+   "sub": "import { ajouter }"
+  },
+  {
+   "id": "calc",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "y",
+   "size": [
+    9,
+    2.2,
+    1
+   ],
+   "in": "srv",
+   "title": "calc.js",
+   "sub": "export function ajouter",
+   "detail": "Un **module** : ce qu'il **exporte** est public, c'est son **API** ; le reste reste privé."
+  },
+  {
+   "id": "priv",
+   "kind": "node",
+   "at": [
+    0,
+    4.2
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2,
+    1
+   ],
+   "in": "srv",
+   "title": "function arrondir",
+   "sub": "privée : pas d'export",
+   "detail": "Sans `export`, la fonction reste **privée** : seul `calc.js` peut l'appeler."
+  },
+  {
+   "id": "esm",
+   "kind": "zone",
+   "at": [
+    -8.5,
+    0
+   ],
+   "size": [
+    15,
+    12.5
+   ],
+   "label": "modules ES",
+   "tone": "v"
+  },
+  {
+   "id": "esi",
+   "kind": "node",
+   "at": [
+    0,
+    -3
+   ],
+   "tone": "y",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "esm",
+   "title": "index.js",
+   "sub": "import { ajouter } from \"./calc.js\""
+  },
+  {
+   "id": "esc",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "y",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "esm",
+   "title": "calc.js",
+   "sub": "export function ajouter"
+  },
+  {
+   "id": "cjs",
+   "kind": "zone",
+   "at": [
+    8.5,
+    0
+   ],
+   "size": [
+    15,
+    12.5
+   ],
+   "label": "CommonJS",
+   "tone": "n"
+  },
+  {
+   "id": "cji",
+   "kind": "node",
+   "at": [
+    0,
+    -3
+   ],
+   "tone": "y",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "cjs",
+   "title": "index.cjs",
+   "sub": "require(\"./calc.cjs\")"
+  },
+  {
+   "id": "cjc",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "y",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "cjs",
+   "title": "calc.cjs",
+   "sub": "module.exports = { ajouter }"
+  },
+  {
+   "id": "pa",
+   "kind": "zone",
+   "at": [
+    -8.5,
+    0
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "label": "projet A : npm init -y",
+   "tone": "n"
+  },
+  {
+   "id": "pkga",
+   "kind": "node",
+   "at": [
+    0,
+    -4.2
+   ],
+   "tone": "n",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "pa",
+   "title": "package.json",
+   "sub": "\"type\": \"commonjs\""
+  },
+  {
+   "id": "fa",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "pa",
+   "title": "index.js",
+   "sub": "import { ajouter } from \"./calc.js\""
+  },
+  {
+   "id": "ea",
+   "kind": "node",
+   "at": [
+    0,
+    4.2
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "pa",
+   "title": "SyntaxError",
+   "sub": "Cannot use import statement outside a module"
+  },
+  {
+   "id": "pb",
+   "kind": "zone",
+   "at": [
+    8.5,
+    0
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "label": "projet B : \"type\": \"module\"",
+   "tone": "n"
+  },
+  {
+   "id": "pkgb",
+   "kind": "node",
+   "at": [
+    0,
+    -4.2
+   ],
+   "tone": "n",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "pb",
+   "title": "package.json",
+   "sub": "\"type\": \"module\""
+  },
+  {
+   "id": "fb",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "pb",
+   "title": "index.js",
+   "sub": "const { ajouter } = require(\"./calc.cjs\")"
+  },
+  {
+   "id": "eb",
+   "kind": "node",
+   "at": [
+    0,
+    4.2
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.2,
+    1
+   ],
+   "in": "pb",
+   "title": "ReferenceError",
+   "sub": "require is not defined in ES module scope"
+  },
+  {
+   "id": "zp",
+   "kind": "zone",
+   "at": [
+    -7,
+    0
+   ],
+   "size": [
+    12,
+    11
+   ],
+   "label": "vos fichiers",
+   "tone": "y"
+  },
+  {
+   "id": "ii",
+   "kind": "node",
+   "at": [
+    0,
+    -2.6
+   ],
+   "tone": "y",
+   "size": [
+    9.5,
+    2.4,
+    1
+   ],
+   "in": "zp",
+   "title": "index.js",
+   "sub": "importe calc.js, node:os, node:fs"
+  },
+  {
+   "id": "ic",
+   "kind": "node",
+   "at": [
+    0,
+    2.6
+   ],
+   "tone": "y",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "zp",
+   "title": "calc.js",
+   "sub": "\"./calc.js\""
+  },
+  {
+   "id": "zn",
+   "kind": "zone",
+   "at": [
+    7.5,
+    0
+   ],
+   "size": [
+    10,
+    11
+   ],
+   "label": "livrés avec Node.js",
+   "tone": "g"
+  },
+  {
+   "id": "ios",
+   "kind": "node",
+   "at": [
+    0,
+    -3.4
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "zn",
+   "title": "node:os",
+   "sub": "le système"
+  },
+  {
+   "id": "ifs",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "zn",
+   "title": "node:fs",
+   "sub": "les fichiers"
+  },
+  {
+   "id": "ipa",
+   "kind": "node",
+   "at": [
+    0,
+    3.4
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "zn",
+   "title": "node:path",
+   "sub": "les chemins"
+  }
+ ],
+ "steps": [
+  {
+   "id": "why",
+   "label": "Pourquoi",
+   "title": "Charger un autre fichier : la page HTML, ou le fichier lui-même",
+   "body": [
+    "Dans le navigateur, le HTML charge les scripts. Avec Node, il n'y a pas de page : un fichier importe l'autre."
+   ],
+   "hud": [
+    {
+     "label": "ajouter",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "nav",
+    "html",
+    "srv",
+    "idx"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "calcw",
+      "appw"
+     ],
+     "link": [
+      {
+       "from": "html",
+       "to": "calcw"
+      },
+      {
+       "from": "html",
+       "to": "appw"
+      }
+     ],
+     "say": "Dans le navigateur, la page **index.html** charge les scripts avec ses balises `<script>`.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "html",
+      "calcw"
+     ],
+     "label": "<script>",
+     "tone": "b"
+    },
+    {
+     "do": "send",
+     "path": [
+      "html",
+      "appw"
+     ],
+     "label": "<script>",
+     "tone": "b"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "calc"
+     ],
+     "link": [
+      {
+       "from": "idx",
+       "to": "calc"
+      }
+     ],
+     "say": "Avec Node, pas de page HTML. C'est **index.js** qui demande `calc.js`, avec `import`.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "idx",
+      "calc"
+     ],
+     "label": "import { ajouter }",
+     "reply": "ajouter",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "ajouter",
+       "value": "exportée",
+       "tone": "g"
+      }
+     ],
+     "say": "`calc.js` est un **module** : `ajouter` est **exportée**, donc publique. C'est son **API**."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "priv"
+     ],
+     "link": [
+      {
+       "from": "calc",
+       "to": "priv",
+       "dashed": true
+      }
+     ],
+     "say": "`arrondir` n'a pas d'`export` : elle reste **privée**, `index.js` ne peut pas l'importer."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "systems",
+   "label": "ES et CommonJS",
+   "title": "Le même découpage, en modules ES et en CommonJS",
+   "body": [
+    "Deux systèmes : à gauche le standard du langage, à droite l'ancien système de Node."
+   ],
+   "hud": [
+    {
+     "label": "modules ES",
+     "value": "—"
+    },
+    {
+     "label": "CommonJS",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "esm",
+    "esi",
+    "esc",
+    "cjs",
+    "cji",
+    "cjc"
+   ],
+   "links": [
+    {
+     "from": "esi",
+     "to": "esc"
+    },
+    {
+     "from": "cji",
+     "to": "cjc"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "modules ES",
+       "value": "import / export",
+       "tone": "y"
+      }
+     ],
+     "say": "Modules ES : `calc.js` **exporte** avec `export`, `index.js` **importe** avec `import … from`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "esi",
+      "esc"
+     ],
+     "label": "import",
+     "reply": "ajouter",
+     "tone": "y"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "CommonJS",
+       "value": "require / module.exports",
+       "tone": "y"
+      }
+     ],
+     "say": "CommonJS : `calc.cjs` **exporte** en remplissant `module.exports`, `index.cjs` **importe** avec `require`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "cji",
+      "cjc"
+     ],
+     "label": "require",
+     "reply": "ajouter",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "modules ES",
+       "value": "ajouter",
+       "tone": "g"
+      },
+      {
+       "label": "CommonJS",
+       "value": "ajouter",
+       "tone": "g"
+      }
+     ],
+     "say": "Dans les deux cas, `index` reçoit la même fonction `ajouter`. Seule la syntaxe change."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "label": "\"type\"",
+   "title": "Le champ \"type\" décide du système de chaque .js",
+   "body": [
+    "Deux projets, chacun avec un fichier écrit dans l'autre système : Node refuse les deux."
+   ],
+   "hud": [
+    {
+     "label": "projet A",
+     "value": "?"
+    },
+    {
+     "label": "projet B",
+     "value": "?"
+    }
+   ],
+   "show": [
+    "pa",
+    "pkga",
+    "fa",
+    "pb",
+    "pkgb",
+    "fb"
+   ],
+   "links": [
+    {
+     "from": "pkga",
+     "to": "fa"
+    },
+    {
+     "from": "pkgb",
+     "to": "fb"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "ea"
+     ],
+     "link": [
+      {
+       "from": "fa",
+       "to": "ea"
+      }
+     ],
+     "hud": [
+      {
+       "label": "projet A",
+       "value": "erreur",
+       "tone": "r"
+      }
+     ],
+     "say": "Projet A, créé avec `npm init -y` : `\"type\": \"commonjs\"`. Son `index.js` utilise `import`.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "pkga",
+      "fa",
+      "ea"
+     ],
+     "label": "lu en CommonJS",
+     "tone": "r"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "eb"
+     ],
+     "link": [
+      {
+       "from": "fb",
+       "to": "eb"
+      }
+     ],
+     "hud": [
+      {
+       "label": "projet B",
+       "value": "erreur",
+       "tone": "r"
+      }
+     ],
+     "say": "Projet B, en `\"type\": \"module\"` : son `index.js` utilise `require`.",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "pkgb",
+      "fb",
+      "eb"
+     ],
+     "label": "lu en module ES",
+     "tone": "r"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "ea"
+     ],
+     "set": [
+      {
+       "id": "pkga",
+       "sub": "\"type\": \"module\"",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "projet A",
+       "value": "5",
+       "tone": "g"
+      }
+     ],
+     "say": "Projet A : tu passes `\"type\"` à `\"module\"`. `import` marche, `node index.js` affiche 5."
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "eb"
+     ],
+     "set": [
+      {
+       "id": "fb",
+       "title": "index.cjs",
+       "tone": "g"
+      }
+     ],
+     "hud": [
+      {
+       "label": "projet B",
+       "value": "5",
+       "tone": "g"
+      }
+     ],
+     "say": "Projet B : tu renommes `index.js` en `index.cjs`. L'extension `.cjs` force le CommonJS pour ce seul fichier : il affiche 5."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "id": "integres",
+   "label": "node:",
+   "title": "Vos fichiers par un chemin, ceux de Node par node:",
+   "body": [
+    "`node:os`, `node:fs`, `node:path` : livrés avec Node, rien à installer."
+   ],
+   "hud": [
+    {
+     "label": "\"./calc.js\"",
+     "value": "—"
+    },
+    {
+     "label": "import os",
+     "value": "—"
+    },
+    {
+     "label": "{ readdirSync }",
+     "value": "—"
+    }
+   ],
+   "show": [
+    "ii",
+    "zp",
+    "ic",
+    "zn",
+    "ios",
+    "ifs",
+    "ipa"
+   ],
+   "links": [
+    {
+     "from": "ii",
+     "to": "ic"
+    },
+    {
+     "from": "ii",
+     "to": "ios"
+    },
+    {
+     "from": "ii",
+     "to": "ifs"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "ii",
+      "ic"
+     ],
+     "label": "\"./calc.js\"",
+     "reply": "ajouter",
+     "tone": "y"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "\"./calc.js\"",
+       "value": "un chemin",
+       "tone": "y"
+      }
+     ],
+     "say": "Un de tes fichiers : Node le trouve par son **chemin**, et `calc.js` rend la fonction `ajouter`."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "ii",
+      "ios"
+     ],
+     "label": "\"node:os\"",
+     "reply": "os",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "import os",
+       "value": "export par défaut",
+       "tone": "b"
+      }
+     ],
+     "say": "Un module de Node : `node:` remplace le chemin. `import os`, sans accolades, prend l'**export par défaut**, sous le nom de ton choix."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "ii",
+      "ifs"
+     ],
+     "label": "{ readdirSync }",
+     "reply": "readdirSync",
+     "tone": "b"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "{ readdirSync }",
+       "value": "export nommé",
+       "tone": "b"
+      }
+     ],
+     "say": "`import { readdirSync } from \"node:fs\"`, entre accolades : un **export nommé**, sous son nom exact."
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  }
+ ]
+}

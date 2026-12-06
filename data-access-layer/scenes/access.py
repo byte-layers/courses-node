@@ -6,7 +6,7 @@ Dessin, une règle par sorte (le même pour toute la stack node-databases) :
 - le pool = un socle plat (flat_hosts) qui porte ses connexions ; chaque connexion ouverte est reliée au serveur ;
 - un module partagé (db.js) ou un fichier = un bloc fichier jaune (y) ;
 - la base de données = un cylindre bleu (b) ; une connexion = un lien vers la base, comptée dans un encart ;
-- le repository = un nœud rose (r) ; une couche d'outil (ORM, query builder, driver) = un nœud neutre (n) ;
+- le repository = un nœud rose (r) ; les étages query builder et ORM sont en 2D, dans layers_2d.py ;
 - une requête = un paquet pervenche (v) ; ce qui revient = vert (g) ; ce qui attend est estompé (dim).
 Lecture de bas en haut : le code qui appelle devant, la base au fond.
 """
@@ -52,17 +52,14 @@ ents = [
      "sub": "findAll, findById, create",
      "detail": "Le **repository** : un objet qui offre des opérations sur les livres, et le seul endroit où s'écrit leur SQL."},
     {"id": "db4", "kind": "store", "at": G(0, -9), "tone": "b", "title": "base"},
-    # 5. les étages
-    {"id": "app5", "kind": "program", "at": G(-12, 7), "tone": "v", "title": "ton code"},
-    {"id": "repo5", "kind": "node", "at": G(-7, 4), "size": [2.2, 2.2, 0.9], "tone": "r", "title": "repository"},
-    {"id": "orm", "kind": "node", "at": G(-2, 1), "size": [2.2, 2.2, 0.9], "tone": "n", "title": "ORM", "sub": "TypeORM",
-     "detail": "L'**ORM** fait correspondre des objets JavaScript et des lignes de tables : il écrit le SQL à ta place."},
-    {"id": "qb", "kind": "node", "at": G(3, -2), "size": [2.2, 2.2, 0.9], "tone": "n", "title": "query builder",
-     "detail": "Le **query builder** fabrique le texte SQL à partir d'appels de fonctions. Knex en est un ; TypeORM a le sien, dessous."},
-    {"id": "drv", "kind": "node", "at": G(8, -5), "size": [2.2, 2.2, 0.9], "tone": "n", "title": "driver",
-     "sub": "node:sqlite, better-sqlite3, pg",
-     "detail": "Le **driver** envoie le SQL à la base et rend les lignes. C'est l'étage le plus bas que tu écris toi-même."},
-    {"id": "db5", "kind": "store", "at": G(13, -8), "tone": "b", "title": "base"},
+    # 5. le service
+    {"id": "rget", "kind": "program", "at": G(-10, 9), "tone": "v", "title": "route GET /books"},
+    {"id": "rpost", "kind": "program", "at": G(2, 10), "tone": "v", "title": "route POST /loans"},
+    {"id": "svc", "kind": "node", "at": G(2, 3), "tone": "v", "title": "loanService", "sub": "lendBook(bookId, readerId)",
+     "detail": "Le **service** porte une action du métier : il appelle les repositories dans l'ordre, et applique les règles (un livre déjà prêté ne part pas)."},
+    {"id": "brepo", "kind": "node", "at": G(-6, -3), "tone": "r", "title": "bookRepository"},
+    {"id": "lrepo", "kind": "node", "at": G(10, -3), "tone": "r", "title": "loanRepository"},
+    {"id": "db6", "kind": "store", "at": G(1, -11), "tone": "b", "title": "base", "sub": "books, loans"},
 ]
 steps = []
 
@@ -126,7 +123,7 @@ steps.append({
               set=[{"id": c, "tone": "g", "dim": False} for c in ("c1", "c2", "c3")] + [{"id": "pool", "note": "3 ouvertes, prêtées"}],
               hud=[hud(O, "3 / 3", "y")], ms=600),
         send(["r1", "c1", "pg"], tone="v", label="SELECT"),
-        scene(say="Trois requêtes arrivent ensemble : le pool ouvre trois connexions et en **prête** une à chacune ; les suivantes attendent.",
+        scene(say="Cinq requêtes arrivent ensemble : le pool ouvre trois connexions et en **prête** une à chacune ; les suivantes attendent.",
               set=[{"id": "r4", "dim": True, "label": "attend"}, {"id": "r5", "dim": True, "label": "attend"}],
               hud=[hud(W, "2", "r")]),
         wait(900),
@@ -167,31 +164,33 @@ steps.append({
     ],
 })
 
+L5 = "couches"
 steps.append({
-    "id": "layers", "label": "étages", "title": "Query builder et ORM : chacun cache un étage de plus",
-    "body": ["Le même appel descend les étages ; chacun traduit pour celui du dessous."],
+    "id": "service", "label": "service", "title": "Le service : une action du métier, plusieurs repositories",
+    "body": ["Prêter un livre touche deux tables : un service orchestre les deux repositories."],
     "labels": "left",
-    "show": ["app5", "repo5", "db5", {"id": "drv", "dim": True}, {"id": "qb", "dim": True}, {"id": "orm", "dim": True}],
-    "links": [L("app5", "repo5"), L("repo5", "orm"), L("orm", "qb"), L("qb", "drv"), L("drv", "db5")],
+    "hud": [{"label": L5, "value": "—"}, {"label": "bookRepository", "value": "1 appelant"}],
+    "show": ["rget", "brepo", "db6"], "links": [L("rget", "brepo"), L("brepo", "db6")],
     "script": [
         wait(700),
-        send(["app5", "repo5"], tone="v", label="findById(2)"),
-        scene(say="Ton code appelle le repository : **aucun SQL** à cet étage.", set=[{"id": "app5", "label": "aucun SQL"}], ms=300),
-        scene(set=[{"id": "orm", "dim": False}], ms=500),
-        send(["repo5", "orm"], tone="v", label="findOneBy({ id: 2 })"),
-        scene(say="Avec un **ORM**, le repository demande un objet `Book` ; l'ORM sait quelle table et quelles colonnes.",
-              set=[{"id": "orm", "label": "Book = table books"}]),
-        scene(set=[{"id": "qb", "dim": False}], ms=500),
-        send(["orm", "qb"], tone="v", label="where id = :id"),
-        scene(say="Le **query builder** assemble le texte SQL et met la valeur à part, en paramètre.",
-              set=[{"id": "qb", "label": "SQL + [2]"}]),
-        scene(set=[{"id": "drv", "dim": False}], ms=500),
-        send(["qb", "drv", "db5"], tone="v", label="SELECT … WHERE id = ?", reply="une ligne"),
-        scene(say="Le **driver** envoie ce SQL à la base. Plus on monte, moins on écrit, et **moins on voit** la requête.",
-              set=[{"id": "drv", "label": "envoie le SQL"}]),
-        wait(2400),
+        send(["rget", "brepo", "db6"], tone="v", label="findAll()", reply="lignes"),
+        scene(say="Jusqu'ici, la route appelle le repository directement : deux couches, et c'est souvent assez.",
+              hud=[hud(L5, "2")]),
+        wait(900),
+        scene(show=["rpost", "svc", "lrepo"], link=[L("rpost", "svc"), L("svc", "brepo"), L("svc", "lrepo"), L("lrepo", "db6")],
+              hud=[hud(L5, "3", "g")],
+              say="Prêter un livre touche **deux tables** : on ajoute une couche, le **service**, entre la route et les repositories.", ms=900),
+        send(["rpost", "svc"], tone="v", label="lendBook(2, 7)"),
+        send(["svc", "brepo", "db6"], tone="v", label="findById(2)", reply="le livre"),
+        scene(say="Le service vérifie que le livre existe, avec le **même** `bookRepository` que la route `GET /books`.",
+              hud=[hud("bookRepository", "2 appelants", "g")]),
+        send(["svc", "lrepo", "db6"], tone="v", label="create(prêt)", reply="prêt n° 12"),
+        scene(say="Puis il enregistre le prêt avec `loanRepository`. Les **règles du métier** vivent dans le service, le SQL dans les repositories.",
+              hud=[hud("loanRepository", "1 appelant")]),
+        wait(2200),
     ],
 })
+
 
 lesson = {
     "format": "bl-scenes/0.3", "id": "node-data-access", "title": "Organiser l'accès aux données", "lang": "fr",

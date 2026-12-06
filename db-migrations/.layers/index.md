@@ -1,6 +1,6 @@
 ---
 title: "Faire évoluer un schéma : les migrations"
-description: "Le code change, et le schéma de la base doit suivre, sur chaque poste et chaque serveur. Le principe des migrations : des scripts numérotés, appliqués dans l'ordre, et une table qui note ce qui est déjà fait ; pourquoi on ne modifie jamais une migration passée ; puis les outils qui font la même chose, indépendants de la techno (Flyway, Liquibase) ou de l'écosystème Node (Knex, TypeORM)."
+description: "Le code change, et le schéma de la base doit suivre, sur chaque poste et chaque serveur. Le principe des migrations : des scripts numérotés, appliqués dans l'ordre, et une table qui note ce qui est déjà fait ; pourquoi on ne modifie jamais une migration passée ; puis les outils qui font la même chose : indépendants du langage (Flyway, Liquibase), d'un projet Node (Knex, TypeORM, Prisma) ou intégrés à un framework (Laravel)."
 tags:
   - bit
   - nodejs
@@ -14,7 +14,7 @@ contract:
   level: intermediate
   profile: [learner, professional]
   knows: ["lire une requête SQL simple, dont CREATE TABLE et ALTER TABLE", "écrire et lancer un script Node.js"]
-  subject: ["schéma de base", "migration", "table de suivi des migrations", "empreinte (checksum)", "transaction", "Flyway", "Liquibase", "migrations Knex et TypeORM"]
+  subject: ["schéma de base", "migration", "table de suivi des migrations", "empreinte (checksum)", "transaction", "Flyway", "Liquibase", "migrations Knex, TypeORM et Prisma", "migrations intégrées à un framework (Laravel)"]
   delivery: platform
   validated_by: boris
   validated_on: 2026-11-30
@@ -22,7 +22,7 @@ contract:
 
 Une application vit : une colonne s'ajoute, une table se découpe, un index devient nécessaire. Le **schéma** de la base (ses tables, colonnes, index) doit suivre le code, sur votre poste, sur celui de vos collègues, en recette et en production. Les **migrations** font ce travail : vous verrez leur principe, la règle qui ne souffre pas d'exception, et les outils qui les gèrent.
 
-**Prérequis** : lire une requête SQL simple, dont `CREATE TABLE` et `ALTER TABLE`. Les exemples utilisent [SQLite dans Node](https://byte-layers.com/fr/bits/node-sqlite), mais le principe vaut pour toute base SQL.
+**Prérequis** : lire une requête SQL simple, dont `CREATE TABLE` et `ALTER TABLE`. Le principe vaut pour toute base SQL ; le lab [Un outil de migrations écrit à la main](https://byte-layers.com/fr/labs/db-migrations-lab) l'applique avec [SQLite dans Node](https://byte-layers.com/fr/bits/node-sqlite).
 
 # Faire évoluer un schéma
 
@@ -61,7 +61,7 @@ Chaque migration passe dans une **transaction** : si une instruction échoue, ri
 
 ## Une migration passée ne se modifie pas : on en écrit une nouvelle
 
-Une fois qu'une migration est appliquée quelque part, son fichier est figé. Si vous le modifiez, la table de suivi dit « déjà fait », et la modification ne s'applique **que sur les bases neuves**.
+Une fois qu'une migration est appliquée quelque part, son fichier est figé. Si vous le modifiez, un outil qui ne note que les noms dit « déjà fait » : la modification ne s'applique **que sur les bases neuves**. Un outil qui note une empreinte, lui, refuse.
 
 ```scene
 lesson: assets/migrations.scene.json
@@ -72,27 +72,29 @@ Pour repérer un fichier modifié, la table note une **empreinte** (*checksum*) 
 
 > 💡 **Remarque.** Beaucoup d'outils proposent aussi une migration **descendante** (`down`), qui défait la montante (`up`) : pratique sur son poste pour revenir en arrière. En production, on préfère en général corriger en avant, par une nouvelle migration : un `down` qui supprime une colonne supprime aussi ses données.
 
-## Flyway, Liquibase, Knex, TypeORM : le même mécanisme
+## Flyway, Knex, Prisma, Laravel… : le même mécanisme
 
-En production, on prend en général un outil existant plutôt qu'un script maison. Ces outils forment deux familles : ceux qui ne dépendent pas de la techno (Flyway, Liquibase), et ceux d'un projet Node (Knex, TypeORM). Tous reprennent le mécanisme des sections précédentes.
+En production, on prend en général un outil existant plutôt qu'un script maison. Ces outils forment trois familles : ceux qui ne dépendent pas du langage (Flyway, Liquibase), ceux d'un projet Node (Knex, TypeORM, Prisma), et ceux **intégrés à un framework**, comme Laravel en PHP. Tous reprennent le mécanisme des sections précédentes. Voici trois d'entre eux côte à côte, et ce que chacun fait d'une migration modifiée après coup.
 
 ```scene
-lesson: assets/migrations.scene.json
+lesson: assets/migrations-2d.scene.json
 step: tools
 ```
 
-Le tableau compare leurs migrations, leur table de suivi, et ce qu'ils font d'un fichier modifié :
+Le tableau compare leurs migrations, leur table de suivi, et ce qu'ils font d'un fichier modifié. La liste n'est **pas exhaustive** : chaque langage a les siens (Django en Python, Rails en Ruby…).
 
 | Outil | Famille | Les migrations | La table de suivi | Fichier modifié |
 |---|---|---|---|---|
 | **Flyway** | indépendant de la techno (Java, se lance en ligne de commande) | `V1__create.sql`, `V2__add_isbn.sql` | `flyway_schema_history` | refusé : checksum différent |
 | **Liquibase** | indépendant de la techno | des *changesets* en SQL, XML, YAML | `DATABASECHANGELOG` | refusé : checksum différent |
-| **Knex** | Node, query builder | `20261130_create_books.mjs`, `up` / `down` en JavaScript | `knex_migrations` | **pas vu** : Knex ne note que le nom |
-| **TypeORM** | Node, ORM | des classes `up` / `down`, **générées** depuis les entités | `migrations` | **pas vu** : TypeORM ne note que le nom |
+| **Knex** | Node, query builder | `20261130093000_create_books.mjs`, `up` / `down` en JavaScript | `knex_migrations` | **pas vu** : Knex note le nom, le lot et la date, pas d'empreinte |
+| **TypeORM** | Node, ORM | des classes `up` / `down`, **générées** depuis les entités (ou créées vides) | `migrations` | **pas vu** : TypeORM note le nom et l'horodatage, pas d'empreinte |
+| **Prisma** | Node, ORM | des fichiers `migration.sql`, **générés** depuis `schema.prisma` par `prisma migrate dev` | `_prisma_migrations` | **signalé** par `migrate dev`, qui propose de vider la base de développement ; `migrate deploy` ne bloque pas |
+| **Laravel** | framework PHP, intégré | des classes `up` / `down` dans `database/migrations`, créées par `php artisan make:migration` | `migrations` | **pas vu** : Laravel note le nom et le lot, pas d'empreinte |
 
-Flyway et Liquibase servent quand la base est partagée par plusieurs applications, ou quand l'équipe veut un outil qui ne dépend pas du langage. Knex et TypeORM restent dans le projet Node, avec ses commandes `npm`. Avec ces deux-là, la règle « ne jamais modifier » ne repose que sur vous, et sur la relecture du code.
+Flyway et Liquibase servent quand la base est partagée par plusieurs applications, ou quand l'équipe veut un outil qui ne dépend pas du langage. Knex, TypeORM et Prisma restent dans le projet Node, avec ses commandes `npm` ; Laravel livre les siennes avec le framework (`php artisan migrate`). Avec Knex, TypeORM et Laravel, la règle « ne jamais modifier » ne repose que sur vous, et sur la relecture du code.
 
-> 📖 [Les migrations versionnées (Flyway)](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations) · [La table `DATABASECHANGELOG` (Liquibase)](https://docs.liquibase.com/secure/user-guide-5-1/what-is-the-databasechangelog-table) · [Les migrations de Knex](https://knexjs.org/guide/migrations.html) · [Générer une migration (TypeORM)](https://typeorm.io/docs/migrations/generating)
+> 📖 [Les migrations versionnées (Flyway)](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations) · [La table `DATABASECHANGELOG` (Liquibase)](https://docs.liquibase.com/secure/user-guide-5-1/what-is-the-databasechangelog-table) · [Les migrations de Knex](https://knexjs.org/guide/migrations.html) · [Générer une migration (TypeORM)](https://typeorm.io/docs/migrations/generating) · [L'historique des migrations (Prisma)](https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/migration-histories) · [Les migrations (Laravel)](https://laravel.com/docs/migrations)
 
 ## Quatre questions pour vérifier ce que vous avez retenu
 
@@ -137,7 +139,7 @@ questions:
 - Le **schéma** évolue avec le code : une commande lancée à la main sur une base laisse les autres dans un état inconnu.
 - Une **migration** est un script numéroté ; un programme applique, dans l'ordre et en **transaction**, celles que la **table de suivi** de la base n'a pas encore notées.
 - On ne **modifie jamais** une migration déjà appliquée : on en écrit une nouvelle. Une **empreinte** du fichier permet de le détecter.
-- **Flyway** et **Liquibase** font la même chose pour toute techno, avec un checksum ; **Knex** et **TypeORM** dans un projet Node, sans checksum, et TypeORM sait **générer** les migrations.
+- **Flyway** et **Liquibase** font la même chose pour tout langage, avec un checksum ; **Knex**, **TypeORM** et **Prisma** dans un projet Node (TypeORM et Prisma savent **générer** les migrations, Prisma garde un checksum) ; **Laravel** livre les siennes avec le framework. La liste n'est pas exhaustive.
 
 Pour écrire votre propre outil de migrations et voir ce qui casse : [Un outil de migrations écrit à la main](https://byte-layers.com/fr/labs/db-migrations-lab).
 

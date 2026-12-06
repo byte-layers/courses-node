@@ -1,4 +1,5 @@
-"""Scènes du bit « SQLite dans Node : node:sqlite » (courses-node/node-sqlite), kit Feuilleté.
+"""Scènes du bit « SQLite dans Node : node:sqlite » (courses-node/node-sqlite), kit Feuilleté : les étapes exec et prepare (du code, ses requêtes, l'éditeur à côté).
+Les étapes file, memory et git (où vit quoi, ce que contient quoi) sont en 2D dans sqlite_2d.py.
 
 Exemple : une table de livres, ouverte depuis un script Node.
 Dessin (le même pour toute la stack node-databases) :
@@ -15,61 +16,13 @@ from paths import outputs
 from scene_kit import flat_hosts, G, L, scene, send, wait, write, hud
 
 ents = [
-    # 1. fichier ou serveur
-    {"id": "proc", "kind": "layer", "at": G(-6, 4), "size": [5, 5, 0.5], "tone": "n", "title": "processus node",
-     "detail": "Le **processus** de ton programme : SQLite y tourne, comme une bibliothèque, sans programme à part."},
-    {"id": "app", "kind": "program", "in": "proc", "at": [0, 0, 0.5], "tone": "v", "title": "ton script"},
-    {"id": "dbfile", "kind": "file", "at": G(-6, -6), "tone": "y", "title": "library.db",
-     "detail": "Toute la base tient dans **un fichier** : tables, index, données."},
-    {"id": "app2", "kind": "program", "at": G(7, 6), "tone": "v", "title": "ton script"},
-    {"id": "net", "kind": "node", "at": G(7, -1), "size": [1.8, 1.8, 0.8], "tone": "n", "title": "réseau", "sub": "port 5432"},
-    {"id": "pgsrv", "kind": "node", "at": G(7, -8), "tone": "b", "title": "serveur PostgreSQL",
-     "detail": "Un **serveur** de base : un programme à installer, lancer, administrer, qui écoute sur le réseau."},
     # 2 et 3. l'API
     {"id": "code", "kind": "program", "at": G(0, 6), "tone": "v", "title": "script.js"},
     {"id": "db", "kind": "store", "at": G(0, -5), "tone": "b", "title": "base", "sub": "library.db"},
     {"id": "stmt", "kind": "file", "at": G(6, 0), "size": [1.6, 1.6, 0.4], "tone": "v", "title": "requête préparée",
      "detail": "Un `StatementSync` : la requête compilée une fois par SQLite, qu'on peut lancer plusieurs fois avec des valeurs différentes."},
-    # 4. :memory:
-    {"id": "proc4", "kind": "layer", "at": G(0, 0), "size": [6, 6, 0.5], "tone": "n", "title": "processus node"},
-    {"id": "app4", "kind": "program", "in": "proc4", "at": [-1.4, 1.4, 0.5], "tone": "v", "title": "test.js"},
-    {"id": "mem", "kind": "store", "in": "proc4", "at": [1.4, -1.4, 0.5], "size": [1.7, 1.7, 1.1], "tone": "b", "title": ":memory:",
-     "detail": "Une base **en mémoire** : aucun fichier, elle vit dans le processus et disparaît avec lui."},
-    # 5. git
-    {"id": "repo", "kind": "layer", "at": G(0, 0), "size": [7, 5, 0.5], "tone": "n", "title": "dépôt Git"},
-    {"id": "src", "kind": "file", "in": "repo", "at": [-2.2, -1, 0.5], "size": [1.4, 1.4, 0.4], "tone": "v", "title": "app.js"},
-    {"id": "schema", "kind": "file", "in": "repo", "at": [0, -1, 0.5], "size": [1.4, 1.4, 0.4], "tone": "y", "title": "schema.sql"},
-    {"id": "gi", "kind": "file", "in": "repo", "at": [2.2, -1, 0.5], "size": [1.4, 1.4, 0.4], "tone": "y", "title": ".gitignore",
-     "detail": "Une ligne `*.db` : Git ignore les fichiers de base."},
-    {"id": "dbf5", "kind": "file", "at": G(0, 9), "size": [1.6, 1.6, 0.45], "tone": "b", "title": "library.db",
-     "detail": "Le fichier de base : il change à chaque écriture, et contient des données, parfois personnelles."},
-    {"id": "remote", "kind": "node", "at": G(0, -9), "tone": "n", "title": "dépôt distant", "sub": "GitHub, GitLab"},
 ]
 steps = []
-
-steps.append({
-    "id": "file", "label": "fichier", "title": "SQLite : la base est un fichier, pas un serveur",
-    "body": ["À droite, une base à serveur ; à gauche, SQLite, une bibliothèque qui lit un fichier."],
-    "labels": "left",
-    "show": [{"id": "app2", "dim": True}, {"id": "net", "dim": True}, {"id": "pgsrv", "dim": True}, "proc", "app"],
-    "links": [L("app2", "net"), L("net", "pgsrv")],
-    "script": [
-        wait(700),
-        scene(set=[{"id": x, "dim": False} for x in ("app2", "net", "pgsrv")], ms=500),
-        send(["app2", "net", "pgsrv"], tone="v", label="SELECT", reply="lignes"),
-        scene(say="Avec PostgreSQL ou MySQL, chaque requête part sur le **réseau** vers un **serveur**, un programme à part.",
-              set=[{"id": "pgsrv", "label": "à installer, à lancer"}]),
-        wait(800),
-        scene(show=["dbfile"], link=[L("app", "dbfile")], set=[{"id": x, "dim": True} for x in ("app2", "net", "pgsrv")], ms=700),
-        send(["app", "dbfile"], tone="v", label="SELECT", reply="lignes"),
-        scene(say="Avec **SQLite**, le code de la base tourne **dans ton processus** et lit directement un fichier.",
-              set=[{"id": "dbfile", "label": "rien à installer"}]),
-        wait(800),
-        scene(say="`node:sqlite` embarque SQLite dans Node : **aucun paquet npm**, aucun serveur.",
-              set=[{"id": "app", "label": "import \"node:sqlite\""}]),
-        wait(2200),
-    ],
-})
 
 EXEC_LINES = [
     'import { DatabaseSync } from "node:sqlite";',
@@ -145,47 +98,6 @@ steps.append({
         send(["code", "db"], tone="v", label="all()", reply="2 lignes"),
         scene(say="`all` rend **toutes les lignes**, dans un tableau d'objets.",
               hud=[hud(R, "[ {…}, {…} ]", "g")]),
-        wait(2200),
-    ],
-})
-
-steps.append({
-    "id": "memory", "label": ":memory:", "title": "Une base en mémoire, qui disparaît avec le processus",
-    "body": ["`new DatabaseSync(\":memory:\")` : une base neuve à chaque lancement, sans fichier."],
-    "hud": [{"label": "fichier", "value": "aucun"}, {"label": "livres", "value": "0"}],
-    "show": ["proc4", "app4"], "links": [],
-    "script": [
-        wait(700),
-        scene(show=["mem"], link=[L("app4", "mem")],
-              say="`\":memory:\"` à la place d'un nom de fichier : SQLite crée la base **en mémoire**, dans le processus.", ms=700),
-        send(["app4", "mem"], tone="v", label="CREATE, INSERT"),
-        scene(say="Le test crée ses tables et ses données de départ : il part toujours d'une base **propre**.",
-              hud=[hud("livres", "3", "g")]),
-        send(["app4", "mem"], tone="v", label="SELECT", reply="3 lignes"),
-        scene(say="Il lance ses requêtes, vérifie les résultats…", set=[{"id": "app4", "label": "3 livres : ok"}]),
-        wait(700),
-        scene(hide=["mem"], set=[{"id": "proc4", "note": "terminé", "dim": True}], hud=[hud("livres", "—", "r")],
-              say="…puis le processus se termine, et la base **disparaît** avec lui : rien à nettoyer.", ms=900),
-        wait(2200),
-    ],
-})
-
-steps.append({
-    "id": "git", "label": "Git", "title": "Le fichier .db reste hors du dépôt",
-    "body": ["On versionne le code et le schéma ; le fichier de base, lui, est ignoré."],
-    "show": ["repo", "src", "schema", "remote", "dbf5"], "links": [L("repo", "remote")],
-    "script": [
-        wait(700),
-        send(["repo", "remote"], tone="v", label="git push"),
-        scene(say="Le dépôt contient le **code** et le **schéma** : de quoi recréer la base n'importe où.",
-              set=[{"id": "schema", "label": "recrée la base"}]),
-        wait(800),
-        scene(show=["gi"], set=[{"id": "dbf5", "tone": "r", "label": "ignoré : *.db"}],
-              say="Le fichier `library.db`, lui, change à chaque écriture et contient des données : une ligne `*.db` dans `.gitignore` l'exclut.", ms=700),
-        wait(800),
-        send(["repo", "remote"], tone="g", label="code + schéma"),
-        scene(say="Chacun recrée sa base à partir du schéma ; les données de **production** ne quittent pas le serveur.",
-              set=[{"id": "remote", "label": "sans données"}]),
         wait(2200),
     ],
 })

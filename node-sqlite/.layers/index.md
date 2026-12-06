@@ -33,7 +33,7 @@ Les exemples gardent la même table de livres, avec un titre et un auteur. Tout 
 PostgreSQL et MySQL sont des **serveurs** : un programme à part, qui écoute sur le réseau, et à qui votre code envoie ses requêtes. SQLite est une **bibliothèque** : son code tourne dans votre processus et lit un fichier, par exemple `library.db`.
 
 ```scene
-lesson: assets/sqlite.scene.json
+lesson: assets/sqlite-2d.scene.json
 step: file
 ```
 
@@ -50,7 +50,7 @@ lesson: assets/sqlite.scene.json
 step: exec
 ```
 
-`exec` accepte plusieurs instructions séparées par des `;` et ne rend rien : c'est l'outil du **schéma** (créer des tables, lancer un fichier `schema.sql`). Le *Sync* de `DatabaseSync` dit que chaque appel **bloque** le programme jusqu'à la réponse : sur un fichier local, c'est quelques microsecondes, et le code reste simple, sans `await`.
+`exec` accepte plusieurs instructions séparées par des `;` et ne rend rien : c'est l'outil du **schéma** (créer des tables, lancer un fichier `schema.sql`). Le *Sync* de `DatabaseSync` dit que chaque appel **bloque** le programme jusqu'à la réponse : sur un fichier local, une lecture prend quelques microsecondes, une écriture un peu plus, et le code reste simple, sans `await`.
 
 ## Préparer une requête, puis la lancer : `run`, `get`, `all`
 
@@ -86,18 +86,18 @@ const db = new DatabaseSync(":memory:");
 Chaque lancement part d'une base vide, et rien ne reste sur le disque.
 
 ```scene
-lesson: assets/sqlite.scene.json
+lesson: assets/sqlite-2d.scene.json
 step: memory
 ```
 
-C'est l'usage qu'on fait d'**H2** en Java : des tests qui créent leurs tables et leurs données, vérifient, puis disparaissent. Attention au revers : une base en mémoire ne parle que le SQL de SQLite, et une requête propre à PostgreSQL qui passe ici peut échouer en production.
+C'est l'usage qu'on fait d'**H2** en Java : des tests qui créent leurs tables et leurs données, vérifient, puis disparaissent. Attention au revers, si la production tourne sur PostgreSQL : les tests, eux, parlent le SQL de SQLite, plus permissif. SQLite accepte par exemple le texte `'mille neuf cent'` dans une colonne `year INTEGER` ; PostgreSQL le refuse. Une requête qui passe les tests peut donc échouer en production.
 
 ## Le fichier `.db` reste hors du dépôt
 
 On versionne le **code** et le **schéma** (un `schema.sql`, ou des migrations), qui suffisent à recréer la base. Le fichier de base, lui, reste en dehors de Git.
 
 ```scene
-lesson: assets/sqlite.scene.json
+lesson: assets/sqlite-2d.scene.json
 step: git
 ```
 
