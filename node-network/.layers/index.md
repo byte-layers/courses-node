@@ -166,7 +166,7 @@ questions:
 - **UDP** (`node:dgram`) : des **datagrammes** isolés, sans connexion ni garantie ; un message perdu ne prévient personne.
 - **HTTP** (`node:http`) : du texte envoyé sur une connexion TCP, une requête puis une réponse, chacune avec ses en-têtes.
 
-La suite, côté serveur HTTP : [Un serveur HTTP avec l'API de Node](https://byte-layers.com/fr/bits/node-http-server).
+Pour aller plus loin, côté serveur HTTP : [Un serveur HTTP avec l'API de Node](https://byte-layers.com/fr/bits/node-http-server).
 
 ```ack
 J'ai compris

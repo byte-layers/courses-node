@@ -143,7 +143,7 @@ questions:
 
 📖 [`setInterval` (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Window/setInterval) · [`fetch` (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Window/fetch) · [L'objet réponse de `node:http`](https://nodejs.org/api/http.html#class-httpserverresponse)
 
-La suite : un flux que le serveur garde ouvert pour envoyer autant de messages qu'il veut, dans le bit [Les Server-Sent Events : un flux du serveur vers la page](https://byte-layers.com/fr/bits/server-sent-events). Pour l'écrire vous-même, le lab [Le même compteur en polling, long polling, SSE et WebSocket](https://byte-layers.com/fr/labs/realtime-native-lab).
+Pour aller plus loin : un flux que le serveur garde ouvert pour envoyer autant de messages qu'il veut, dans le bit [Les Server-Sent Events : un flux du serveur vers la page](https://byte-layers.com/fr/bits/server-sent-events). Pour l'écrire vous-même, le lab [Le même compteur en polling, long polling, SSE et WebSocket](https://byte-layers.com/fr/labs/realtime-native-lab).
 
 ```ack
 J'ai compris
