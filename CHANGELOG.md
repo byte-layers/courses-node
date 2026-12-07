@@ -2,6 +2,15 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## Bits agnostiques — 2026-12-08
+
+Retour de Boris : un bit se lit dans n'importe quelle stack. Phrases qui nommaient le parcours ou la stack, supposaient un geste fait ailleurs ou reprenaient l'exemple d'un autre contenu, réécrites ; « La suite : » remplacé par un lien qui dit son sujet (règle et contrôle `bit-agnostic`, layers-platform#309).
+
+- `http-polling` v3
+- `node-frameworks` v3
+- `node-network` v3
+- `server-sent-events` v3
+
 ## node-modules, data-access-layer, node-sqlite, db-migrations v3 — 2026-12-07
 
 Retours de Boris du 2 au 7/12 (messages 30 à 44 de `feedbacks/2026-11-30-node-bun-deno/`, hors dépôt). Le kit de

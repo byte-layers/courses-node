@@ -146,7 +146,7 @@ questions:
 
 📖 [Utiliser les Server-Sent Events (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Server-sent_events/Using_server-sent_events) · [`EventSource` (MDN)](https://developer.mozilla.org/fr/docs/Web/API/EventSource) · [`response.write` dans `node:http`](https://nodejs.org/api/http.html#responsewritechunk-encoding-callback)
 
-La suite : un canal dans les deux sens, dans le bit [WebSocket : un canal dans les deux sens, ouvert depuis HTTP](https://byte-layers.com/fr/bits/websocket-protocol). Pour écrire ce flux vous-même : le lab [Le même compteur en polling, long polling, SSE et WebSocket](https://byte-layers.com/fr/labs/realtime-native-lab).
+Pour aller plus loin : un canal dans les deux sens, dans le bit [WebSocket : un canal dans les deux sens, ouvert depuis HTTP](https://byte-layers.com/fr/bits/websocket-protocol). Pour écrire ce flux vous-même : le lab [Le même compteur en polling, long polling, SSE et WebSocket](https://byte-layers.com/fr/labs/realtime-native-lab).
 
 ```ack
 J'ai compris
