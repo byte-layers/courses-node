@@ -234,6 +234,28 @@
      "ms": 600
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r1",
+       "tone": "n"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "/livres/nouveau",
+       "tone": "b"
+      },
+      {
+       "label": "req.params.id",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Le navigateur demande ensuite `/livres/nouveau`, la page du formulaire."
+    },
+    {
      "do": "send",
      "path": [
       "nav",
@@ -252,11 +274,6 @@
       }
      ],
      "hud": [
-      {
-       "label": "requête",
-       "value": "/livres/nouveau",
-       "tone": "b"
-      },
       {
        "label": "req.params.id",
        "value": "\"nouveau\"",
@@ -434,6 +451,28 @@
      "ms": 700
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-static",
+       "tone": "n"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "/livres",
+       "tone": "b"
+      },
+      {
+       "label": "répond",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Une deuxième requête traverse la même chaîne : `GET /livres`."
+    },
+    {
      "do": "send",
      "path": [
       "nav",
@@ -449,20 +488,11 @@
      "do": "scene",
      "set": [
       {
-       "id": "m-static",
-       "tone": "n"
-      },
-      {
        "id": "m-route",
        "tone": "g"
       }
      ],
      "hud": [
-      {
-       "label": "requête",
-       "value": "/livres",
-       "tone": "b"
-      },
       {
        "label": "répond",
        "value": "la route",
