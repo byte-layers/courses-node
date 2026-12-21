@@ -668,6 +668,28 @@
      "ms": 500
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r-books",
+       "tone": "n"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "GET /livre",
+       "tone": "b"
+      },
+      {
+       "label": "statut",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Puis une requête avec une faute de frappe : `GET /livre`, sans s."
+    },
+    {
      "do": "send",
      "path": [
       "curl",
@@ -682,27 +704,18 @@
      "do": "scene",
      "set": [
       {
-       "id": "r-books",
-       "tone": "n"
-      },
-      {
        "id": "r-404",
        "tone": "r"
       }
      ],
      "hud": [
       {
-       "label": "requête",
-       "value": "GET /livre",
-       "tone": "b"
-      },
-      {
        "label": "statut",
        "value": "404",
        "tone": "r"
       }
      ],
-     "say": "Une faute de frappe, `/livre` : aucune condition ne correspond, la branche `else` répond **404**."
+     "say": "Aucune condition ne correspond à `/livre` : la branche `else` répond **404**."
     },
     {
      "do": "send",
@@ -720,6 +733,28 @@
      "ms": 500
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "r-404",
+       "tone": "n"
+      }
+     ],
+     "hud": [
+      {
+       "label": "requête",
+       "value": "POST /livres",
+       "tone": "b"
+      },
+      {
+       "label": "statut",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Dernière requête : le bon chemin, `/livres`, mais avec la méthode `POST`."
+    },
+    {
      "do": "send",
      "path": [
       "curl",
@@ -732,19 +767,20 @@
     },
     {
      "do": "scene",
-     "hud": [
+     "set": [
       {
-       "label": "requête",
-       "value": "POST /livres",
-       "tone": "b"
-      },
+       "id": "r-404",
+       "tone": "r"
+      }
+     ],
+     "hud": [
       {
        "label": "statut",
        "value": "404",
        "tone": "r"
       }
      ],
-     "say": "`POST /livres` : le chemin existe, mais pas pour cette **méthode**. Chaque condition teste les deux."
+     "say": "Aucune branche ne teste `POST` sur ce chemin : `else` répond **404**. Chaque condition teste la **méthode** et le chemin."
     },
     {
      "do": "wait",

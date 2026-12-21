@@ -77,6 +77,8 @@ steps.append({
         scene(say="`method: \"POST\"`, l'en-tête `Content-Type: application/json` et `body: JSON.stringify(data)` : l'API répond **201** avec l'emprunt créé.",
               hud=[hud(R, "201 Created", "g")], set=[{"id": "table", "label": "5 lignes", "tone": "g"}]),
         wait(1400),
+        scene(say="Même envoi, mais sans l'en-tête `Content-Type`.",
+              hud=[hud(R, "—", None)]),
         send(["js", "api"], label="POST sans Content-Type", tone="n"),
         send(["api", "js"], label="400", tone="y"),
         scene(say="Sans l'en-tête, l'API ne lit pas le corps : **400**. La requête est partie, la réponse est arrivée : `fetch` n'a pas échoué.",

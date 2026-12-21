@@ -315,6 +315,17 @@
      "ms": 1400
     },
     {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Même envoi, mais sans l'en-tête `Content-Type`."
+    },
+    {
      "do": "send",
      "path": [
       "js",

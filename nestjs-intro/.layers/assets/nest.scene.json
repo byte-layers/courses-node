@@ -497,6 +497,23 @@
      "ms": 1200
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pipe",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Le client envoie maintenant une création avec un titre **vide**."
+    },
+    {
      "do": "send",
      "path": [
       "client",
@@ -511,6 +528,13 @@
       {
        "id": "pipe",
        "label": "ValidationPipe : refus"
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "400 Bad Request",
+       "tone": "y"
       }
      ],
      "say": "Le `ValidationPipe` lit les décorateurs de la classe `CreateLoanDto` (`@IsNotEmpty()`…) et refuse le corps : 400, avec la liste des erreurs."
@@ -529,6 +553,23 @@
      "ms": 1200
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "pipe",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "réponse",
+       "value": "—",
+       "tone": null
+      }
+     ],
+     "say": "Cette fois l'id est bien un nombre : `ParseIntPipe` laisse passer `GET /loans/99` jusqu'au service."
+    },
+    {
      "do": "send",
      "path": [
       "client",
@@ -542,10 +583,6 @@
     {
      "do": "scene",
      "set": [
-      {
-       "id": "pipe",
-       "label": null
-      },
       {
        "id": "svc",
        "label": "NotFoundException"
